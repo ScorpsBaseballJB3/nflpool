@@ -127,7 +127,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').textContent=W.title;setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v12</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
