@@ -242,7 +242,15 @@
   "BROOKS": "2026-11-27T01:11:14Z",
   "STELLA": "2026-11-27T01:11:14Z"
  },
- "gameflags": {},
+ "gameflags": {
+  "23": [
+   "🩹 Purdy may miss",
+   "📈 Mkt now SEA -1.5"
+  ],
+  "17": [
+   "📈 Mkt now NYJ -5.5"
+  ]
+ },
  "splits": {
   "1": {
    "sp": {
