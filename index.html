@@ -104,7 +104,7 @@ function card(w){const off=official(w),fl=fillOn(w),ed=fl?fl.s:(isLocked()||(W.l
   out.push({f,side,num,team:fav?g.favorite:g.underdog,opp:fav?g.underdog:g.favorite,fav:g.favorite,dog:g.underdog,line:+g.pool_line,
    home:g.home,mkt:g.market_line_sunday?+g.market_line_sunday:null,tag:edited?'EDIT':(meta.tag||''),why:edited?'Changed on your phone':(meta.why||''),flags:meta.flags||[],g})}
  return out}
-function flip(w,f){if(isLocked())return;const fl=fillOn(w);if(fl){fl.s[f]=fl.s[f]==='fav'?'dog':'fav';LS.set(fkey(w),fl);renderWeek();return}const off=official(w),ed=LS.get(ekey(w),{}),cur=ed[f]||off[f];const nx=cur==='fav'?'dog':'fav';
+function flip(w,f){if(isLocked())return;{const g=gByF(f);if(g&&started(g))return}const fl=fillOn(w);if(fl){fl.s[f]=fl.s[f]==='fav'?'dog':'fav';LS.set(fkey(w),fl);renderWeek();return}const off=official(w),ed=LS.get(ekey(w),{}),cur=ed[f]||off[f];const nx=cur==='fav'?'dog':'fav';
  if(nx===off[f])delete ed[f];else ed[f]=nx;LS.set(ekey(w),ed);renderWeek()}
 const tieb=w=>{const x=isLocked()?null:LS.get(fkey(w),null);if(x&&x.tb!==''&&x.tb!=null)return x.tb;return w==='BROOKS'?W.tiebreaker:(W.stella?W.stella.tiebreaker:'')};
 const won=p=>done(p.g)?((p.g.result==='fav covered')===(p.side==='fav')):null;
@@ -197,7 +197,7 @@ function renderWeek(){if(!W)return;if(fillMode&&isLocked())fillMode=false;if(who
  for(const grp of byDay(C,p=>p.g)){h+=`<div class="day">${grp.l}</div>`;
   for(const p of grp.items){const s=status(p),k=W.week+'-'+p.f;
    h+=`<details class="gm" ${open[k]?'open':''} ontoggle="togG('${k}',this.open)"><summary><div class="num">${p.num}</div><div class="pt"><b>${p.team}${p.home===p.side?' 🏠':''} ${lineTxt(p)}</b> <span class="mute">${p.home==='neutral'?'vs':(p.home===p.side?'vs':'@')} ${p.opp}${p.home!=='neutral'&&p.home!==p.side?' 🏠':''}</span>${p.tag?`<span class="tag ${p.tag}">${p.tag}</span>`:''}${(W.gameflags&&W.gameflags[p.f]||[]).length?' <span title="news">🩹</span>':''}${s.sc?`<span class="lv">${s.sc}</span>`:''}</div><div class="st">${LAB[s.st]}</div></summary>
-   <div class="more">${p.why?`<div class="mute">${p.why}</div>`:''}<div class="sit">${sit(p.g)}</div>${splitsHTML(p.g)}${done(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
+   <div class="more">${p.why?`<div class="mute">${p.why}</div>`:''}<div class="sit">${sit(p.g)}</div>${splitsHTML(p.g)}${started(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
  if(!C.length)h+=`<div class="mute">${who==='STELLA'?'Stella’s picks not in yet.':'No picks yet.'}</div>`;
  h+='</div>';if(who==='BROOKS'&&W.recheck&&W.recheck.length)h+=`<div class="card"><h2>⚠️ Recheck</h2>${W.recheck.map(r=>'<div>• '+r+'</div>').join('')}</div>`;
  $('#week').innerHTML=h}
@@ -210,10 +210,12 @@ function renderBoth(){const R=wkRows(),B=Object.fromEntries(card('BROOKS').map(p
 function resetEdits(){LS.set(ekey(who),{});renderWeek()}
 /* ---------- Fill out my sheet ---------- */
 function getFill(){return LS.get(fkey(who),{s:{},tb:''})}
-function setPick(f,side){const x=getFill();x.s[f]=side;x.t=Date.now();LS.set(fkey(who),x);renderFill(true)}
+function started(g){if(done(g))return true;const e=gev(g);if(e&&e.state!=='pre')return true;const k=kickOf(g);return !!(k&&k.getTime()<=Date.now())}
+const gByF=f=>wkRows().find(g=>+g.fav_num===+f);
+function setPick(f,side){const g=gByF(f);if(g&&started(g))return;const x=getFill();x.s[f]=side;x.t=Date.now();LS.set(fkey(who),x);renderFill(true)}
 function setTb(v){const x=getFill();x.tb=v===''?'':+v;x.t=Date.now();LS.set(fkey(who),x);const c=$('#fcount');if(c)c.innerHTML=fillCount()}
-function useClaude(){const off=official('BROOKS'),x=getFill();x.s={...off};x.t=Date.now();if(x.tb==='')x.tb=W.tiebreaker;LS.set(fkey(who),x);renderFill()}
-function clearFill(){LS.set(fkey(who),{s:{},tb:''});renderFill()}
+function useClaude(){const off=official('BROOKS'),x=getFill(),keep={};wkRows().forEach(g=>{const f=+g.fav_num;if(started(g)&&(x.s[f]||official(who)[f]))keep[f]=x.s[f]||official(who)[f]});x.s={...off,...keep};x.t=Date.now();if(x.tb==='')x.tb=W.tiebreaker;LS.set(fkey(who),x);renderFill()}
+function clearFill(){const x=getFill(),keep={};wkRows().forEach(g=>{const f=+g.fav_num;if(started(g)&&(x.s[f]||official(who)[f]))keep[f]=x.s[f]||official(who)[f]});LS.set(fkey(who),{s:keep,tb:'',t:Date.now()});renderFill()}
 function fillCount(){const x=getFill(),n=wkRows().length,k=Object.keys(x.s).length;return `<b>${k}/${n}</b> picked · ${x.tb===''?'<span class="x">TB missing</span>':'TB '+x.tb}${k===n&&x.tb!==''?' <span class="ok">✓</span>':''}`}
 function copyForClaude(){const C=card(who);const t=`Week ${W.week} ${nm(who)} picks: ${C.map(p=>p.num).join(', ')}. Tiebreaker ${tieb(who)}.`;
  (navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t).then(()=>alertMsg('Copied — paste it to Claude'))).catch(()=>{})}
@@ -229,10 +231,10 @@ function renderFill(keepScroll){const y=scrollY,x=getFill(),off=official('BROOKS
  <div><button class="btn alt" onclick="useClaude()">⭐ Use Claude's picks</button><button class="btn alt" onclick="clearFill()">Clear</button></div></div>`;
  h+=KEY;if(!R.length)h+='<div class="card mute">Games not loaded yet.</div>';
  for(const grp of byDay(R,g=>g)){h+=`<div class="day" style="margin:14px 2px 6px">${grp.l}</div>`;
-  for(const g of grp.items){const f=+g.fav_num,sel=x.s[f],sug=off[f],meta=W.picks.find(p=>p.num===(sug==='fav'?f:f+1))||{};
+  for(const g of grp.items){const f=+g.fav_num,lk=started(g),sel=x.s[f]||(lk?official(who)[f]:undefined),sug=off[f],meta=W.picks.find(p=>p.num===(sug==='fav'?f:f+1))||{};
    const mk=g.market_line_sunday?` · mkt ${g.market_line_sunday}`:'';
    h+=`<div class="card"><div class="mute">#${f}/${f+1} · ${g.pool_line}${mk}${g.home==='neutral'?' · neutral':''}</div>
-   <div class="opts"><button class="opt ${sel==='fav'?'sel':''}" onclick="setPick(${f},'fav')">${sug==='fav'?'<span class="star">⭐</span>':''}${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}<small>#${f} · fav</small></button>
+   ${lk?'<div class="mute" style="margin:4px 0">🔒 Started — locked</div>':''}<div class="opts" ${lk?'style="opacity:.6;pointer-events:none"':''}><button class="opt ${sel==='fav'?'sel':''}" onclick="setPick(${f},'fav')">${sug==='fav'?'<span class="star">⭐</span>':''}${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}<small>#${f} · fav</small></button>
    <button class="opt ${sel==='dog'?'sel':''}" onclick="setPick(${f},'dog')">${sug==='dog'?'<span class="star">⭐</span>':''}${g.underdog}${g.home==='dog'?' 🏠':''} +${g.pool_line}<small>#${f+1} · dog</small></button></div><div class="sit">${sit(g)}</div>${splitsHTML(g)}
    ${sug&&(meta.tag||meta.why)?`<div class="mute" style="margin-top:6px">⭐ ${meta.tag?`<span class="tag ${meta.tag}" style="margin:0 4px 0 0">${meta.tag}</span>`:''}${meta.why||''}</div>`:''}</div>`}}
  h+=`<div class="card"><button class="btn alt" onclick="copyForClaude()">📤 Send picks to Claude</button></div><div class="fillpad"></div>
