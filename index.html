@@ -312,7 +312,7 @@ function renderTrends(){const D=G.filter(done),B={};Object.keys(ADV).forEach(b=>
  h+=`</table></details></div><div class="card"><h2>Dogs</h2><table><tr><th></th><th class="c">Covered</th><th class="c">Didn't</th><th class="c">%</th></tr>
  ${row('<b>🏠 Home dog</b>',hd)}${row('<b>✈️ Road dog</b>',rd)}</table></div>
  <div class="card"><h2>Pick records</h2><table><tr><th></th><th class="c">Right</th><th class="c">Wrong</th><th class="c">%</th></tr>
- ${row('<b>Brooks</b> <span class="mute">since Wk 7</span>',bk)}${row('<b>Stella</b> <span class="mute">since Wk 9</span>',sl)}${row('<span class="tag EDGE">EDGE</span> picks',ty.EDGE)}${row('<span class="tag RULE">RULE</span> picks',ty.RULE)}${row('<span class="tag FLIP">FLIP</span> picks',ty.FLIP)}</table>
+ ${row('<b>Brooks</b> <span class="mute">Wk 3, 7+</span>',bk)}${row('<b>Stella</b> <span class="mute">Wk 3, 9+</span>',sl)}${row('<span class="tag EDGE">EDGE</span> picks',ty.EDGE)}${row('<span class="tag RULE">RULE</span> picks',ty.RULE)}${row('<span class="tag FLIP">FLIP</span> picks',ty.FLIP)}</table>
  </div>
  <div class="card"><h2>Season · rules on every game</h2><div class="mute">What the pick order would have taken, Wk 1 on · Brooks = your actual picks in those games · EDGE needs a saved market line · FLIP can't be backfilled (no splits before Wk 12)</div>
  <table><tr><th></th><th class="c">System</th><th class="c">Brooks</th></tr>${['EDGE','RULE','FLIP'].map(k=>`<tr><td><span class="tag ${k}">${k}</span></td><td class="c">${k==='FLIP'?'–':rec(SR[k].s)}</td><td class="c">${rec(SR[k].b)}</td></tr>`).join('')}</table>
