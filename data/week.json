@@ -400,7 +400,7 @@
      25
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "11": {
    "sp": {
@@ -423,7 +423,7 @@
      26
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "13": {
    "sp": {
@@ -446,7 +446,7 @@
      34
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "15": {
    "sp": {
@@ -469,7 +469,7 @@
      26
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "17": {
    "sp": {
@@ -492,7 +492,7 @@
      25
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "19": {
    "sp": {
@@ -515,7 +515,7 @@
      28
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "21": {
    "sp": {
@@ -538,7 +538,7 @@
      18
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "23": {
    "sp": {
@@ -561,7 +561,7 @@
      23
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "25": {
    "sp": {
@@ -584,7 +584,7 @@
      18
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "27": {
    "sp": {
@@ -607,7 +607,7 @@
      26
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   },
   "29": {
    "sp": {
@@ -630,7 +630,7 @@
      15
     ]
    },
-   "src": "ScoresAndOdds · Sun 12 AM"
+   "src": "ScoresAndOdds · Sun 11:30 AM"
   }
  },
  "splitHist": {
@@ -712,6 +712,18 @@
      19,
      16
     ]
+   },
+   {
+    "t": "Sun 11:30 AM",
+    "m": 5.5,
+    "fav": [
+     81,
+     84
+    ],
+    "dog": [
+     19,
+     16
+    ]
    }
   ],
   "11": [
@@ -741,6 +753,18 @@
    },
    {
     "t": "Sun 12 AM",
+    "m": 6.5,
+    "fav": [
+     59,
+     59
+    ],
+    "dog": [
+     41,
+     41
+    ]
+   },
+   {
+    "t": "Sun 11:30 AM",
     "m": 6.5,
     "fav": [
      59,
@@ -788,6 +812,18 @@
      21,
      20
     ]
+   },
+   {
+    "t": "Sun 11:30 AM",
+    "m": 6.5,
+    "fav": [
+     79,
+     80
+    ],
+    "dog": [
+     21,
+     20
+    ]
    }
   ],
   "15": [
@@ -817,6 +853,18 @@
    },
    {
     "t": "Sun 12 AM",
+    "m": 9.5,
+    "fav": [
+     89,
+     87
+    ],
+    "dog": [
+     11,
+     13
+    ]
+   },
+   {
+    "t": "Sun 11:30 AM",
     "m": 9.5,
     "fav": [
      89,
@@ -864,6 +912,18 @@
      50,
      46
     ]
+   },
+   {
+    "t": "Sun 11:30 AM",
+    "m": 5.5,
+    "fav": [
+     50,
+     54
+    ],
+    "dog": [
+     50,
+     46
+    ]
    }
   ],
   "19": [
@@ -893,6 +953,18 @@
    },
    {
     "t": "Sun 12 AM",
+    "m": 14,
+    "fav": [
+     86,
+     83
+    ],
+    "dog": [
+     14,
+     17
+    ]
+   },
+   {
+    "t": "Sun 11:30 AM",
     "m": 14,
     "fav": [
      86,
@@ -940,6 +1012,18 @@
      58,
      59
     ]
+   },
+   {
+    "t": "Sun 11:30 AM",
+    "m": -3,
+    "fav": [
+     42,
+     41
+    ],
+    "dog": [
+     58,
+     59
+    ]
    }
   ],
   "23": [
@@ -969,6 +1053,18 @@
    },
    {
     "t": "Sun 12 AM",
+    "m": -1.5,
+    "fav": [
+     67,
+     58
+    ],
+    "dog": [
+     33,
+     42
+    ]
+   },
+   {
+    "t": "Sun 11:30 AM",
     "m": -1.5,
     "fav": [
      67,
@@ -1016,6 +1112,18 @@
      17,
      17
     ]
+   },
+   {
+    "t": "Sun 11:30 AM",
+    "m": 6.5,
+    "fav": [
+     83,
+     83
+    ],
+    "dog": [
+     17,
+     17
+    ]
    }
   ],
   "27": [
@@ -1054,6 +1162,18 @@
      70,
      71
     ]
+   },
+   {
+    "t": "Sun 11:30 AM",
+    "m": 6,
+    "fav": [
+     30,
+     29
+    ],
+    "dog": [
+     70,
+     71
+    ]
    }
   ],
   "29": [
@@ -1083,6 +1203,18 @@
    },
    {
     "t": "Sun 12 AM",
+    "m": 3,
+    "fav": [
+     40,
+     43
+    ],
+    "dog": [
+     60,
+     57
+    ]
+   },
+   {
+    "t": "Sun 11:30 AM",
     "m": 3,
     "fav": [
      40,
