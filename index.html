@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v14</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v15</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -301,13 +301,15 @@ function renderTrends(){const D=G.filter(done),B={};Object.keys(ADV).forEach(b=>
   if(g.brooks_correct)bk[g.brooks_correct==='Y'?0:1]++;if(g.stella_correct)sl[g.stella_correct==='Y'?0:1]++;if(ty[g.pick_type_brooks]&&g.brooks_correct)ty[g.pick_type_brooks][g.brooks_correct==='Y'?0:1]++}
  const SS={};for(const g of D){const k=String(+g.pool_line);(SS[k]=SS[k]||[0,0])[g.result==='fav covered'?0:1]++}
  const fp=a=>a[0]+a[1]?a[0]/(a[0]+a[1]):null,P=x=>x===null?'–':Math.round(x*100)+'%',RL={'1.5':'Rule: road team','8':'Rule: dog','8.5':'Rule: dog','9':'Rule: dog','9.5':'Rule: dog','10':'Rule: dog','10.5':'Rule: dog','13':'Rule: dog','13.5':'Rule: dog','14':'Rule: dog','14.5':'Rule: dog'};
- let h=`<div class="card"><h2>By spread</h2><div class="mute">Fav cover % · ${D.length} games this season · 20 yrs vs Vegas close, pushes out · Wtd = last 10 yrs count double · green = same lean both decades</div><table style="font-size:13px"><tr><th>Spread</th><th class="c">'26</th><th class="c">06–15</th><th class="c">16–25</th><th class="c">Wtd</th></tr>`;
+ let h=`<div class="card"><h2>By spread</h2><div class="mute">${D.length} games this season · rule = 20 yrs, last 10 count double</div><table><tr><th>Spread</th><th class="c">Fav</th><th class="c">Dog</th><th style="width:30%">Fav %</th></tr>`;
+ for(const[b,[f,d]]of Object.entries(B)){const p=f+d?f/(f+d):0;h+=`<tr><td><b>${b}</b><div class="do ${ADV[b][1]}">${ADV[b][0]}</div></td><td class="c">${f}</td><td class="c">${d}</td><td><div class="bar"><i style="width:${p*100}%"></i></div><span class="mute">${pct(f,f+d)}</span></td></tr>`}
+ h+=`</table><details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Show each spread</summary><div class="mute" style="font-size:12px;margin:6px 0">Fav cover % · 20 yrs vs Vegas close, pushes out · Wtd = last 10 yrs count double · green/blue = same lean both decades · grey = under 60 games</div><table style="font-size:13px"><tr><th>Spread</th><th class="c">'26</th><th class="c">06–15</th><th class="c">16–25</th><th class="c">Wtd</th></tr>`;
  for(const[k,[a,b]]of Object.entries(SPH).sort((x,y)=>x[0]-y[0])){const s=SS[k]||[0,0],pa=fp(a),pb=fp(b),n=a[0]+a[1]+b[0]+b[1],w=n?(a[0]+2*b[0])/(a[0]+a[1]+2*(b[0]+b[1])):null;
   const lean=n>=40&&pa!==null&&pb!==null&&((Math.round(w*100)<=47&&pa<.5&&pb<.5)?'dog':(Math.round(w*100)>=53&&pa>.5&&pb>.5)?'fav':'');
   const lab=lean?`<div class="do do${lean}">${lean==='dog'?'Dog':'Fav'} · ${Math.round((lean==='dog'?1-w:w)*100)}%</div>`:'';
-  h+=`<tr><td><b>${k}</b>${lab}${RL[k]?`<div class="mute" style="font-size:11px">${RL[k]}</div>`:''}</td><td class="c">${s[0]+s[1]?s[0]+'-'+s[1]:'–'}</td><td class="c">${P(pa)}</td><td class="c">${P(pb)}</td><td class="c"><b>${P(w)}</b><div class="mute" style="font-size:11px">${n}${a[2]+b[2]?' · '+(a[2]+b[2])+'P':''}</div></td></tr>`}
+  h+=`<tr${n<60?' style="opacity:.4"':''}><td><b>${k}</b>${lab}${RL[k]?`<div class="mute" style="font-size:11px">${RL[k]}</div>`:''}</td><td class="c">${s[0]+s[1]?s[0]+'-'+s[1]:'–'}</td><td class="c">${P(pa)}</td><td class="c">${P(pb)}</td><td class="c"><b>${P(w)}</b><div class="mute" style="font-size:11px">${n}${a[2]+b[2]?' · '+(a[2]+b[2])+'P':''}</div></td></tr>`}
  const row=(l,a,x)=>`<tr><td>${l}</td><td class="c">${a[0]}</td><td class="c">${a[1]}</td><td class="c">${pct(a[0],a[0]+a[1])}</td></tr>`;
- h+=`</table></div><div class="card"><h2>Dogs</h2><table><tr><th></th><th class="c">Covered</th><th class="c">Didn't</th><th class="c">%</th></tr>
+ h+=`</table></details></div><div class="card"><h2>Dogs</h2><table><tr><th></th><th class="c">Covered</th><th class="c">Didn't</th><th class="c">%</th></tr>
  ${row('<b>🏠 Home dog</b>',hd)}${row('<b>✈️ Road dog</b>',rd)}</table></div>
  <div class="card"><h2>Pick records</h2><table><tr><th></th><th class="c">Right</th><th class="c">Wrong</th><th class="c">%</th></tr>
  ${row('<b>Brooks</b> <span class="mute">since Wk 7</span>',bk)}${row('<b>Stella</b> <span class="mute">since Wk 9</span>',sl)}${row('<span class="tag EDGE">EDGE</span> picks',ty.EDGE)}${row('<span class="tag RULE">RULE</span> picks',ty.RULE)}${row('<span class="tag FLIP">FLIP</span> picks',ty.FLIP)}</table>
