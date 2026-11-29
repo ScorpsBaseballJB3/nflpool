@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v16</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v17</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -147,7 +147,7 @@ function sit(g){const L=+g.pool_line,T=parseFloat(g.total),M=g.market_line_sunda
  const gf=(W&&W.gameflags&&W.gameflags[g.fav_num])||[];
  return gf.map(t=>`<span class="flag" style="border-color:var(--acc)">${t}</span>`).join('')+out.map(t=>`<span class="flag">${t}</span>`).join('')}
 const KEY=`<details class="card key" ${LS.get('keyOpen',true)?'open':''} ontoggle="LS.set('keyOpen',this.open)"><summary><b>🔑 Key</b></summary><div class="keyg">
-<div>🏠</div><div>Home team</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury / QB news</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
+<div>🏠</div><div>Home team</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury · 🔴 big loss · 🟡 starter · ⚪ depth · % = snap share</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
 <div>💰</div><div>Edge vs Vegas · STRONG = take it</div><div>🔑</div><div>Half point off 3 or 7</div><div>📅</div><div>Weeks 15–18</div>
 <div>⭐</div><div>Claude's pick · <span class="tag EDGE">EDGE</span> beats Vegas · <span class="tag RULE">RULE</span> spread rule · <span class="tag FLIP">FLIP</span> vs public</div></div></details>`;
 /* ---------- live scores (ESPN) ---------- */
