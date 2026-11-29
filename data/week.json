@@ -244,13 +244,15 @@
  },
  "gameflags": {
   "23": [
-   "🩹 Purdy may miss",
+   "🩹 Brock Purdy OUT",
+   "🩹 Q. Nelson (G) OUT",
    "📈 Mkt now SEA -1.5"
   ],
   "17": [
    "📈 Mkt now NYJ -5.5"
   ],
   "27": [
+   "🩹 Powers-Johnson (G) OUT",
    "📈 Mkt now CLE -6"
   ],
   "13": [
@@ -258,6 +260,25 @@
    "🩹 Darrisaw (T) OUT",
    "🩹 Dotson (WR) OUT",
    "📈 Mkt now MIN -6.5"
+  ],
+  "9": [
+   "🩹 C. Ward (CB) OUT",
+   "🩹 J. Travis (T) OUT"
+  ],
+  "11": [
+   "🩹 D. Hunter (DE) OUT",
+   "🩹 Madubuike (DT) OUT"
+  ],
+  "21": [
+   "🩹 Drake Maye OUT",
+   "🩹 Justin Herbert OUT",
+   "🩹 A.J. Brown (WR) OUT"
+  ],
+  "25": [
+   "🩹 Carson Beck OUT"
+  ],
+  "29": [
+   "🩹 Winfield Jr. (S) OUT"
   ]
  },
  "splits": {
