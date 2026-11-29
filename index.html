@@ -85,6 +85,8 @@ applyTheme(LS.get('theme','auto'));$('#theme').onclick=()=>{const t=THEMES[(THEM
 const ESPN={WAS:'WSH'},esp=a=>ESPN[a]||a,TABS=['week','race','stats','history'];
 let G=[],W=null,S=null,who=LS.get('who','BROOKS'),tab=LS.get('tab','week'),liveTimer=null,liveBoth=LS.get('liveBoth',false);
 function csv(t){const L=t.trim().split(/\r?\n/),h=L[0].split(',');return L.slice(1).map(l=>{const v=l.split(',');const o={};h.forEach((k,i)=>o[k]=v[i]||'');return o})}
+// 2006–25 reg season vs Vegas close: [[favCov,dogCov,push] 2006–15, same 2016–25]
+const SPH={"1":[[149,128,7],[87,95,0]],"1.5":[[21,17,0],[48,45,0]],"2":[[17,22,2],[34,28,1]],"2.5":[[66,70,0],[130,137,0]],"3":[[163,212,31],[164,174,38]],"3.5":[[119,113,0],[137,136,0]],"4":[[69,59,4],[47,62,2]],"4.5":[[46,50,0],[40,46,0]],"5":[[31,26,1],[29,27,0]],"5.5":[[38,39,0],[55,76,0]],"6":[[53,66,3],[59,55,6]],"6.5":[[50,65,0],[62,62,0]],"7":[[90,85,10],[73,65,8]],"7.5":[[34,39,0],[68,78,0]],"8":[[14,9,0],[19,13,0]],"8.5":[[7,4,0],[19,23,0]],"9":[[47,46,0],[3,13,0]],"9.5":[[41,39,0],[22,21,0]],"10":[[41,50,6],[20,35,6]],"10.5":[[22,24,0],[30,29,0]],"11":[[16,19,0],[12,9,1]],"11.5":[[7,8,0],[8,5,0]],"12":[[3,9,0],[5,2,0]],"12.5":[[5,9,0],[18,4,0]],"13":[[20,15,0],[15,10,0]],"13.5":[[9,15,0],[8,17,0]],"14":[[16,19,1],[17,21,2]],"14.5":[[3,4,0],[4,8,0]]};
 const bucket=x=>x<=1.5?'1.5':x<=2.5?'2.5':x<=4.5?'3–4.5':x<=7.5?'5.5–7.5':x<=10.5?'8–10.5':x<=12.5?'11–12.5':x<=14.5?'13–14.5':'15+';
 const ADV={'1.5':['Road team · 55%','doflip'],'2.5':['Coin flip','doflip'],'3–4.5':['Coin flip','doflip'],'5.5–7.5':['Coin flip','doflip'],'8–10.5':['Dog · 53%','dodog'],'11–12.5':['Coin flip','doflip'],'13–14.5':['Dog · 55%','dodog'],'15+':['Coin flip','doflip']};
 const done=g=>g.result==='fav covered'||g.result==='dog covered';
@@ -127,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v13</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v14</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -297,8 +299,13 @@ function renderTrends(){const D=G.filter(done),B={};Object.keys(ADV).forEach(b=>
  let hd=[0,0],rd=[0,0],bk=[0,0],sl=[0,0],ty={EDGE:[0,0],RULE:[0,0],FLIP:[0,0]};
  for(const g of D){const f=g.result==='fav covered';B[bucket(+g.pool_line)][f?0:1]++;if(g.home==='dog')hd[f?1:0]++;if(g.home==='fav')rd[f?1:0]++;
   if(g.brooks_correct)bk[g.brooks_correct==='Y'?0:1]++;if(g.stella_correct)sl[g.stella_correct==='Y'?0:1]++;if(ty[g.pick_type_brooks]&&g.brooks_correct)ty[g.pick_type_brooks][g.brooks_correct==='Y'?0:1]++}
- let h=`<div class="card"><h2>By spread</h2><div class="mute">${D.length} games this season · rule = 20 yrs, last 10 count double</div><table><tr><th>Spread</th><th class="c">Fav</th><th class="c">Dog</th><th style="width:30%">Fav %</th></tr>`;
- for(const[b,[f,d]]of Object.entries(B)){const p=f+d?f/(f+d):0;h+=`<tr><td><b>${b}</b><div class="do ${ADV[b][1]}">${ADV[b][0]}</div></td><td class="c">${f}</td><td class="c">${d}</td><td><div class="bar"><i style="width:${p*100}%"></i></div><span class="mute">${pct(f,f+d)}</span></td></tr>`}
+ const SS={};for(const g of D){const k=String(+g.pool_line);(SS[k]=SS[k]||[0,0])[g.result==='fav covered'?0:1]++}
+ const fp=a=>a[0]+a[1]?a[0]/(a[0]+a[1]):null,P=x=>x===null?'–':Math.round(x*100)+'%',RL={'1.5':'Rule: road team','8':'Rule: dog','8.5':'Rule: dog','9':'Rule: dog','9.5':'Rule: dog','10':'Rule: dog','10.5':'Rule: dog','13':'Rule: dog','13.5':'Rule: dog','14':'Rule: dog','14.5':'Rule: dog'};
+ let h=`<div class="card"><h2>By spread</h2><div class="mute">Fav cover % · ${D.length} games this season · 20 yrs vs Vegas close, pushes out · Wtd = last 10 yrs count double · green = same lean both decades</div><table style="font-size:13px"><tr><th>Spread</th><th class="c">'26</th><th class="c">06–15</th><th class="c">16–25</th><th class="c">Wtd</th></tr>`;
+ for(const[k,[a,b]]of Object.entries(SPH).sort((x,y)=>x[0]-y[0])){const s=SS[k]||[0,0],pa=fp(a),pb=fp(b),n=a[0]+a[1]+b[0]+b[1],w=n?(a[0]+2*b[0])/(a[0]+a[1]+2*(b[0]+b[1])):null;
+  const lean=n>=40&&pa!==null&&pb!==null&&((Math.round(w*100)<=47&&pa<.5&&pb<.5)?'dog':(Math.round(w*100)>=53&&pa>.5&&pb>.5)?'fav':'');
+  const lab=lean?`<div class="do do${lean}">${lean==='dog'?'Dog':'Fav'} · ${Math.round((lean==='dog'?1-w:w)*100)}%</div>`:'';
+  h+=`<tr><td><b>${k}</b>${lab}${RL[k]?`<div class="mute" style="font-size:11px">${RL[k]}</div>`:''}</td><td class="c">${s[0]+s[1]?s[0]+'-'+s[1]:'–'}</td><td class="c">${P(pa)}</td><td class="c">${P(pb)}</td><td class="c"><b>${P(w)}</b><div class="mute" style="font-size:11px">${n}${a[2]+b[2]?' · '+(a[2]+b[2])+'P':''}</div></td></tr>`}
  const row=(l,a,x)=>`<tr><td>${l}</td><td class="c">${a[0]}</td><td class="c">${a[1]}</td><td class="c">${pct(a[0],a[0]+a[1])}</td></tr>`;
  h+=`</table></div><div class="card"><h2>Dogs</h2><table><tr><th></th><th class="c">Covered</th><th class="c">Didn't</th><th class="c">%</th></tr>
  ${row('<b>🏠 Home dog</b>',hd)}${row('<b>✈️ Road dog</b>',rd)}</table></div>
