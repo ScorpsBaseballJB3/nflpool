@@ -162,14 +162,14 @@
    "keep": true
   },
   {
-   "num": 28,
-   "team": "LV",
-   "opp": "CLE",
+   "num": 27,
+   "team": "CLE",
+   "opp": "LV",
    "fav": "CLE",
    "dog": "LV",
    "line": 4.5,
-   "tag": "FLIP",
-   "why": "Coin flip · total 41.5",
+   "tag": "EDGE",
+   "why": "Pool -4.5 vs mkt -6",
    "flags": [],
    "keep": true
   },

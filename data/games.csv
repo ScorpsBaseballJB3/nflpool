@@ -157,5 +157,5 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 12,21,LAC,1.5,NE,fav,pending,-3,35.5,dog,,fav,,RULE,,
 12,23,SF,3.5,SEA,fav,pending,-1.5,41.5,dog,,dog,,EDGE,,
 12,25,WAS,7.5,ARI,dog,pending,6.5,41.5,dog,,dog,,FLIP,,
-12,27,CLE,4.5,LV,fav,pending,6,38.5,dog,,fav,,FLIP,,
+12,27,CLE,4.5,LV,fav,pending,6,38.5,fav,,fav,,EDGE,,
 12,29,TB,2.5,CAR,fav,pending,3,43.5,fav,,fav,,EDGE,,
