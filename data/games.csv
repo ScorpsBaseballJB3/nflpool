@@ -31,7 +31,7 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 3,1,GB,7.5,ATL,fav,dog covered,4.5,43.5,,,,,,14,35
 3,3,BUF,6.5,LAC,fav,fav covered,7,50.5,,,,,,24,16
 3,5,CAR,2.5,CLE,dog,dog covered,2.5,41.5,,,,,,18,21
-3,7,DET,7.5,NYJ,fav,dog covered,7,49.5,,,,,,31,24
+3,7,DET,7,NYJ,fav,push,7,49.5,,,,,,31,24
 3,9,HOU,1.5,IND,dog,dog covered,1.5,41.5,,,,,,17,19
 3,11,JAX,1.5,NE,fav,fav covered,3,46.5,,,,,,35,6
 3,13,KC,10.5,MIA,dog,fav covered,10,45.5,,,,,,24,10
@@ -40,7 +40,7 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 3,19,SEA,4.5,WAS,dog,dog covered,8.5,40.5,,,,,,31,33
 3,21,SF,8.5,ARI,fav,dog covered,7.5,48.5,,,,,,36,30
 3,23,MIN,2.5,TB,dog,fav covered,1.5,42.5,,,,,,23,16
-3,25,BAL,3.5,DAL,neutral,dog covered,3,53.5,,,,,,34,31
+3,25,BAL,3,DAL,neutral,push,3,53.5,,,,,,34,31
 3,27,NO,3.5,LV,fav,dog covered,3.5,43.5,,,,,,27,35
 3,29,LAR,2.5,DEN,dog,dog covered,-1.5,43.5,,,,,,26,30
 3,31,PHI,4.5,CHI,dog,dog covered,3.5,42.5,,,,,,7,27
