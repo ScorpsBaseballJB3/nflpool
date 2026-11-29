@@ -102,14 +102,14 @@
    "keep": true
   },
   {
-   "num": 18,
-   "team": "MIA",
-   "opp": "NYJ",
+   "num": 17,
+   "team": "NYJ",
+   "opp": "MIA",
    "fav": "NYJ",
    "dog": "MIA",
    "line": 3.5,
-   "tag": "FLIP",
-   "why": "Coin flip · div + total",
+   "tag": "EDIT",
+   "why": "Edge: mkt NYJ -5.5",
    "flags": [],
    "keep": true
   },
@@ -240,7 +240,7 @@
   }
  ],
  "logged": {
-  "BROOKS": "2026-11-29T16:38:24Z",
+  "BROOKS": "2026-11-29T16:39:30Z",
   "STELLA": "2026-11-29T14:37:50Z"
  },
  "gameflags": {
