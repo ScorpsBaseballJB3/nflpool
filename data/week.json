@@ -78,14 +78,14 @@
    "keep": true
   },
   {
-   "num": 13,
-   "team": "MIN",
-   "opp": "ATL",
+   "num": 14,
+   "team": "ATL",
+   "opp": "MIN",
    "fav": "MIN",
    "dog": "ATL",
    "line": 6.5,
-   "tag": "EDGE",
-   "why": "Under the 7 (mkt -7)",
+   "tag": "FLIP",
+   "why": "Coin flip · vs public",
    "flags": [],
    "keep": true
   },
