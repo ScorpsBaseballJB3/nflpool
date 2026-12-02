@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v17</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v18</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -153,7 +153,7 @@ const KEY=`<details class="card key" ${LS.get('keyOpen',true)?'open':''} ontoggl
 /* ---------- live scores (ESPN) ---------- */
 let LIVE={ev:{},any:false,ok:false};
 async function fetchLive(){clearTimeout(liveTimer);
- try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?_='+Date.now()).then(r=>r.json());const ev={};let any=false;
+ try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week='+((W&&W.week)||'')+'&dates='+(((W&&W.lockAt)||'').slice(0,4)||new Date().getFullYear())+'&_='+Date.now()).then(r=>r.json());const ev={};let any=false;
   for(const e of d.events||[]){const c=e.competitions[0],t={};c.competitors.forEach(x=>t[x.team.abbreviation]=+x.score||0);ev[Object.keys(t).sort().join('-')]={t,state:e.status.type.state,detail:e.status.type.shortDetail,date:e.date};if(e.status.type.state==='in')any=true}
   LIVE={ev,any,ok:true}}catch(e){LIVE.ok=false}
  if(W&&!fillMode)renderWeek();if(LIVE.any&&tab==='week')liveTimer=setTimeout(fetchLive,60000)}
