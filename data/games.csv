@@ -148,17 +148,17 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 12,3,DAL,8.5,PHI,fav,dog covered,8.5,47.5,fav,N,fav,N,EDIT,38,39
 12,5,BUF,2.5,KC,fav,fav covered,3,46.5,fav,Y,fav,Y,EDGE,13,10
 12,7,DEN,2.5,PIT,dog,dog covered,4.5,36.5,fav,N,fav,N,EDGE,5,27
-12,9,NYG,6.5,IND,dog,pending,5.5,41.5,dog,,fav,,FLIP,,
-12,11,HOU,6.5,BAL,fav,pending,6.5,47.5,dog,,fav,,FLIP,,
-12,13,MIN,6.5,ATL,fav,pending,6.5,41.5,dog,,fav,,FLIP,,
-12,15,CIN,9.5,NO,fav,pending,9.5,48.5,dog,,dog,,RULE,,
-12,17,NYJ,3.5,MIA,dog,pending,5.5,39.5,fav,,fav,,EDIT,,
-12,19,JAX,14.5,TEN,fav,pending,14,48.5,dog,,dog,,RULE,,
-12,21,LAC,1.5,NE,fav,pending,-3,35.5,dog,,dog,,RULE,,
-12,23,SF,3.5,SEA,fav,pending,-1.5,41.5,dog,,dog,,EDGE,,
-12,25,WAS,7.5,ARI,dog,pending,6.5,41.5,dog,,fav,,FLIP,,
-12,27,CLE,4.5,LV,fav,pending,6,38.5,fav,,fav,,EDGE,,
-12,29,TB,2.5,CAR,fav,pending,3,43.5,fav,,fav,,EDGE,,
+12,9,NYG,6.5,IND,dog,dog covered,5.5,41.5,dog,Y,fav,N,FLIP,34,30
+12,11,HOU,6.5,BAL,fav,dog covered,6.5,47.5,dog,Y,fav,N,FLIP,26,23
+12,13,MIN,6.5,ATL,fav,fav covered,6.5,41.5,dog,N,fav,Y,FLIP,28,14
+12,15,CIN,9.5,NO,fav,fav covered,9.5,48.5,dog,N,dog,N,RULE,19,9
+12,17,NYJ,3.5,MIA,dog,fav covered,5.5,39.5,fav,Y,fav,Y,EDIT,23,12
+12,19,JAX,14.5,TEN,fav,fav covered,14,48.5,dog,N,dog,N,RULE,37,20
+12,21,LAC,1.5,NE,fav,dog covered,-3,35.5,dog,Y,dog,Y,RULE,10,35
+12,23,SF,3.5,SEA,fav,dog covered,-1.5,41.5,dog,Y,dog,Y,EDGE,20,17
+12,25,WAS,7.5,ARI,dog,fav covered,6.5,41.5,dog,N,fav,Y,FLIP,27,17
+12,27,CLE,4.5,LV,fav,dog covered,6,38.5,fav,N,fav,N,EDGE,13,16
+12,29,TB,2.5,CAR,fav,dog covered,3,43.5,fav,N,fav,N,EDGE,20,38
 13,1,TB,6.5,LAC,fav,pending,,,,,,,,,
 13,3,SF,6.5,NYG,dog,pending,,,,,,,,,
 13,5,CHI,3.5,JAX,fav,pending,,,,,,,,,
