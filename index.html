@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v18</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v19</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -211,7 +211,7 @@ function renderBoth(){const R=wkRows(),B=Object.fromEntries(card('BROOKS').map(p
  $('#week').innerHTML=stripHTML('BOTH')+meterHTML('BROOKS')+(hasS?meterHTML('STELLA'):'')+`<div class="card"><h2>Brooks vs Stella</h2><div class="mute">${hasS?`Split on ${nd} game${nd===1?'':'s'} (highlighted)`:'Stella’s picks not in yet'}</div><table class="cmp"><tr><th>Game</th><th class="c">Brooks</th><th class="c">Stella</th></tr>${t}</table><div class="mute" style="margin-top:6px">TB · Brooks ${tieb('BROOKS')||'–'} · Stella ${tieb('STELLA')||'–'}</div></div>`}
 function resetEdits(){LS.set(ekey(who),{});renderWeek()}
 /* ---------- Fill out my sheet ---------- */
-function getFill(){return LS.get(fkey(who),{s:{},tb:''})}
+function getFill(){return LS.get(fkey(who),null)||{s:{...official(who)},tb:''}}
 function started(g){if(done(g))return true;const e=gev(g);if(e&&e.state!=='pre')return true;const k=kickOf(g);return !!(k&&k.getTime()<=Date.now())}
 const gByF=f=>wkRows().find(g=>+g.fav_num===+f);
 function setPick(f,side){const g=gByF(f);if(g&&started(g))return;const x=getFill();x.s[f]=side;x.t=Date.now();LS.set(fkey(who),x);renderFill(true)}
@@ -229,7 +229,7 @@ function tbHelp(inFill){const m=mnfInfo();if(!m)return '';const mu=m.home==='fav
  return `<div class="mute" style="margin-top:6px;font-size:13px">🏈 MNF ${mu} · total <b>${m.T}</b> · pick <b>${m.sug}</b>${inFill?` <button class="btn alt" style="padding:4px 10px;margin:0 0 0 6px" onclick="setTb(${m.sug});renderFill(true)">Use ${m.sug}</button>`:''}</div>`}
 function renderFill(keepScroll){const y=scrollY,x=getFill(),off=official('BROOKS'),R=wkRows();
  let h=`<div class="card"><h2>✏️ ${nm(who)} · Week ${W.week}</h2>
- <div style="display:flex;align-items:center;gap:10px"><span class="mute">Tiebreaker</span><input class="tb" type="number" inputmode="numeric" value="${x.tb}" placeholder="${W.tiebreaker||''}" oninput="setTb(this.value)"></div>${tbHelp(true)}
+ <div style="display:flex;align-items:center;gap:10px"><span class="mute">Tiebreaker</span><input class="tb" type="number" inputmode="numeric" value="${x.tb}" placeholder="${(who==='STELLA'?(W.stella&&W.stella.tiebreaker):W.tiebreaker)||''}" oninput="setTb(this.value)"></div>${tbHelp(true)}
  <div><button class="btn alt" onclick="useClaude()">⭐ Use Claude's picks</button><button class="btn alt" onclick="clearFill()">Clear</button></div></div>`;
  h+=KEY;if(!R.length)h+='<div class="card mute">Games not loaded yet.</div>';
  for(const grp of byDay(R,g=>g)){h+=`<div class="day" style="margin:14px 2px 6px">${grp.l}</div>`;
