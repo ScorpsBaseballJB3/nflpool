@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v19</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v20</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -362,10 +362,6 @@ function renderRace(){const P=S.players,names=Object.keys(P),tot=n=>P[n].reduce(
  const leg=ks=>`<div class="legend">${ks.map(([k,t])=>`<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="${sty[k].c}" stroke-width="${sty[k].w}" stroke-dasharray="${sty[k].d}"/></svg>${t}</span>`).join('')}</div>`;
  const gap=a=>a.map((v,i)=>v-w4[i]);
  const L1=[{k:'lead',n:'1st',v:gap(w1)},{k:'you',n:'You',v:gap(ser.BROOKS)}];if(ser.STELLA.length)L1.push({k:'stella',n:'Stella',v:gap(ser.STELLA)});
- h+=`<div class="card"><h2>Gap to 4th</h2><div class="mute">Above 0 = in the money</div>${chart(L1,'4th place','g4')}${leg([['you','You'],['stella','Stella'],['lead','Leader']])}</div>`;
- const pc=a=>a.map((v,i)=>Math.round((v-S.target*(i+1)/S.weeks)*10)/10);
- const L2=[{k:'lead',n:'1st',v:pc(w1)},{k:'fourth',n:'4th',v:pc(w4)},{k:'you',n:'You',v:pc(ser.BROOKS)}];if(ser.STELLA.length)L2.push({k:'stella',n:'Stella',v:pc(ser.STELLA)});
- h+=`<div class="card"><h2>Ahead / behind ${S.target} pace</h2><div class="mute">0 = on pace (${(S.target/S.weeks).toFixed(1)}/wk)</div>${chart(L2,S.target+' pace','pc')}${leg([['you','You'],['stella','Stella'],['lead','Leader'],['fourth','4th place']])}</div>`;
  const avg=[...Array(n).keys()].map(i=>{const a=names.map(x=>P[x][i]).filter(v=>v>0);return a.reduce((p,q)=>p+q,0)/a.length});
  {const Wd=340,Hd=190,L=24,T=10,B=22,mx=Math.max(12,...P.BROOKS,...(P.STELLA||[])),bw=(Wd-L-8)/n,Y=v=>T+(mx-v)*(Hd-T-B)/mx,hasS=!!P.STELLA;let g=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="font:10px Arial">`;
   for(let v=0;v<=mx;v+=2)g+=`<line x1="${L}" x2="${Wd-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#94a3b8" stroke-width=".4"/><text x="${L-4}" y="${Y(v)+3}" text-anchor="end" fill="currentColor">${v}</text>`;
