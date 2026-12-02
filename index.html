@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v21</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v22</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -154,12 +154,13 @@ const KEY=`<details class="card key" ${LS.get('keyOpen',true)?'open':''} ontoggl
 let LIVE={ev:{},any:false,ok:false},REC={};
 function recOf(x){const r={};(x.records||[]).forEach(q=>{const n=((q.type||'')+' '+(q.name||'')).toLowerCase();if(/total|overall|ytd/.test(n)&&!r.all)r.all=q.summary;else if(/home/.test(n))r.home=q.summary;else if(/road|away/.test(n))r.away=q.summary});return r}
 function recTxt(team,isHome,neutral){const r=REC[esp(team)];if(!r||!r.all)return'';return ' · '+r.all+(neutral?'':' ('+((isHome?r.home:r.away)||'–')+(isHome?' home':' away')+')')}
+function espnRange(){const ks=W&&W.kick?Object.values(W.kick).map(k=>new Date(k)).filter(d=>!isNaN(d)):[];if(!ks.length)return'';const f=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).replace(/-/g,'');const t=ks.map(d=>d.getTime());return'dates='+f(new Date(Math.min(...t)))+'-'+f(new Date(Math.max(...t)))+'&'}
 async function fetchLive(){clearTimeout(liveTimer);
- try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week='+((W&&W.week)||'')+'&dates='+(((W&&W.lockAt)||'').slice(0,4)||new Date().getFullYear())+'&_='+Date.now()).then(r=>r.json());const ev={};let any=false;
+ try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?'+espnRange()+'_='+Date.now()).then(r=>r.json());const ev={};let any=false;
   for(const e of d.events||[]){const c=e.competitions[0],t={};c.competitors.forEach(x=>{t[x.team.abbreviation]=+x.score||0;REC[x.team.abbreviation]=recOf(x)});ev[Object.keys(t).sort().join('-')]={t,state:e.status.type.state,detail:e.status.type.shortDetail,date:e.date};if(e.status.type.state==='in')any=true}
   LIVE={ev,any,ok:true}}catch(e){LIVE.ok=false}
  if(W)fillMode?renderFill(true):renderWeek();if(LIVE.any&&tab==='week')liveTimer=setTimeout(fetchLive,60000)}
-const gev=g=>LIVE.ev[[esp(g.favorite),esp(g.underdog)].sort().join('-')];
+const gev=g=>{const e=LIVE.ev[[esp(g.favorite),esp(g.underdog)].sort().join('-')];if(!e)return e;const k=W&&W.kick&&W.kick[g.fav_num];if(k&&e.date&&Math.abs(Date.parse(e.date)-Date.parse(k))>2*864e5)return undefined;return e};
 function status(p){const g=p.g,e=gev(g);
  if(done(g))return{st:won(p)?'W':'L',sc:g.fav_score?`${p.fav} ${g.fav_score}–${g.dog_score} ${p.dog} · Final`:'Final'};
  if(!e||e.state==='pre')return{st:'pre',sc:''};
