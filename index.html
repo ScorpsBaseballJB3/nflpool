@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v20</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v21</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -151,12 +151,14 @@ const KEY=`<details class="card key" ${LS.get('keyOpen',true)?'open':''} ontoggl
 <div>💰</div><div>Edge vs Vegas · STRONG = take it</div><div>🔑</div><div>Half point off 3 or 7</div><div>📅</div><div>Weeks 15–18</div>
 <div>⭐</div><div>Claude's pick · <span class="tag EDGE">EDGE</span> beats Vegas · <span class="tag RULE">RULE</span> spread rule · <span class="tag FLIP">FLIP</span> vs public</div></div></details>`;
 /* ---------- live scores (ESPN) ---------- */
-let LIVE={ev:{},any:false,ok:false};
+let LIVE={ev:{},any:false,ok:false},REC={};
+function recOf(x){const r={};(x.records||[]).forEach(q=>{const n=((q.type||'')+' '+(q.name||'')).toLowerCase();if(/total|overall|ytd/.test(n)&&!r.all)r.all=q.summary;else if(/home/.test(n))r.home=q.summary;else if(/road|away/.test(n))r.away=q.summary});return r}
+function recTxt(team,isHome,neutral){const r=REC[esp(team)];if(!r||!r.all)return'';return ' · '+r.all+(neutral?'':' ('+((isHome?r.home:r.away)||'–')+(isHome?' home':' away')+')')}
 async function fetchLive(){clearTimeout(liveTimer);
  try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week='+((W&&W.week)||'')+'&dates='+(((W&&W.lockAt)||'').slice(0,4)||new Date().getFullYear())+'&_='+Date.now()).then(r=>r.json());const ev={};let any=false;
-  for(const e of d.events||[]){const c=e.competitions[0],t={};c.competitors.forEach(x=>t[x.team.abbreviation]=+x.score||0);ev[Object.keys(t).sort().join('-')]={t,state:e.status.type.state,detail:e.status.type.shortDetail,date:e.date};if(e.status.type.state==='in')any=true}
+  for(const e of d.events||[]){const c=e.competitions[0],t={};c.competitors.forEach(x=>{t[x.team.abbreviation]=+x.score||0;REC[x.team.abbreviation]=recOf(x)});ev[Object.keys(t).sort().join('-')]={t,state:e.status.type.state,detail:e.status.type.shortDetail,date:e.date};if(e.status.type.state==='in')any=true}
   LIVE={ev,any,ok:true}}catch(e){LIVE.ok=false}
- if(W&&!fillMode)renderWeek();if(LIVE.any&&tab==='week')liveTimer=setTimeout(fetchLive,60000)}
+ if(W)fillMode?renderFill(true):renderWeek();if(LIVE.any&&tab==='week')liveTimer=setTimeout(fetchLive,60000)}
 const gev=g=>LIVE.ev[[esp(g.favorite),esp(g.underdog)].sort().join('-')];
 function status(p){const g=p.g,e=gev(g);
  if(done(g))return{st:won(p)?'W':'L',sc:g.fav_score?`${p.fav} ${g.fav_score}–${g.dog_score} ${p.dog} · Final`:'Final'};
@@ -236,8 +238,8 @@ function renderFill(keepScroll){const y=scrollY,x=getFill(),off=official('BROOKS
   for(const g of grp.items){const f=+g.fav_num,lk=started(g),sel=x.s[f]||(lk?official(who)[f]:undefined),sug=off[f],meta=W.picks.find(p=>p.num===(sug==='fav'?f:f+1))||{};
    const mk=g.market_line_sunday?` · mkt ${g.market_line_sunday}`:'';
    h+=`<div class="card"><div class="mute">#${f}/${f+1} · ${g.pool_line}${mk}${g.home==='neutral'?' · neutral':''}</div>
-   ${lk?'<div class="mute" style="margin:4px 0">🔒 Started — locked</div>':''}<div class="opts" ${lk?'style="opacity:.6;pointer-events:none"':''}><button class="opt ${sel==='fav'?'sel':''}" onclick="setPick(${f},'fav')">${sug==='fav'?'<span class="star">⭐</span>':''}${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}<small>#${f} · fav</small></button>
-   <button class="opt ${sel==='dog'?'sel':''}" onclick="setPick(${f},'dog')">${sug==='dog'?'<span class="star">⭐</span>':''}${g.underdog}${g.home==='dog'?' 🏠':''} +${g.pool_line}<small>#${f+1} · dog</small></button></div><div class="sit">${sit(g)}</div>${splitsHTML(g)}
+   ${lk?'<div class="mute" style="margin:4px 0">🔒 Started — locked</div>':''}<div class="opts" ${lk?'style="opacity:.6;pointer-events:none"':''}><button class="opt ${sel==='fav'?'sel':''}" onclick="setPick(${f},'fav')">${sug==='fav'?'<span class="star">⭐</span>':''}${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}<small>#${f} · fav${recTxt(g.favorite,g.home==='fav',g.home==='neutral')}</small></button>
+   <button class="opt ${sel==='dog'?'sel':''}" onclick="setPick(${f},'dog')">${sug==='dog'?'<span class="star">⭐</span>':''}${g.underdog}${g.home==='dog'?' 🏠':''} +${g.pool_line}<small>#${f+1} · dog${recTxt(g.underdog,g.home==='dog',g.home==='neutral')}</small></button></div><div class="sit">${sit(g)}</div>${splitsHTML(g)}
    ${sug&&(meta.tag||meta.why)?`<div class="mute" style="margin-top:6px">⭐ ${meta.tag?`<span class="tag ${meta.tag}" style="margin:0 4px 0 0">${meta.tag}</span>`:''}${meta.why||''}</div>`:''}</div>`}}
  h+=`<div class="card"><button class="btn alt" onclick="copyForClaude()">📤 Send picks to Claude</button></div><div class="fillpad"></div>
  <div class="fillfoot"><div class="grow" id="fcount">${fillCount()}</div><button class="btn" onclick="showSheet()">🖨️ Sheet</button><button class="btn alt" onclick="fillMode=false;renderWeek()">Done</button></div>`;
