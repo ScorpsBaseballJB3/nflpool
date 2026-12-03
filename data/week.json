@@ -149,7 +149,16 @@
    "flags": []
   }
  ],
- "recheck": [],
+ "recheck": [
+  {
+   "num": 7,
+   "why": "Shough DNP — if out, GB line jumps; NO pick may flip"
+  },
+  {
+   "num": 19,
+   "why": "Maye DNP — if out, BUF -9.5 becomes an edge"
+  }
+ ],
  "stella": {
   "picks": [],
   "tiebreaker": ""
@@ -181,6 +190,7 @@
    "📈 Mkt CHI -3 (JAX +3.5 through the 3)"
   ],
   "11": [
+   "🩹 CIN Higgins (WR) DNP",
    "📈 Mkt CIN -7"
   ],
   "13": [
@@ -191,6 +201,22 @@
   ],
   "21": [
    "📈 Mkt MIN -7"
+  ],
+  "7": [
+   "🩹 NO Tyler Shough (QB) DNP"
+  ],
+  "19": [
+   "🩹 NE Drake Maye (QB) DNP"
+  ],
+  "17": [
+   "🩹 ARI Carson Beck (QB) DNP"
+  ],
+  "3": [
+   "🩹 SF T. Williams (T) DNP",
+   "🩹 SF McCaffrey (RB) DNP"
+  ],
+  "1": [
+   "🩹 LAC Herbert (QB) LP · Mack (DE) DNP"
   ]
  },
  "splits": {
