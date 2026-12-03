@@ -1,10 +1,154 @@
 {
  "week": 13,
  "title": "Week 13 · Dec 6–8",
- "tiebreaker": "",
+ "tiebreaker": 47,
  "lockAt": "2026-12-06T13:00:00-05:00",
- "note": "Games loaded · Claude’s card comes Sat 7:30 PM",
- "picks": [],
+ "note": "Early card (Thu 2:40 AM) · Saturday 7:30 PM run updates it",
+ "picks": [
+  {
+   "num": 2,
+   "team": "LAC",
+   "opp": "TB",
+   "fav": "TB",
+   "dog": "LAC",
+   "line": 6.5,
+   "tag": "FLIP",
+   "why": "Fade 73% public on TB",
+   "flags": []
+  },
+  {
+   "num": 4,
+   "team": "NYG",
+   "opp": "SF",
+   "fav": "SF",
+   "dog": "NYG",
+   "line": 6.5,
+   "tag": "FLIP",
+   "why": "Fade 72% on SF; Pinnacle 6",
+   "flags": []
+  },
+  {
+   "num": 6,
+   "team": "JAX",
+   "opp": "CHI",
+   "fav": "CHI",
+   "dog": "JAX",
+   "line": 3.5,
+   "tag": "EDGE",
+   "why": "Through the 3 (mkt -3)",
+   "flags": []
+  },
+  {
+   "num": 8,
+   "team": "NO",
+   "opp": "GB",
+   "fav": "GB",
+   "dog": "NO",
+   "line": 6.5,
+   "tag": "FLIP",
+   "why": "Fade 78% on GB; mkt 6",
+   "flags": []
+  },
+  {
+   "num": 10,
+   "team": "ATL",
+   "opp": "DET",
+   "fav": "DET",
+   "dog": "ATL",
+   "line": 5.5,
+   "tag": "FLIP",
+   "why": "Fade 87% public on DET",
+   "flags": []
+  },
+  {
+   "num": 12,
+   "team": "CLE",
+   "opp": "CIN",
+   "fav": "CIN",
+   "dog": "CLE",
+   "line": 7.5,
+   "tag": "EDGE",
+   "why": "Through the 7 (mkt -7)",
+   "flags": []
+  },
+  {
+   "num": 14,
+   "team": "TEN",
+   "opp": "WAS",
+   "fav": "WAS",
+   "dog": "TEN",
+   "line": 5.5,
+   "tag": "EDGE",
+   "why": "1 pt better (mkt -4.5)",
+   "flags": []
+  },
+  {
+   "num": 15,
+   "team": "DEN",
+   "opp": "MIA",
+   "fav": "DEN",
+   "dog": "MIA",
+   "line": 14.5,
+   "tag": "EDGE",
+   "why": "2 pts better (mkt -16.5)",
+   "flags": []
+  },
+  {
+   "num": 18,
+   "team": "ARI",
+   "opp": "PHI",
+   "fav": "PHI",
+   "dog": "ARI",
+   "line": 4.5,
+   "tag": "FLIP",
+   "why": "Fade 76% on PHI",
+   "flags": []
+  },
+  {
+   "num": 20,
+   "team": "NE",
+   "opp": "BUF",
+   "fav": "BUF",
+   "dog": "NE",
+   "line": 9.5,
+   "tag": "RULE",
+   "why": "8–10.5 → dog",
+   "flags": []
+  },
+  {
+   "num": 21,
+   "team": "MIN",
+   "opp": "CAR",
+   "fav": "MIN",
+   "dog": "CAR",
+   "line": 6.5,
+   "tag": "EDGE",
+   "why": "Under the 7 (mkt -7)",
+   "flags": []
+  },
+  {
+   "num": 23,
+   "team": "HOU",
+   "opp": "PIT",
+   "fav": "HOU",
+   "dog": "PIT",
+   "line": 2.5,
+   "tag": "FLIP",
+   "why": "Fade 60% on PIT",
+   "flags": []
+  },
+  {
+   "num": 25,
+   "team": "SEA",
+   "opp": "DAL",
+   "fav": "SEA",
+   "dog": "DAL",
+   "line": 6.5,
+   "tag": "FLIP",
+   "why": "Fade 65% on DAL",
+   "flags": []
+  }
+ ],
  "recheck": [],
  "stella": {
   "picks": [],
