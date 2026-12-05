@@ -151,12 +151,12 @@
  ],
  "recheck": [
   {
-   "num": 7,
-   "why": "Shough DNP all week — watch Fri status"
+   "num": 19,
+   "why": "Maye OUT (Joe) — if BUF moves to -10.5+, flip NE → BUF -9.5"
   },
   {
-   "num": 19,
-   "why": "Maye DNP all week — market moved to NE anyway"
+   "num": 7,
+   "why": "Shough OUT since Mon; market still moved to NO — keep"
   }
  ],
  "stella": {
@@ -203,10 +203,11 @@
    "📈 Mkt MIN -7"
   ],
   "7": [
-   "🩹 NO Tyler Shough (QB) DNP"
+   "🩹 NO Tyler Shough (QB) OUT — priced in since Mon"
   ],
   "19": [
-   "🩹 NE Drake Maye (QB) DNP"
+   "🩹 NE Drake Maye (QB) OUT (per Joe)",
+   "📈 Expect mkt BUF -11.5/-12 if not priced"
   ],
   "17": [
    "🩹 ARI Carson Beck (QB) DNP"
