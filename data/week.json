@@ -3,7 +3,7 @@
  "title": "Week 13 · Dec 6–8",
  "tiebreaker": 47,
  "lockAt": "2026-12-06T13:00:00-05:00",
- "note": "Early card · updated Sat 2:20 AM · Saturday 7:30 PM run updates it",
+ "note": "Card updated Sat 3 PM · Saturday 7:30 PM run finalizes",
  "picks": [
   {
    "num": 2,
@@ -50,14 +50,14 @@
    "flags": []
   },
   {
-   "num": 10,
-   "team": "ATL",
-   "opp": "DET",
+   "num": 9,
+   "team": "DET",
+   "opp": "ATL",
    "fav": "DET",
    "dog": "ATL",
    "line": 5.5,
    "tag": "EDGE",
-   "why": "1 pt better (mkt DET -4.5)",
+   "why": "1 pt better (mkt -6.5; Penix Q)",
    "flags": []
   },
   {
@@ -100,8 +100,8 @@
    "fav": "PHI",
    "dog": "ARI",
    "line": 4.5,
-   "tag": "FLIP",
-   "why": "Fade 76% on PHI",
+   "tag": "EDGE",
+   "why": "1 pt better (mkt PHI -3.5)",
    "flags": []
   },
   {
@@ -112,7 +112,7 @@
    "dog": "NE",
    "line": 9.5,
    "tag": "EDGE",
-   "why": "1 pt better (mkt BUF -8.5)",
+   "why": "1 pt better (mkt -8.5, Maye OUT priced)",
    "flags": []
   },
   {
@@ -133,8 +133,8 @@
    "fav": "HOU",
    "dog": "PIT",
    "line": 2.5,
-   "tag": "FLIP",
-   "why": "Bets split 52/48 → dog",
+   "tag": "EDGE",
+   "why": "1 pt better (mkt HOU -1.5)",
    "flags": []
   },
   {
@@ -151,12 +151,16 @@
  ],
  "recheck": [
   {
-   "num": 19,
-   "why": "Maye OUT (Joe) — if BUF moves to -10.5+, flip NE → BUF -9.5"
+   "num": 9,
+   "why": "Penix Q — if he plays, line may drop back"
   },
   {
-   "num": 7,
-   "why": "Shough OUT since Mon; market still moved to NO — keep"
+   "num": 1,
+   "why": "Herbert Q"
+  },
+  {
+   "num": 11,
+   "why": "Burrow Q"
   }
  ],
  "stella": {
@@ -190,7 +194,7 @@
    "📈 Mkt CHI -3 (JAX +3.5 through the 3)"
   ],
   "11": [
-   "🩹 CIN Higgins (WR) DNP",
+   "🩹 CIN Joe Burrow (QB) Q",
    "📈 Mkt CIN -7"
   ],
   "13": [
@@ -206,18 +210,23 @@
    "🩹 NO Tyler Shough (QB) OUT — priced in since Mon"
   ],
   "19": [
-   "🩹 NE Drake Maye (QB) OUT (per Joe)",
-   "📈 Expect mkt BUF -11.5/-12 if not priced"
+   "🩹 NE Drake Maye (QB) OUT",
+   "Mkt still BUF -8.5"
   ],
   "17": [
-   "🩹 ARI Carson Beck (QB) DNP"
+   "🩹 ARI Carson Beck (QB) OUT",
+   "📈 Mkt PHI -3.5"
   ],
   "3": [
    "🩹 SF T. Williams (T) DNP",
    "🩹 SF McCaffrey (RB) DNP"
   ],
   "1": [
-   "🩹 LAC Herbert (QB) LP · Mack (DE) DNP"
+   "🩹 LAC Justin Herbert (QB) Q"
+  ],
+  "9": [
+   "🩹 ATL Michael Penix Jr. (QB) Q",
+   "📈 Mkt DET -6.5"
   ]
  },
  "splits": {
@@ -234,291 +243,291 @@
    },
    "tot": {
     "over": [
-     73,
-     69
+     68,
+     63
     ],
     "under": [
-     27,
-     31
+     32,
+     37
     ]
    },
-   "src": "ScoresAndOdds · Fri"
+   "src": "ScoresAndOdds · Sat 3 PM"
   },
   "3": {
    "sp": {
     "fav": [
-     67,
+     68,
      73
     ],
     "dog": [
-     33,
+     32,
      27
     ]
    },
    "tot": {
     "over": [
-     79,
-     84
+     78,
+     81
     ],
     "under": [
-     21,
-     16
+     22,
+     19
     ]
    },
-   "src": "ScoresAndOdds · Fri"
+   "src": "ScoresAndOdds · Sat 3 PM"
   },
   "5": {
    "sp": {
     "fav": [
-     53,
-     44
+     54,
+     49
     ],
     "dog": [
-     47,
-     56
+     46,
+     51
     ]
    },
    "tot": {
     "over": [
-     81,
-     83
+     80,
+     71
     ],
     "under": [
-     19,
-     17
+     20,
+     29
     ]
    },
-   "src": "ScoresAndOdds · Fri"
+   "src": "ScoresAndOdds · Sat 3 PM"
   },
   "7": {
    "sp": {
     "fav": [
-     85,
-     88
-    ],
-    "dog": [
-     15,
-     12
-    ]
-   },
-   "tot": {
-    "over": [
-     67,
-     70
-    ],
-    "under": [
-     33,
-     30
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "9": {
-   "sp": {
-    "fav": [
-     87,
+     86,
      89
     ],
     "dog": [
-     13,
+     14,
      11
     ]
    },
    "tot": {
     "over": [
+     63,
+     66
+    ],
+    "under": [
+     37,
+     34
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "9": {
+   "sp": {
+    "fav": [
+     86,
+     91
+    ],
+    "dog": [
+     14,
+     null
+    ]
+   },
+   "tot": {
+    "over": [
      62,
-     68
+     77
     ],
     "under": [
      38,
-     32
+     23
     ]
    },
-   "src": "ScoresAndOdds · Fri"
+   "src": "ScoresAndOdds · Sat 3 PM"
   },
   "11": {
    "sp": {
     "fav": [
-     62,
-     53
-    ],
-    "dog": [
-     38,
-     47
-    ]
-   },
-   "tot": {
-    "over": [
-     68,
-     53
-    ],
-    "under": [
-     32,
-     47
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "13": {
-   "sp": {
-    "fav": [
-     79,
-     64
-    ],
-    "dog": [
-     21,
-     36
-    ]
-   },
-   "tot": {
-    "over": [
-     69,
-     55
-    ],
-    "under": [
-     31,
-     45
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "15": {
-   "sp": {
-    "fav": [
-     61,
-     79
-    ],
-    "dog": [
-     39,
-     21
-    ]
-   },
-   "tot": {
-    "over": [
-     84,
-     77
-    ],
-    "under": [
-     16,
-     23
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "17": {
-   "sp": {
-    "fav": [
-     78,
-     78
-    ],
-    "dog": [
-     22,
-     22
-    ]
-   },
-   "tot": {
-    "over": [
-     83,
-     87
-    ],
-    "under": [
-     17,
-     13
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "19": {
-   "sp": {
-    "fav": [
-     70,
-     72
-    ],
-    "dog": [
-     30,
-     28
-    ]
-   },
-   "tot": {
-    "over": [
-     86,
-     88
-    ],
-    "under": [
-     14,
-     12
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "21": {
-   "sp": {
-    "fav": [
-     61,
-     59
-    ],
-    "dog": [
-     39,
-     41
-    ]
-   },
-   "tot": {
-    "over": [
-     69,
-     68
-    ],
-    "under": [
-     31,
-     32
-    ]
-   },
-   "src": "ScoresAndOdds · Fri"
-  },
-  "23": {
-   "sp": {
-    "fav": [
-     52,
+     63,
      52
     ],
     "dog": [
-     48,
+     37,
      48
     ]
    },
    "tot": {
     "over": [
-     83,
-     71
+     66,
+     49
     ],
     "under": [
-     17,
-     29
+     34,
+     51
     ]
    },
-   "src": "ScoresAndOdds · Fri"
+   "src": "ScoresAndOdds · Sat 3 PM"
   },
-  "25": {
+  "13": {
    "sp": {
     "fav": [
-     32,
-     39
+     79,
+     67
     ],
     "dog": [
-     68,
-     61
+     21,
+     33
     ]
    },
    "tot": {
     "over": [
-     78,
-     79
+     70,
+     58
     ],
     "under": [
-     22,
+     30,
+     42
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "15": {
+   "sp": {
+    "fav": [
+     64,
+     79
+    ],
+    "dog": [
+     36,
      21
     ]
    },
-   "src": "ScoresAndOdds · Fri"
+   "tot": {
+    "over": [
+     81,
+     73
+    ],
+    "under": [
+     19,
+     27
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "17": {
+   "sp": {
+    "fav": [
+     79,
+     79
+    ],
+    "dog": [
+     21,
+     21
+    ]
+   },
+   "tot": {
+    "over": [
+     80,
+     84
+    ],
+    "under": [
+     20,
+     16
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "19": {
+   "sp": {
+    "fav": [
+     71,
+     82
+    ],
+    "dog": [
+     29,
+     18
+    ]
+   },
+   "tot": {
+    "over": [
+     80,
+     83
+    ],
+    "under": [
+     20,
+     17
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "21": {
+   "sp": {
+    "fav": [
+     61,
+     55
+    ],
+    "dog": [
+     39,
+     45
+    ]
+   },
+   "tot": {
+    "over": [
+     67,
+     71
+    ],
+    "under": [
+     33,
+     29
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "23": {
+   "sp": {
+    "fav": [
+     57,
+     60
+    ],
+    "dog": [
+     43,
+     40
+    ]
+   },
+   "tot": {
+    "over": [
+     82,
+     71
+    ],
+    "under": [
+     18,
+     29
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
+  },
+  "25": {
+   "sp": {
+    "fav": [
+     33,
+     27
+    ],
+    "dog": [
+     67,
+     73
+    ]
+   },
+   "tot": {
+    "over": [
+     76,
+     78
+    ],
+    "under": [
+     24,
+     22
+    ]
+   },
+   "src": "ScoresAndOdds · Sat 3 PM"
   }
  },
  "splitHist": {
@@ -549,6 +558,18 @@
    },
    {
     "t": "Fri",
+    "m": 6,
+    "fav": [
+     79,
+     84
+    ],
+    "dog": [
+     21,
+     16
+    ]
+   },
+   {
+    "t": "Sat 3 PM",
     "m": 6,
     "fav": [
      79,
@@ -596,6 +617,18 @@
      33,
      27
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 6.5,
+    "fav": [
+     68,
+     73
+    ],
+    "dog": [
+     32,
+     27
+    ]
    }
   ],
   "5": [
@@ -633,6 +666,18 @@
     "dog": [
      47,
      56
+    ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 3,
+    "fav": [
+     54,
+     49
+    ],
+    "dog": [
+     46,
+     51
     ]
    }
   ],
@@ -672,6 +717,18 @@
      15,
      12
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 5.5,
+    "fav": [
+     86,
+     89
+    ],
+    "dog": [
+     14,
+     11
+    ]
    }
   ],
   "9": [
@@ -709,6 +766,18 @@
     "dog": [
      13,
      11
+    ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 6.5,
+    "fav": [
+     86,
+     91
+    ],
+    "dog": [
+     14,
+     null
     ]
    }
   ],
@@ -748,6 +817,18 @@
      38,
      47
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 7,
+    "fav": [
+     63,
+     52
+    ],
+    "dog": [
+     37,
+     48
+    ]
    }
   ],
   "13": [
@@ -786,6 +867,18 @@
      21,
      36
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 3.5,
+    "fav": [
+     79,
+     67
+    ],
+    "dog": [
+     21,
+     33
+    ]
    }
   ],
   "15": [
@@ -822,6 +915,18 @@
     ],
     "dog": [
      39,
+     21
+    ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 16.5,
+    "fav": [
+     64,
+     79
+    ],
+    "dog": [
+     36,
      21
     ]
    }
@@ -862,6 +967,18 @@
      22,
      22
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 3.5,
+    "fav": [
+     79,
+     79
+    ],
+    "dog": [
+     21,
+     21
+    ]
    }
   ],
   "19": [
@@ -899,6 +1016,18 @@
     "dog": [
      30,
      28
+    ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 8.5,
+    "fav": [
+     71,
+     82
+    ],
+    "dog": [
+     29,
+     18
     ]
    }
   ],
@@ -938,6 +1067,18 @@
      39,
      41
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 7,
+    "fav": [
+     61,
+     55
+    ],
+    "dog": [
+     39,
+     45
+    ]
    }
   ],
   "23": [
@@ -976,6 +1117,18 @@
      48,
      48
     ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 1.5,
+    "fav": [
+     57,
+     60
+    ],
+    "dog": [
+     43,
+     40
+    ]
    }
   ],
   "25": [
@@ -1013,6 +1166,18 @@
     "dog": [
      68,
      61
+    ]
+   },
+   {
+    "t": "Sat 3 PM",
+    "m": 6.5,
+    "fav": [
+     33,
+     27
+    ],
+    "dog": [
+     67,
+     73
     ]
    }
   ]
