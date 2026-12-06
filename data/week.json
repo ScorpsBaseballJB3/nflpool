@@ -149,20 +149,7 @@
    "flags": []
   }
  ],
- "recheck": [
-  {
-   "num": 9,
-   "why": "Penix Q — if he plays, line may drop back"
-  },
-  {
-   "num": 1,
-   "why": "Herbert Q"
-  },
-  {
-   "num": 11,
-   "why": "Burrow Q"
-  }
- ],
+ "recheck": [],
  "stella": {
   "picks": [
    1,
@@ -211,8 +198,9 @@
    "📈 Mkt CHI -3 (JAX +3.5 through the 3)"
   ],
   "11": [
-   "🩹 CIN Joe Burrow (QB) Q",
-   "📈 Mkt CIN -7"
+   "✅ CIN Joe Burrow (QB) ACTIVE",
+   "🩹 CIN Tee Higgins (WR) OUT",
+   "📈 Mkt CIN -7 (some -6.5)"
   ],
   "13": [
    "📈 Mkt WAS -4.5 (Pinnacle -5.5)"
@@ -239,10 +227,10 @@
    "🩹 SF McCaffrey (RB) DNP"
   ],
   "1": [
-   "🩹 LAC Justin Herbert (QB) Q"
+   "✅ LAC Justin Herbert (QB) ACTIVE"
   ],
   "9": [
-   "🩹 ATL Michael Penix Jr. (QB) Q",
+   "✅ ATL Michael Penix Jr. (QB) ACTIVE",
    "📈 Mkt DET -6.5"
   ]
  },
