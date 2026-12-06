@@ -1,9 +1,9 @@
 {
  "week": 13,
  "title": "Week 13 · Dec 6–8",
- "tiebreaker": 47,
+ "tiebreaker": 54,
  "lockAt": "2026-12-06T13:00:00-05:00",
- "note": "Card updated Sat 3 PM · Saturday 7:30 PM run finalizes",
+ "note": "Brooks logged Sun 12:09 PM",
  "picks": [
   {
    "num": 2,
@@ -14,7 +14,8 @@
    "line": 6.5,
    "tag": "FLIP",
    "why": "Fade 79% on TB; mkt 6",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 4,
@@ -25,7 +26,8 @@
    "line": 6.5,
    "tag": "FLIP",
    "why": "Fade 72% on SF; Pinnacle 6",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 6,
@@ -36,7 +38,8 @@
    "line": 3.5,
    "tag": "EDGE",
    "why": "Through the 3 (mkt -3)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 8,
@@ -47,7 +50,8 @@
    "line": 6.5,
    "tag": "EDGE",
    "why": "1 pt better (mkt GB -5.5)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 9,
@@ -58,7 +62,8 @@
    "line": 5.5,
    "tag": "EDGE",
    "why": "1 pt better (mkt -6.5; Penix Q)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 12,
@@ -69,7 +74,8 @@
    "line": 7.5,
    "tag": "EDGE",
    "why": "Through the 7 (mkt -7)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 14,
@@ -80,7 +86,8 @@
    "line": 5.5,
    "tag": "EDGE",
    "why": "2 pts better (mkt -3.5)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 15,
@@ -91,7 +98,8 @@
    "line": 14.5,
    "tag": "EDGE",
    "why": "2 pts better (mkt -16.5)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 18,
@@ -102,7 +110,8 @@
    "line": 4.5,
    "tag": "EDGE",
    "why": "1 pt better (mkt PHI -3.5)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 20,
@@ -113,7 +122,8 @@
    "line": 9.5,
    "tag": "EDGE",
    "why": "1 pt better (mkt -8.5, Maye OUT priced)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
    "num": 21,
@@ -124,18 +134,20 @@
    "line": 6.5,
    "tag": "EDGE",
    "why": "Under the 7 (mkt -7)",
-   "flags": []
+   "flags": [],
+   "keep": true
   },
   {
-   "num": 24,
-   "team": "PIT",
-   "opp": "HOU",
+   "num": 23,
+   "team": "HOU",
+   "opp": "PIT",
    "fav": "HOU",
    "dog": "PIT",
    "line": 2.5,
-   "tag": "EDGE",
-   "why": "1 pt better (mkt HOU -1.5)",
-   "flags": []
+   "tag": "EDIT",
+   "why": "Joe’s pick (mkt HOU -1.5)",
+   "flags": [],
+   "keep": true
   },
   {
    "num": 25,
@@ -146,7 +158,8 @@
    "line": 6.5,
    "tag": "FLIP",
    "why": "Fade 65% on DAL",
-   "flags": []
+   "flags": [],
+   "keep": true
   }
  ],
  "recheck": [],
@@ -191,7 +204,8 @@
   }
  ],
  "logged": {
-  "STELLA": "2026-12-06T02:27:04Z"
+  "STELLA": "2026-12-06T02:27:04Z",
+  "BROOKS": "2026-12-06T17:10:01Z"
  },
  "gameflags": {
   "5": [
