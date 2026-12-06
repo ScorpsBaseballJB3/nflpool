@@ -64,10 +64,15 @@ details.gm>summary::-webkit-details-marker{display:none}.gm .num{min-width:30px;
 .fillfoot .grow{flex:1;font-size:14px}.fillfoot .btn{margin:0}.fillpad{height:70px}
 .spls{margin-top:6px}.hist{font-size:12px;margin-top:6px}.hist td,.hist th{padding:3px 2px}.spl{margin-top:4px}.spb{height:8px;border-radius:9px;background:var(--dog);overflow:hidden}.spb i{display:block;height:100%;background:var(--fav)}.spt{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
 .opt{font-size:17px!important;padding:14px 6px!important}.opt small{font-size:12px!important}
+#ticker{overflow:hidden;margin:6px -16px -4px;padding:4px 0;background:#1e293b;font-size:13px;font-weight:600;color:#fde68a}#ticker .tk{display:inline-flex;white-space:nowrap;animation:tk 30s linear infinite;padding-left:16px}@keyframes tk{to{transform:translateX(-50%)}}#ticker .tk span{padding-right:28px}#ticker i{font-style:normal;width:7px;height:7px;border-radius:50%;background:#ef4444;display:inline-block;margin-right:6px;vertical-align:1px}
+.eb{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:99px;margin-left:6px;white-space:nowrap;border:1px solid currentColor}.eb.up{color:var(--dog)}.eb.dn{color:var(--bad)}.eb.eq{color:var(--mute)}
+.sbg{display:flex;gap:10px}.sbg>div{flex:1;background:var(--bg);border-radius:12px;padding:10px;text-align:center}.sbg b.n{display:block;font-size:30px;line-height:1.1}.sbg .p{font-size:13px;margin-top:4px}
+.flag.wx{border-color:#38bdf8}.flag.inj{border-color:var(--bad)}details.spd>summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mute);margin-top:8px;list-style:none}
+.lc{margin-top:8px}.lc svg text{font-size:9px}
 </style>
 </head>
 <body>
-<header><h1><span>🏈 POOL</span><span><span class="seg" id="who"><button data-w="BROOKS">Brooks</button><button data-w="STELLA">Stella</button><button data-w="BOTH">Both</button></span><button class="hbtn" id="theme" title="Light/dark">🌓</button></span></h1><small id="sub">2026</small></header>
+<header><h1><span>🏈 POOL</span><span><span class="seg" id="who"><button data-w="BROOKS">Brooks</button><button data-w="STELLA">Stella</button><button data-w="BOTH">Both</button></span><button class="hbtn" id="theme" title="Light/dark">🌓</button></span></h1><small id="sub">2026</small><div id="ticker" class="hide"></div></header>
 <div id="ptr">↓ Release to refresh</div>
 <main id="main">
 <section id="week"></section><section id="race" class="hide"></section>
@@ -85,10 +90,6 @@ applyTheme(LS.get('theme','auto'));$('#theme').onclick=()=>{const t=THEMES[(THEM
 const ESPN={WAS:'WSH'},esp=a=>ESPN[a]||a,TABS=['week','race','stats','history'];
 let G=[],W=null,S=null,who=LS.get('who','BROOKS'),tab=LS.get('tab','week'),liveTimer=null,liveBoth=LS.get('liveBoth',false);
 function csv(t){const L=t.trim().split(/\r?\n/),h=L[0].split(',');return L.slice(1).map(l=>{const v=l.split(',');const o={};h.forEach((k,i)=>o[k]=v[i]||'');return o})}
-// 2006–25 reg season vs Vegas close: [[favCov,dogCov,push] 2006–15, same 2016–25]
-const SPH={"1":[[149,128,7],[87,95,0]],"1.5":[[21,17,0],[48,45,0]],"2":[[17,22,2],[34,28,1]],"2.5":[[66,70,0],[130,137,0]],"3":[[163,212,31],[164,174,38]],"3.5":[[119,113,0],[137,136,0]],"4":[[69,59,4],[47,62,2]],"4.5":[[46,50,0],[40,46,0]],"5":[[31,26,1],[29,27,0]],"5.5":[[38,39,0],[55,76,0]],"6":[[53,66,3],[59,55,6]],"6.5":[[50,65,0],[62,62,0]],"7":[[90,85,10],[73,65,8]],"7.5":[[34,39,0],[68,78,0]],"8":[[14,9,0],[19,13,0]],"8.5":[[7,4,0],[19,23,0]],"9":[[47,46,0],[3,13,0]],"9.5":[[41,39,0],[22,21,0]],"10":[[41,50,6],[20,35,6]],"10.5":[[22,24,0],[30,29,0]],"11":[[16,19,0],[12,9,1]],"11.5":[[7,8,0],[8,5,0]],"12":[[3,9,0],[5,2,0]],"12.5":[[5,9,0],[18,4,0]],"13":[[20,15,0],[15,10,0]],"13.5":[[9,15,0],[8,17,0]],"14":[[16,19,1],[17,21,2]],"14.5":[[3,4,0],[4,8,0]]};
-const bucket=x=>x<=1.5?'1.5':x<=2.5?'2.5':x<=4.5?'3–4.5':x<=7.5?'5.5–7.5':x<=10.5?'8–10.5':x<=12.5?'11–12.5':x<=14.5?'13–14.5':'15+';
-const ADV={'1.5':['20 yrs: Road 55%','doflip'],'2.5':['Coin flip','doflip'],'3–4.5':['Coin flip','doflip'],'5.5–7.5':['Coin flip','doflip'],'8–10.5':['20 yrs: Dog 53%','dodog'],'11–12.5':['Coin flip','doflip'],'13–14.5':['20 yrs: Dog 55%','dodog'],'15+':['Coin flip','doflip']};
 const done=g=>g.result==='fav covered'||g.result==='dog covered';
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',nm=w=>w==='BROOKS'?'Brooks':'Stella';
 const wkRows=()=>G.filter(g=>+g.week===W.week).sort((a,b)=>a.fav_num-b.fav_num);
@@ -111,13 +112,12 @@ function flip(w,f){if(isLocked())return;{const g=gByF(f);if(g&&started(g))return
 const tieb=w=>{const x=isLocked()?null:LS.get(fkey(w),null);if(x&&x.tb!==''&&x.tb!=null)return x.tb;return w==='BROOKS'?W.tiebreaker:(W.stella?W.stella.tiebreaker:'')};
 const won=p=>done(p.g)?((p.g.result==='fav covered')===(p.side==='fav')):null;
 const lineTxt=p=>(p.side==='fav'?'-':'+')+p.line;
-function moveTxt(p){if(p.mkt==null)return'';const e=p.side==='fav'?p.mkt-p.line:p.line-p.mkt;const m=(p.side==='fav'?'-':'+')+p.mkt;
- if(e>0)return`<div class="mv up">▲ Market ${m} · you get ${e} pt${e===1?'':'s'}</div>`;if(e<0)return`<div class="mv dn">▼ Market ${m} · ${-e} worse than market</div>`;return`<div class="mv eq">= Market ${m}</div>`}
 
 /* ---------- header / nav / gestures ---------- */
 function setWho(w){who=w;LS.set('who',w);$$('#who button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));if(w==='BOTH')fillMode=false;renderWeek();renderHistory()}
 $$('#who button').forEach(b=>b.onclick=()=>setWho(b.dataset.w));
-function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('main section').forEach(s=>s.classList.add('hide'));$('#'+t).classList.remove('hide');window.scrollTo(0,0);if(t==='week')fetchLive();else clearTimeout(liveTimer)}
+function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('main section').forEach(s=>s.classList.add('hide'));$('#'+t).classList.remove('hide');window.scrollTo(0,0);if(t==='week'&&W)fetchLive()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&W){fetchLive();if(Date.now()-INJ_T>6e5)fetchInj()}});
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let tx=0,ty=0,pull=0;
 document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;pull=0},{passive:true});
@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v22</span>';setWho(who);renderTrends();renderTeams();renderRace();fetchLive()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v23</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -145,9 +145,47 @@ function sit(g){const L=+g.pool_line,T=parseFloat(g.total),M=g.market_line_sunda
  if([2.5,3.5,6.5,7.5].includes(L))out.push(`🔑 ${L<5?3:7}`);
  if(wk>=15)out.push('📅 Wk 15+');
  const gf=(W&&W.gameflags&&W.gameflags[g.fav_num])||[];
- return gf.map(t=>`<span class="flag" style="border-color:var(--acc)">${t}</span>`).join('')+out.map(t=>`<span class="flag">${t}</span>`).join('')}
-const KEY=`<details class="card key" ${LS.get('keyOpen',true)?'open':''} ontoggle="LS.set('keyOpen',this.open)"><summary><b>🔑 Key</b></summary><div class="keyg">
-<div>🏠</div><div>Home team</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury · 🔴 big loss · 🟡 starter · ⚪ depth · % = snap share</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
+ return wxChip(g)+gf.map(t=>`<span class="flag" style="border-color:var(--acc)">${t}</span>`).join('')+injChips(g,gf)+out.map(t=>`<span class="flag">${t}</span>`).join('')}
+/* ---------- weather (Open-Meteo, free, runs on the phone) ---------- */
+const DOME=new Set(['ARI','ATL','DAL','DET','HOU','IND','LV','LAR','LA','LAC','MIN','NO']);
+const STAD={BAL:[39.278,-76.623],BUF:[42.774,-78.787],CAR:[35.226,-80.853],CHI:[41.862,-87.617],CIN:[39.095,-84.516],CLE:[41.506,-81.7],DEN:[39.744,-105.02],GB:[44.501,-88.062],JAX:[30.324,-81.637],JAC:[30.324,-81.637],KC:[39.049,-94.484],MIA:[25.958,-80.239],NE:[42.091,-71.264],NYG:[40.813,-74.074],NYJ:[40.813,-74.074],PHI:[39.901,-75.168],PIT:[40.447,-80.016],SF:[37.403,-121.97],SEA:[47.595,-122.332],TB:[27.976,-82.503],TEN:[36.166,-86.771],WAS:[38.908,-76.864],WSH:[38.908,-76.864]};
+let WX={};
+async function fetchWx(){const pts=[];wkRows().forEach(g=>{if(g.home==='neutral'||done(g))return;const h=g.home==='fav'?g.favorite:g.underdog,k=W.kick&&W.kick[g.fav_num];if(DOME.has(h)||!STAD[h]||!k)return;const ms=Date.parse(k);if(ms<Date.now()-5*36e5||ms>Date.now()+15*864e5)return;pts.push({f:+g.fav_num,c:STAD[h],ms})});if(!pts.length)return;
+ try{let d=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p=>p.c[0]).join(',')}&longitude=${pts.map(p=>p.c[1]).join(',')}&hourly=temperature_2m,wind_speed_10m,precipitation_probability,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=GMT&forecast_days=16`).then(r=>r.json());if(!Array.isArray(d))d=[d];
+  pts.forEach((p,i)=>{const h=d[i]&&d[i].hourly;if(!h)return;const j=h.time.indexOf(new Date(Math.floor(p.ms/36e5)*36e5+36e5).toISOString().slice(0,13)+':00');if(j<0)return;WX[p.f]={t:Math.round(h.temperature_2m[j]),w:Math.round(h.wind_speed_10m[j]),p:h.precipitation_probability[j],c:h.weather_code[j]}});
+  if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
+function wxChip(g){const x=WX[g.fav_num];if(!x)return'';const c=x.c,ic=c>=95?'⛈️':c>=85?'🌨️':c>=80?'🌦️':c>=71?'🌨️':c>=51?'🌧️':c>=45?'🌫️':c>=3?'☁️':c>=2?'⛅':'☀️';
+ return `<span class="flag wx">${ic} ${x.t}°F · 💨${x.w} mph${x.p>=20?` · ${x.p}% precip`:''}${x.t<=32?' · ≤32° → fav':''}</span>`}
+/* ---------- live injuries (ESPN, on the phone) ---------- */
+let INJ={},INJ_T=0,TID={},TNM={};
+async function fetchInj(){try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries?_='+Date.now()).then(r=>r.json()),out={};
+ for(const t of d.injuries||[])for(const i of t.injuries||[]){const a=i.athlete||{},ab=(a.team&&a.team.abbreviation)||TID[t.id]||TNM[t.displayName]||(t.team&&t.team.abbreviation);if(!ab)continue;
+  const st=(i.status||(i.type&&i.type.description)||'').toLowerCase();if(!/^(out|doubtful|questionable)/.test(st))continue;const pos=(a.position&&a.position.abbreviation)||'';
+  if(st[0]==='q'&&!['QB','RB','WR','TE'].includes(pos))continue;(out[ab]=out[ab]||[]).push({n:a.displayName||'',ln:a.lastName||(a.displayName||'').split(' ').pop(),pos,st:st[0]==='o'?'OUT':st[0]==='d'?'D':'Q',r:(pos==='QB'?0:['RB','WR','TE'].includes(pos)?1:2)*3+(st[0]==='o'?0:st[0]==='d'?1:2)})}
+ INJ=out;INJ_T=Date.now();if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
+function injChips(g,gf){if(done(g))return'';const said=gf.join(' ');let h='';[g.favorite,g.underdog].forEach(t=>{(INJ[esp(t)]||[]).filter(x=>!x.ln||!said.includes(x.ln)).sort((a,b)=>a.r-b.r).slice(0,2).forEach(x=>h+=`<span class="flag inj">🩹 ${t} ${x.n} (${x.pos}) ${x.st}</span>`)});return h}
+/* ---------- edge vs Vegas + line chart ---------- */
+function mktOf(g){if(g.market_line_sunday!==''&&g.market_line_sunday!=null)return +g.market_line_sunday;const hs=W&&W.splitHist&&W.splitHist[g.fav_num];return hs&&hs.length?+hs[hs.length-1].m:null}
+function edgeOf(g,side){const M=mktOf(g),L=+g.pool_line;if(M==null)return null;const d=M-L;if(!side)side=d>0?'fav':d<0?'dog':'fav';const v=side==='fav'?d:-d;let key='';
+ for(const n of[3,7]){if(L<n&&M>=n){key=side==='fav'?`under the ${n}`:`wrong side of ${n}`;break}if(M<=n&&L>n){key=side==='dog'?`through the ${n}`:`wrong side of ${n}`;break}}return{v,side,key,M}}
+function edgeBadge(g,side){const e=edgeOf(g,side);if(!e)return'';const lead=side?'':(e.v?(e.side==='fav'?g.favorite:g.underdog)+' ':'');
+ return `<span class="eb ${e.v>0?'up':e.v<0?'dn':'eq'}">${lead}${e.v===0?'= Vegas':(e.v>0?'+':'−')+Math.abs(e.v)+' vs Vegas'}${e.key?' · '+e.key:''}</span>`}
+function lineChart(g){const hs=W&&W.splitHist&&W.splitHist[g.fav_num];if(!hs||hs.length<2)return'';const L=+g.pool_line,v=hs.map(r=>+r.m),lo=Math.min(L,...v)-.5,hi=Math.max(L,...v)+.5,Wd=300,Hd=74,l=8,r=8,T=14,B=16;
+ const X=i=>l+i*(Wd-l-r)/(v.length-1),Y=m=>T+(hi-m)*(Hd-T-B)/(hi-lo),f=m=>m>=0?'-'+m:'+'+(-m);
+ let s=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%"><line x1="${l}" x2="${Wd-r}" y1="${Y(L)}" y2="${Y(L)}" style="stroke:var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${Wd-r}" y="${Y(L)-3}" text-anchor="end">pool ${f(L)}</text>`;
+ s+=`<polyline fill="none" style="stroke:var(--fav)" stroke-width="2.5" stroke-linejoin="round" points="${v.map((m,i)=>X(i)+','+Y(m)).join(' ')}"/>`;
+ v.forEach((m,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(m)}" r="3" style="fill:var(--fav)"/><text x="${X(i)}" y="${Y(m)-5}" text-anchor="${i===0?'start':i===v.length-1?'end':'middle'}" font-weight="bold">${f(m)}</text>`});
+ s+=`<text x="${l}" y="${Hd-3}">${hs[0].t}</text><text x="${Wd-r}" y="${Hd-3}" text-anchor="end">${hs[hs.length-1].t}</text></svg>`;
+ return `<div class="lc"><div class="mute" style="font-size:12px;font-weight:700">📈 ${g.favorite} line ${f(v[0])} → ${f(v[v.length-1])}</div>${s}</div>`}
+/* ---------- Copy for David ---------- */
+function davidTxt(){return['BROOKS','STELLA'].map(x=>{const C=card(x);return C.length?`${x}: ${C.map(p=>p.num).sort((a,b)=>a-b).join(', ')}\nTiebreaker: ${tieb(x)||''}`:null}).filter(Boolean).join('\n\n')}
+async function copyDavid(){const t=davidTxt();try{await navigator.clipboard.writeText(t);alertMsg('Copied for David<pre style="text-align:left;font-size:13px;white-space:pre-wrap">'+t+'</pre>')}catch(e){try{await navigator.share({text:t})}catch(_){}}}
+/* ---------- this-week scoreboard ---------- */
+function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.picks.length?['STELLA']:[]),D=ws.map(x=>{const s=card(x).map(status),n=k=>s.filter(q=>q.st===k).length;return{x,w:n('W'),l:n('L'),c:n('c'),nc:n('n'),pre:n('pre')+Math.max(0,wkRows().length-s.length)}});
+ if(!D.some(d=>d.w+d.l+d.c+d.nc))return'';
+ return `<div class="card"><h2>🏟️ This week · live</h2><div class="sbg">${D.map(d=>`<div><span class="mute">${nm(d.x)}</span><b class="n">${d.w}</b><div class="mute">hits · ${d.l} missed</div><div class="p">${d.c||d.nc?`<span class="cov">▲${d.c}</span> <span class="not">▼${d.nc}</span> live<br>`:''}If covers hold: <b>${d.w+d.c}</b>${d.pre?` <span class="mute">+${d.pre} to play</span>`:''}</div></div>`).join('')}</div></div>`}
+const KEY=`<details class="card key" ${LS.get('keyOpen2',false)?'open':''} ontoggle="LS.set('keyOpen2',this.open)"><summary><b>🔑 Key</b></summary><div class="keyg">
+<div>🏠</div><div>Home team</div><div><span class="eb up" style="margin:0">+1</span></div><div>Pool line vs Vegas for that side · green = better than Vegas</div><div>☀️</div><div>Live weather at kickoff (outdoor games)</div><div><span class="flag inj" style="margin:0">🩹</span></div><div>Live ESPN injury (red outline) · yellow outline = Claude's notes</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury · 🔴 big loss · 🟡 starter · ⚪ depth · % = snap share</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
 <div>💰</div><div>Edge vs Vegas · STRONG = take it</div><div>🔑</div><div>Half point off 3 or 7</div><div>📅</div><div>Weeks 15–18</div>
 <div>⭐</div><div>Claude's pick · <span class="tag EDGE">EDGE</span> beats Vegas · <span class="tag RULE">RULE</span> spread rule · <span class="tag FLIP">FLIP</span> vs public</div></div></details>`;
 /* ---------- live scores (ESPN) ---------- */
@@ -157,9 +195,15 @@ function recTxt(team,isHome,neutral){const r=REC[esp(team)];if(!r||!r.all)return
 function espnRange(){const ks=W&&W.kick?Object.values(W.kick).map(k=>new Date(k)).filter(d=>!isNaN(d)):[];if(!ks.length)return'';const f=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).replace(/-/g,'');const t=ks.map(d=>d.getTime());return'dates='+f(new Date(Math.min(...t)))+'-'+f(new Date(Math.max(...t)))+'&'}
 async function fetchLive(){clearTimeout(liveTimer);
  try{const d=await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?'+espnRange()+'_='+Date.now()).then(r=>r.json());const ev={};let any=false;
-  for(const e of d.events||[]){const c=e.competitions[0],t={};c.competitors.forEach(x=>{t[x.team.abbreviation]=+x.score||0;REC[x.team.abbreviation]=recOf(x)});ev[Object.keys(t).sort().join('-')]={t,state:e.status.type.state,detail:e.status.type.shortDetail,date:e.date};if(e.status.type.state==='in')any=true}
+  for(const e of d.events||[]){const c=e.competitions[0],t={};let h='',a='';c.competitors.forEach(x=>{const ab=x.team.abbreviation;t[ab]=+x.score||0;REC[ab]=recOf(x);if(x.team.id)TID[x.team.id]=ab;if(x.team.displayName)TNM[x.team.displayName]=ab;if(x.homeAway==='home')h=ab;else a=ab});
+   const st=e.status||{};ev[Object.keys(t).sort().join('-')]={t,h,a,state:st.type.state,detail:st.type.shortDetail,date:e.date,p:st.period,clk:st.displayClock,half:/half/i.test(st.type.name||'')||/half/i.test(st.type.shortDetail||'')};if(st.type.state==='in')any=true}
   LIVE={ev,any,ok:true}}catch(e){LIVE.ok=false}
- if(W)fillMode?renderFill(true):renderWeek();if(LIVE.any&&tab==='week')liveTimer=setTimeout(fetchLive,60000)}
+ renderTicker();if(W)fillMode?renderFill(true):renderWeek();
+ const soon=Object.values(LIVE.ev).some(e=>e.state==='pre'&&Date.parse(e.date)-Date.now()<3*36e5&&Date.parse(e.date)>Date.now()-6*36e5);
+ if(LIVE.any)liveTimer=setTimeout(fetchLive,45000);else if(soon)liveTimer=setTimeout(fetchLive,120000)}
+function renderTicker(){const el=$('#ticker'),L=Object.values(LIVE.ev).filter(e=>e.state==='in').sort((x,y)=>Date.parse(x.date)-Date.parse(y.date));if(!L.length){el.classList.add('hide');el.innerHTML='';return}
+ const txt=L.map(e=>`<span><i></i>${e.a} ${e.t[e.a]} @ ${e.h} ${e.t[e.h]} · ${e.half?'Half':(e.clk==='0:00'?'End ':'')+(e.p>4?'OT':'Q'+e.p)+(e.clk==='0:00'?'':' '+e.clk)}</span>`).join('');
+ el.innerHTML=`<div class="tk" style="animation-duration:${Math.max(12,L.length*7)}s">${txt}${txt}</div>`;el.classList.remove('hide')}
 const gev=g=>{const e=LIVE.ev[[esp(g.favorite),esp(g.underdog)].sort().join('-')];if(!e)return e;const k=W&&W.kick&&W.kick[g.fav_num];if(k&&e.date&&Math.abs(Date.parse(e.date)-Date.parse(k))>2*864e5)return undefined;return e};
 function status(p){const g=p.g,e=gev(g);
  if(done(g))return{st:won(p)?'W':'L',sc:g.fav_score?`${p.fav} ${g.fav_score}–${g.dog_score} ${p.dog} · Final`:'Final'};
@@ -188,30 +232,29 @@ function splitsHTML(g){const x=W&&W.splits&&W.splits[g.fav_num];if(!x)return'';
  let h='';if(x.sp){h+=bar('Spread · bets',x.sp.fav[0],x.sp.dog[0],g.favorite,g.underdog)+(x.sp.fav[1]==null?'':bar('Spread · money',x.sp.fav[1],x.sp.dog[1],g.favorite,g.underdog));
   const sharp=(x.sp.fav[1]-x.sp.fav[0]>=15)?g.favorite:(x.sp.dog[1]-x.sp.dog[0]>=15)?g.underdog:null;if(sharp)h+=`<span class="flag">💵 Big money on ${sharp}</span>`}
  if(x.tot){h+=bar('Total · bets',x.tot.over[0],x.tot.under[0],'Over','Under')+bar('Total · money',x.tot.over[1],x.tot.under[1],'Over','Under')}
- const hs=W.splitHist&&W.splitHist[g.fav_num];
- if(hs&&hs.length){const ln=m=>m>=0?`${g.favorite} -${m}`:`${g.underdog} -${-m}`;
-  h+=`<table class="hist"><tr><th>When</th><th>Line</th><th class="c">${g.favorite} bets/$</th><th class="c">${g.underdog} bets/$</th></tr>${hs.map(r=>`<tr><td>${r.t}</td><td>${ln(r.m)}</td><td class="c">${r.fav[0]}/${r.fav[1]??'–'}</td><td class="c">${r.dog[0]}/${r.dog[1]??'–'}</td></tr>`).join('')}</table>`;
-  if(hs.length>1){const a=hs[0],b=hs[hs.length-1],mv=b.m-a.m;if(mv>0&&b.fav[0]<50)h+=`<span class="flag">🔄 Line moved toward ${g.favorite} vs public</span>`;if(mv<0&&b.dog[0]<50)h+=`<span class="flag">🔄 Line moved toward ${g.underdog} vs public</span>`}}
- return h?`<div class="spls">${h}${x.src?`<div class="mute" style="font-size:11px">${x.src}</div>`:''}</div>`:''}
+ const hs=W.splitHist&&W.splitHist[g.fav_num];let rv='';
+ if(hs&&hs.length>1){const a=hs[0],b=hs[hs.length-1],mv=b.m-a.m;if(mv>0&&b.fav[0]<50)rv=`<span class="flag">🔄 Line moved toward ${g.favorite} vs public</span>`;if(mv<0&&b.dog[0]<50)rv=`<span class="flag">🔄 Line moved toward ${g.underdog} vs public</span>`}
+ const top=x.sp?`${g.favorite} ${x.sp.fav[0]}% · ${g.underdog} ${x.sp.dog[0]}% of bets`:'';
+ return h?`${rv}<details class="spd"><summary>💵 Betting splits ${top?'· '+top:''} ▸</summary><div class="spls">${h}${x.src?`<div class="mute" style="font-size:11px">${x.src}</div>`:''}</div></details>`:rv}
 function togG(k,o){const x=LS.get('openG',{});if(o)x[k]=1;else delete x[k];LS.set('openG',x)}
 function renderWeek(){if(!W)return;if(fillMode&&isLocked())fillMode=false;if(who==='BOTH')return renderBoth();if(fillMode)return renderFill();
  const C=card(who),R=wkRows(),ed=Object.keys(LS.get(ekey(who),{})).length,open=LS.get('openG',{});
- let h=stripHTML(who)+recapHTML(C,R)+meterHTML(who);
+ let h=stripHTML(who)+sbHTML()+recapHTML(C,R)+meterHTML(who);
  h+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${nm(who)} · TB ${tieb(who)||'–'}</h2>${isLocked()?'<span class="mute">🔒 Locked</span>':''}</div>${tbHelp(false)}
- ${isLocked()?'':'<button class="btn" style="background:var(--acc);color:#111" onclick="fillMode=true;renderWeek();scrollTo(0,0)">✏️ Fill out</button>'}<button class="btn alt" onclick="showSheet()">🖨️ Sheet</button>${!isLocked()&&!fillOn(who)&&ed?`<button class="btn alt" onclick="resetEdits()">↺ Reset ${ed}</button>`:''}</div>${KEY}<div class="card">`;
+ ${isLocked()?'':'<button class="btn" style="background:var(--acc);color:#111" onclick="fillMode=true;renderWeek();scrollTo(0,0)">✏️ Fill out</button>'}<button class="btn alt" onclick="showSheet()">🖨️ Sheet</button><button class="btn alt" onclick="copyDavid()">📋 Copy for David</button>${!isLocked()&&!fillOn(who)&&ed?`<button class="btn alt" onclick="resetEdits()">↺ Reset ${ed}</button>`:''}</div>${KEY}<div class="card">`;
  for(const grp of byDay(C,p=>p.g)){h+=`<div class="day">${grp.l}</div>`;
   for(const p of grp.items){const s=status(p),k=W.week+'-'+p.f;
-   h+=`<details class="gm" ${open[k]?'open':''} ontoggle="togG('${k}',this.open)"><summary><div class="num">${p.num}</div><div class="pt"><b>${p.team}${p.home===p.side?' 🏠':''} ${lineTxt(p)}</b> <span class="mute">${p.home==='neutral'?'vs':(p.home===p.side?'vs':'@')} ${p.opp}${p.home!=='neutral'&&p.home!==p.side?' 🏠':''}</span>${p.tag?`<span class="tag ${p.tag}">${p.tag}</span>`:''}${(W.gameflags&&W.gameflags[p.f]||[]).length?' <span title="news">🩹</span>':''}${s.sc?`<span class="lv">${s.sc}</span>`:''}</div><div class="st">${LAB[s.st]}</div></summary>
-   <div class="more">${p.why?`<div class="mute">${p.why}</div>`:''}<div class="sit">${sit(p.g)}</div>${splitsHTML(p.g)}${started(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
+   h+=`<details class="gm" ${open[k]?'open':''} ontoggle="togG('${k}',this.open)"><summary><div class="num">${p.num}</div><div class="pt"><b>${p.team}${p.home===p.side?' 🏠':''} ${lineTxt(p)}</b> <span class="mute">${p.home==='neutral'?'vs':(p.home===p.side?'vs':'@')} ${p.opp}${p.home!=='neutral'&&p.home!==p.side?' 🏠':''}</span>${p.tag?`<span class="tag ${p.tag}">${p.tag}</span>`:''}${edgeBadge(p.g,p.side)}${(W.gameflags&&W.gameflags[p.f]||[]).length?' <span title="news">🩹</span>':''}${s.sc?`<span class="lv">${s.sc}</span>`:''}</div><div class="st">${LAB[s.st]}</div></summary>
+   <div class="more">${p.why?`<div class="mute">${p.why}</div>`:''}<div class="sit">${sit(p.g)}</div>${lineChart(p.g)}${splitsHTML(p.g)}${started(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
  if(!C.length)h+=`<div class="mute">${who==='STELLA'?'Stella’s picks not in yet.':'No picks yet.'}</div>`;
- h+='</div>';if(who==='BROOKS'&&W.recheck&&W.recheck.length)h+=`<div class="card"><h2>⚠️ Recheck</h2>${W.recheck.map(r=>'<div>• '+r+'</div>').join('')}</div>`;
+ h+='</div>';if(who==='BROOKS'&&W.recheck&&W.recheck.length)h+=`<details class="card"><summary style="cursor:pointer"><b>⚠️ Recheck (${W.recheck.length})</b></summary>${W.recheck.map(r=>'<div>• '+(typeof r==='object'?`#${r.num} ${r.why}`:r)+'</div>').join('')}</details>`;
  $('#week').innerHTML=h}
 function renderBoth(){const R=wkRows(),B=Object.fromEntries(card('BROOKS').map(p=>[p.f,p])),X=Object.fromEntries(card('STELLA').map(p=>[p.f,p])),hasS=Object.keys(X).length;let nd=0,t='';
  const cell=p=>p?`<span class="pk">${p.team}${p.home===p.side?' 🏠':''}</span><br>${LAB[status(p).st]}`:'–';
  for(const grp of byDay(R,g=>g)){t+=`<tr><td colspan="3"><div class="day" style="margin:6px 0 0">${grp.l}</div></td></tr>`;
   for(const g of grp.items){const f=+g.fav_num,b=B[f],x=X[f],dif=b&&x&&b.side!==x.side;if(dif)nd++;const any=b||x,sc=any?status(any).sc:'';
-   t+=`<tr class="${dif?'diff':''}"><td><b>${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}</b> <span class="mute">v ${g.underdog}${g.home==='dog'?' 🏠':''}</span>${sc?`<span class="lv">${sc}</span>`:''}</td><td class="c">${cell(b)}</td><td class="c">${cell(x)}</td></tr>`}}
- $('#week').innerHTML=stripHTML('BOTH')+meterHTML('BROOKS')+(hasS?meterHTML('STELLA'):'')+`<div class="card"><h2>Brooks vs Stella</h2><div class="mute">${hasS?`Split on ${nd} game${nd===1?'':'s'} (highlighted)`:'Stella’s picks not in yet'}</div><table class="cmp"><tr><th>Game</th><th class="c">Brooks</th><th class="c">Stella</th></tr>${t}</table><div class="mute" style="margin-top:6px">TB · Brooks ${tieb('BROOKS')||'–'} · Stella ${tieb('STELLA')||'–'}</div></div>`}
+   t+=`<tr class="${dif?'diff':''}"><td><b>${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}</b> <span class="mute">v ${g.underdog}${g.home==='dog'?' 🏠':''}</span><br>${edgeBadge(g)}${sc?`<span class="lv">${sc}</span>`:''}</td><td class="c">${cell(b)}</td><td class="c">${cell(x)}</td></tr>`}}
+ $('#week').innerHTML=stripHTML('BOTH')+sbHTML()+meterHTML('BROOKS')+(hasS?meterHTML('STELLA'):'')+`<div class="card"><button class="btn" style="margin:0" onclick="copyDavid()">📋 Copy for David</button></div><div class="card"><h2>Brooks vs Stella</h2><div class="mute">${hasS?`Split on ${nd} game${nd===1?'':'s'} (highlighted)`:'Stella’s picks not in yet'}</div><table class="cmp"><tr><th>Game</th><th class="c">Brooks</th><th class="c">Stella</th></tr>${t}</table><div class="mute" style="margin-top:6px">TB · Brooks ${tieb('BROOKS')||'–'} · Stella ${tieb('STELLA')||'–'}</div></div>`}
 function resetEdits(){LS.set(ekey(who),{});renderWeek()}
 /* ---------- Fill out my sheet ---------- */
 function getFill(){return LS.get(fkey(who),null)||{s:{...official(who)},tb:''}}
@@ -238,11 +281,11 @@ function renderFill(keepScroll){const y=scrollY,x=getFill(),off=official('BROOKS
  for(const grp of byDay(R,g=>g)){h+=`<div class="day" style="margin:14px 2px 6px">${grp.l}</div>`;
   for(const g of grp.items){const f=+g.fav_num,lk=started(g),sel=x.s[f]||(lk?official(who)[f]:undefined),sug=off[f],meta=W.picks.find(p=>p.num===(sug==='fav'?f:f+1))||{};
    const mk=g.market_line_sunday?` · mkt ${g.market_line_sunday}`:'';
-   h+=`<div class="card"><div class="mute">#${f}/${f+1} · ${g.pool_line}${mk}${g.home==='neutral'?' · neutral':''}</div>
+   h+=`<div class="card"><div class="mute">#${f}/${f+1} · ${g.pool_line}${mk}${g.home==='neutral'?' · neutral':''}${edgeBadge(g)}</div>
    ${lk?'<div class="mute" style="margin:4px 0">🔒 Started — locked</div>':''}<div class="opts" ${lk?'style="opacity:.6;pointer-events:none"':''}><button class="opt ${sel==='fav'?'sel':''}" onclick="setPick(${f},'fav')">${sug==='fav'?'<span class="star">⭐</span>':''}${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}<small>#${f} · fav${recTxt(g.favorite,g.home==='fav',g.home==='neutral')}</small></button>
-   <button class="opt ${sel==='dog'?'sel':''}" onclick="setPick(${f},'dog')">${sug==='dog'?'<span class="star">⭐</span>':''}${g.underdog}${g.home==='dog'?' 🏠':''} +${g.pool_line}<small>#${f+1} · dog${recTxt(g.underdog,g.home==='dog',g.home==='neutral')}</small></button></div><div class="sit">${sit(g)}</div>${splitsHTML(g)}
+   <button class="opt ${sel==='dog'?'sel':''}" onclick="setPick(${f},'dog')">${sug==='dog'?'<span class="star">⭐</span>':''}${g.underdog}${g.home==='dog'?' 🏠':''} +${g.pool_line}<small>#${f+1} · dog${recTxt(g.underdog,g.home==='dog',g.home==='neutral')}</small></button></div><div class="sit">${sit(g)}</div>${lineChart(g)}${splitsHTML(g)}
    ${sug&&(meta.tag||meta.why)?`<div class="mute" style="margin-top:6px">⭐ ${meta.tag?`<span class="tag ${meta.tag}" style="margin:0 4px 0 0">${meta.tag}</span>`:''}${meta.why||''}</div>`:''}</div>`}}
- h+=`<div class="card"><button class="btn alt" onclick="copyForClaude()">📤 Send picks to Claude</button></div><div class="fillpad"></div>
+ h+=`<div class="card"><button class="btn alt" onclick="copyForClaude()">📤 Send picks to Claude</button><button class="btn alt" onclick="copyDavid()">📋 Copy for David</button></div><div class="fillpad"></div>
  <div class="fillfoot"><div class="grow" id="fcount">${fillCount()}</div><button class="btn" onclick="showSheet()">🖨️ Sheet</button><button class="btn alt" onclick="fillMode=false;renderWeek()">Done</button></div>`;
  $('#week').innerHTML=h;if(keepScroll)scrollTo(0,y)}
 
@@ -279,49 +322,11 @@ function showSheet(){const R=wkRows(),C=card(who),pk=new Set(C.map(p=>p.num));
  m.classList.remove('hide');$('#shr').onclick=()=>c.toBlob(async bl=>{try{const file=new File([bl],`Week${W.week}_${nm(who)}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}}catch(e){}})}
 
 /* ---------- Trends ---------- */
-function scorecardHTML(){const D=G.filter(done);
- const lean=g=>{const L=+g.pool_line,T=parseFloat(g.total),M=g.market_line_sunday!==''?+g.market_line_sunday:null,out=[];
-  if(M!=null&&M!==L){const d=M-L,strong=Math.abs(d)>=1||(d>0?((L<3&&M>=3)||(L<7&&M>=7)):((M<=3&&L>3)||(M<=7&&L>7)));out.push([strong?'💰 Strong edge':'💰 Small edge',d>0?'fav':'dog'])}
-  const road=g.home==='fav'?'dog':g.home==='dog'?'fav':null;
-  if(L===1.5&&road)out.push(['📏 1.5 → road team',road]);if(L>=8&&L<=10.5)out.push(['📏 8–10.5 → dog','dog']);if(L>=13&&L<=14.5)out.push(['📏 13–14.5 → dog','dog']);
-  if(T>=40.5&&T<=45)out.push(['Σ Total 40.5–45 → dog','dog']);
-  if(divOf(g.favorite)>=0&&divOf(g.favorite)===divOf(g.underdog))out.push(['🤝 Division → dog','dog']);
-  if(g.home==='dog')out.push(['🏠 Home dog','dog']);if(g.home==='fav')out.push(['✈️ Road dog','dog']);return out};
- const T={};D.forEach(g=>{const cov=g.result==='fav covered'?'fav':'dog';lean(g).forEach(([k,side])=>{const t=T[k]=T[k]||{l:[0,0],b:[0,0],s:[0,0]};t.l[side===cov?0:1]++;
-  if(g.brooks_correct)t.b[g.brooks_correct==='Y'?0:1]++;if(g.stella_correct)t.s[g.stella_correct==='Y'?0:1]++})});
- const f=a=>a[0]+a[1]?`${a[0]}–${a[1]}`:'–';
- return `<div class="card"><h2>Flag scorecard</h2><div class="mute">This season · Lean = flag's side covered</div>
- <table><tr><th>Flag</th><th class="c">Lean</th><th class="c">Brooks</th><th class="c">Stella</th></tr>${Object.entries(T).sort((a,b)=>(b[1].l[0]+b[1].l[1])-(a[1].l[0]+a[1].l[1])).map(([k,t])=>`<tr><td>${k}</td><td class="c"><b>${f(t.l)}</b></td><td class="c">${f(t.b)}</td><td class="c">${f(t.s)}</td></tr>`).join('')}</table>
- </div>`}
-function renderTrends(){const D=G.filter(done),B={};Object.keys(ADV).forEach(b=>B[b]=[0,0]);
- const SR={EDGE:{s:[0,0],b:[0,0]},RULE:{s:[0,0],b:[0,0]},FLIP:{s:[0,0],b:[0,0]}},rec=a=>a[0]+a[1]?`${a[0]}–${a[1]} <span class="mute">${pct(a[0],a[0]+a[1])}</span>`:'–';
- for(const g of D){const cov=g.result==='fav covered'?'fav':'dog',P=+g.pool_line,M=g.market_line_sunday===''?null:+g.market_line_sunday;let k='FLIP',side=null;
-  if(M!==null){if(M-P>=1)side='fav';else if(P-M>=1)side='dog';else for(const n of[3,7]){if(P<n&&n<=M){side='fav';break}if(M<n&&n<P){side='dog';break}}}
-  if(side)k='EDGE';else{const road=g.home==='fav'?'dog':g.home==='dog'?'fav':null;if(P===1.5&&road)side=road;else if((P>=8&&P<=10.5)||(P>=13&&P<=14.5))side='dog';if(side)k='RULE'}
-  if(side)SR[k].s[side===cov?0:1]++;if(g.brooks_correct)SR[k].b[g.brooks_correct==='Y'?0:1]++}
- let hd=[0,0],rd=[0,0],bk=[0,0],sl=[0,0],ty={EDGE:[0,0],RULE:[0,0],FLIP:[0,0]};
- for(const g of D){const f=g.result==='fav covered';B[bucket(+g.pool_line)][f?0:1]++;if(g.home==='dog')hd[f?1:0]++;if(g.home==='fav')rd[f?1:0]++;
-  if(g.brooks_correct)bk[g.brooks_correct==='Y'?0:1]++;if(g.stella_correct)sl[g.stella_correct==='Y'?0:1]++;if(ty[g.pick_type_brooks]&&g.brooks_correct)ty[g.pick_type_brooks][g.brooks_correct==='Y'?0:1]++}
- const SS={};for(const g of D){const k=String(+g.pool_line);(SS[k]=SS[k]||[0,0])[g.result==='fav covered'?0:1]++}
- const fp=a=>a[0]+a[1]?a[0]/(a[0]+a[1]):null,P=x=>x===null?'–':Math.round(x*100)+'%',RL={'1.5':'Rule: road team','8':'Rule: dog','8.5':'Rule: dog','9':'Rule: dog','9.5':'Rule: dog','10':'Rule: dog','10.5':'Rule: dog','13':'Rule: dog','13.5':'Rule: dog','14':'Rule: dog','14.5':'Rule: dog'};
- let h=`<div class="card"><h2>By spread</h2><div class="mute">${D.length} games this season · rule = 20 yrs, last 10 count double</div><table><tr><th>Spread</th><th class="c">'26 Fav</th><th class="c">'26 Dog</th><th style="width:30%">'26 Fav %</th></tr>`;
- for(const[b,[f,d]]of Object.entries(B)){const p=f+d?f/(f+d):0;h+=`<tr><td><b>${b}</b><div class="do ${ADV[b][1]}">${ADV[b][0]}</div></td><td class="c">${f}</td><td class="c">${d}</td><td><div class="bar"><i style="width:${p*100}%"></i></div><span class="mute">${pct(f,f+d)}</span></td></tr>`}
- h+=`</table><details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Show each spread</summary><div class="mute" style="font-size:12px;margin:6px 0">Fav cover % · 20 yrs vs Vegas close, pushes out · Wtd = last 10 yrs count double · green/blue = same lean both decades · grey = under 60 games</div><table style="font-size:13px"><tr><th>Spread</th><th class="c">'26</th><th class="c">06–15</th><th class="c">16–25</th><th class="c">Wtd</th></tr>`;
- for(const[k,[a,b]]of Object.entries(SPH).sort((x,y)=>x[0]-y[0])){const s=SS[k]||[0,0],pa=fp(a),pb=fp(b),n=a[0]+a[1]+b[0]+b[1],w=n?(a[0]+2*b[0])/(a[0]+a[1]+2*(b[0]+b[1])):null;
-  const lean=n>=40&&pa!==null&&pb!==null&&((Math.round(w*100)<=47&&pa<.5&&pb<.5)?'dog':(Math.round(w*100)>=53&&pa>.5&&pb>.5)?'fav':'');
-  const lab=lean?`<div class="do do${lean}">${lean==='dog'?'Dog':'Fav'} · ${Math.round((lean==='dog'?1-w:w)*100)}%</div>`:'';
-  h+=`<tr${n<60?' style="opacity:.4"':''}><td><b>${k}</b>${lab}${RL[k]?`<div class="mute" style="font-size:11px">${RL[k]}</div>`:''}</td><td class="c">${s[0]+s[1]?s[0]+'-'+s[1]:'–'}</td><td class="c">${P(pa)}</td><td class="c">${P(pb)}</td><td class="c"><b>${P(w)}</b><div class="mute" style="font-size:11px">${n}${a[2]+b[2]?' · '+(a[2]+b[2])+'P':''}</div></td></tr>`}
- const row=(l,a,x)=>`<tr><td>${l}</td><td class="c">${a[0]}</td><td class="c">${a[1]}</td><td class="c">${pct(a[0],a[0]+a[1])}</td></tr>`;
- h+=`</table></details></div><div class="card"><h2>Dogs</h2><table><tr><th></th><th class="c">Covered</th><th class="c">Didn't</th><th class="c">%</th></tr>
- ${row('<b>🏠 Home dog</b>',hd)}${row('<b>✈️ Road dog</b>',rd)}</table></div>
- <div class="card"><h2>Pick records</h2><table><tr><th></th><th class="c">Right</th><th class="c">Wrong</th><th class="c">%</th></tr>
- ${row('<b>Brooks</b> <span class="mute">Wk 3, 7+</span>',bk)}${row('<b>Stella</b> <span class="mute">Wk 3, 9+</span>',sl)}${row('<span class="tag EDGE">EDGE</span> picks',ty.EDGE)}${row('<span class="tag RULE">RULE</span> picks',ty.RULE)}${row('<span class="tag FLIP">FLIP</span> picks',ty.FLIP)}</table>
- </div>
- <div class="card"><h2>Season · rules on every game</h2><div class="mute">What the pick order would have taken, Wk 1 on · Brooks = your actual picks in those games · EDGE needs a saved market line · FLIP can't be backfilled (no splits before Wk 12)</div>
- <table><tr><th></th><th class="c">System</th><th class="c">Brooks</th></tr>${['EDGE','RULE','FLIP'].map(k=>`<tr><td><span class="tag ${k}">${k}</span></td><td class="c">${k==='FLIP'?'–':rec(SR[k].s)}</td><td class="c">${rec(SR[k].b)}</td></tr>`).join('')}</table>
- </div>
- <div class="card"><h2>Pick order</h2><ol style="margin:0;padding-left:20px"><li>Strong edge</li><li>Spread rule</li><li>Coin flip → against the public</li><li>No flips on injury news alone</li><li>Sun 11:30 recheck</li></ol></div>`;
- h+=scorecardHTML();$('#trends').innerHTML=h}
+function renderTrends(){const D=G.filter(done);let bk=[0,0],sl=[0,0],ty={EDGE:[0,0],RULE:[0,0],FLIP:[0,0],EDIT:[0,0]};
+ for(const g of D){if(g.brooks_correct)bk[g.brooks_correct==='Y'?0:1]++;if(g.stella_correct)sl[g.stella_correct==='Y'?0:1]++;if(ty[g.pick_type_brooks]&&g.brooks_correct)ty[g.pick_type_brooks][g.brooks_correct==='Y'?0:1]++}
+ const row=(l,a)=>`<tr><td>${l}</td><td class="c">${a[0]}</td><td class="c">${a[1]}</td><td class="c">${pct(a[0],a[0]+a[1])}</td></tr>`;
+ $('#trends').innerHTML=`<div class="card"><h2>Pick records</h2><table><tr><th></th><th class="c">Right</th><th class="c">Wrong</th><th class="c">%</th></tr>
+ ${row('<b>Brooks</b> <span class="mute">Wk 3, 7+</span>',bk)}${row('<b>Stella</b> <span class="mute">Wk 3, 9+</span>',sl)}${row('<span class="tag EDGE">EDGE</span> picks',ty.EDGE)}${row('<span class="tag RULE">RULE</span> picks',ty.RULE)}${row('<span class="tag FLIP">FLIP</span> picks',ty.FLIP)}${ty.EDIT[0]+ty.EDIT[1]?row('<span class="tag EDIT">EDIT</span> picks',ty.EDIT):''}</table></div>`}
 
 /* ---------- Teams ---------- */
 function renderTeams(){const T=[...new Set(G.flatMap(g=>[g.favorite,g.underdog]))].sort(),sel=LS.get('team',T[0]);
@@ -349,6 +354,8 @@ function renderRace(){const P=S.players,names=Object.keys(P),tot=n=>P[n].reduce(
  <div class="big" style="margin-top:8px"><div><span class="mute">Target</span><b>${S.target}</b></div><div><span class="mute">Need / week</span><b>${per}</b></div><div><span class="mute">Vs pace</span><b>${me>=paceNow?'+':''}${me-paceNow}</b></div></div></div>`;
  const OD=left>0?oddsSim(P,left,4000):null;
  if(OD){const pc=x=>OD.top4[x]==null?'–':(OD.top4[x]<.005?'<1%':Math.round(OD.top4[x]*100)+'%');h+=`<div class="card"><h2>Odds to finish top 4</h2><div class="big"><div><span class="mute">Brooks</span><b>${pc('BROOKS')}</b></div>${P.STELLA?`<div><span class="mute">Stella</span><b>${pc('STELLA')}</b></div>`:''}<div><span class="mute">Brooks wins it</span><b>${OD.first.BROOKS<.005?'<1%':Math.round(OD.first.BROOKS*100)+'%'}</b></div></div><div class="mute" style="margin-top:6px">${left} weeks left · 4,000 simulated seasons · updates weekly</div></div>`}
+ if(left>0){const pace4=fourth/n,box=x=>{if(!P[x])return'';const gap=fourth-tot(x),need=pace4+gap/left;return `<div><span class="mute">${nm(x)}</span><b>${gap>0?need.toFixed(1):'✓'}</b><div class="mute" style="font-size:12px">${gap>0?`pts/wk · ${gap} back`:gap===0?'tied for 4th':`${-gap} ahead of 4th`}</div></div>`};
+  h+=`<div class="card"><h2>🎯 What I need</h2><div class="big">${box('BROOKS')}${box('STELLA')}</div><div class="mute" style="margin-top:6px">To catch 4th by Week ${S.weeks} if 4th keeps averaging ${pace4.toFixed(1)}/wk · ${left} weeks left</div></div>`}
  const cum=x=>{let c=0;return P[x].map(v=>c+=v)},C={};names.forEach(x=>C[x]=cum(x));
  const kth=(k,i)=>names.map(x=>C[x][i]).sort((a,b)=>b-a)[k-1];
  const ser={BROOKS:C.BROOKS,STELLA:C.STELLA||[]},w4=[...Array(n).keys()].map(i=>kth(4,i)),w1=[...Array(n).keys()].map(i=>kth(1,i));
