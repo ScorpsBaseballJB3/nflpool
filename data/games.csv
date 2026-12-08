@@ -170,7 +170,7 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 13,17,PHI,4.5,ARI,dog,dog covered,3.5,37.5,dog,Y,fav,N,EDGE,38,39
 13,19,BUF,9.5,NE,dog,dog covered,8.5,44.5,dog,Y,dog,Y,EDGE,24,26
 13,21,MIN,6.5,CAR,fav,fav covered,7,44.5,fav,Y,fav,Y,EDGE,30,17
-13,23,HOU,2.5,PIT,dog,dog covered,1.5,36.5,dog,Y,dog,Y,EDIT,10,13
+13,23,HOU,2.5,PIT,dog,dog covered,1.5,36.5,fav,N,dog,Y,EDIT,10,13
 13,25,SEA,6.5,DAL,fav,fav covered,6.5,51.5,fav,Y,fav,Y,FLIP,36,10
 14,1,MIN,5.5,NE,dog,preview,5.5,39.5,,,,,,,
 14,3,BAL,2.5,TB,fav,preview,2.5,43.5,,,,,,,
