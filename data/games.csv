@@ -172,3 +172,18 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 13,21,MIN,6.5,CAR,fav,fav covered,7,44.5,fav,Y,fav,Y,EDGE,30,17
 13,23,HOU,2.5,PIT,dog,dog covered,1.5,36.5,fav,N,dog,Y,EDIT,10,13
 13,25,SEA,6.5,DAL,fav,fav covered,6.5,51.5,fav,Y,fav,Y,FLIP,36,10
+14,1,MIN,5.5,NE,dog,preview,5.5,39.5,,,,,,,
+14,3,BAL,2.5,TB,fav,preview,2.5,43.5,,,,,,,
+14,5,KC,3,CIN,dog,preview,3,47.5,,,,,,,
+14,7,HOU,2.5,WAS,dog,preview,2.5,44.5,,,,,,,
+14,9,CLE,4.5,ATL,fav,preview,4.5,36.5,,,,,,,
+14,11,DEN,3,NYJ,dog,preview,3,42.5,,,,,,,
+14,13,CHI,16.5,MIA,dog,preview,16.5,43.5,,,,,,,
+14,15,PHI,3,IND,fav,preview,3,41.5,,,,,,,
+14,17,CAR,5.5,NO,fav,preview,5.5,45.5,,,,,,,
+14,19,DET,8.5,TEN,fav,preview,8.5,54.5,,,,,,,
+14,21,LV,3.5,LAC,fav,preview,3.5,43.5,,,,,,,
+14,23,SEA,7,NYG,fav,preview,7,40.5,,,,,,,
+14,25,SF,5.5,LA,dog,preview,5.5,46.5,,,,,,,
+14,27,BUF,2.5,GB,dog,preview,2.5,49.5,,,,,,,
+14,29,JAX,6.5,PIT,fav,preview,6.5,40.5,,,,,,,

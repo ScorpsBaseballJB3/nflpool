@@ -1,1202 +1,449 @@
 {
- "week": 13,
- "title": "Week 13 · Dec 6–8",
- "tiebreaker": 54,
- "lockAt": "2026-12-06T13:00:00-05:00",
- "note": "Brooks logged Sun 12:09 PM",
- "picks": [
-  {
-   "num": 2,
-   "team": "LAC",
-   "opp": "TB",
-   "fav": "TB",
-   "dog": "LAC",
-   "line": 6.5,
-   "tag": "FLIP",
-   "why": "Fade 79% on TB; mkt 6",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 4,
-   "team": "NYG",
-   "opp": "SF",
-   "fav": "SF",
-   "dog": "NYG",
-   "line": 6.5,
-   "tag": "FLIP",
-   "why": "Fade 72% on SF; Pinnacle 6",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 6,
-   "team": "JAX",
-   "opp": "CHI",
-   "fav": "CHI",
-   "dog": "JAX",
-   "line": 3.5,
-   "tag": "EDGE",
-   "why": "Through the 3 (mkt -3)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 8,
-   "team": "NO",
-   "opp": "GB",
-   "fav": "GB",
-   "dog": "NO",
-   "line": 6.5,
-   "tag": "EDGE",
-   "why": "1 pt better (mkt GB -5.5)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 9,
-   "team": "DET",
-   "opp": "ATL",
-   "fav": "DET",
-   "dog": "ATL",
-   "line": 5.5,
-   "tag": "EDGE",
-   "why": "1 pt better (mkt -6.5; Penix Q)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 12,
-   "team": "CLE",
-   "opp": "CIN",
-   "fav": "CIN",
-   "dog": "CLE",
-   "line": 7.5,
-   "tag": "EDGE",
-   "why": "Through the 7 (mkt -7)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 14,
-   "team": "TEN",
-   "opp": "WAS",
-   "fav": "WAS",
-   "dog": "TEN",
-   "line": 5.5,
-   "tag": "EDGE",
-   "why": "2 pts better (mkt -3.5)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 15,
-   "team": "DEN",
-   "opp": "MIA",
-   "fav": "DEN",
-   "dog": "MIA",
-   "line": 14.5,
-   "tag": "EDGE",
-   "why": "2 pts better (mkt -16.5)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 18,
-   "team": "ARI",
-   "opp": "PHI",
-   "fav": "PHI",
-   "dog": "ARI",
-   "line": 4.5,
-   "tag": "EDGE",
-   "why": "1 pt better (mkt PHI -3.5)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 20,
-   "team": "NE",
-   "opp": "BUF",
-   "fav": "BUF",
-   "dog": "NE",
-   "line": 9.5,
-   "tag": "EDGE",
-   "why": "1 pt better (mkt -8.5, Maye OUT priced)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 21,
-   "team": "MIN",
-   "opp": "CAR",
-   "fav": "MIN",
-   "dog": "CAR",
-   "line": 6.5,
-   "tag": "EDGE",
-   "why": "Under the 7 (mkt -7)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 23,
-   "team": "HOU",
-   "opp": "PIT",
-   "fav": "HOU",
-   "dog": "PIT",
-   "line": 2.5,
-   "tag": "EDIT",
-   "why": "Joe’s pick (mkt HOU -1.5)",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 25,
-   "team": "SEA",
-   "opp": "DAL",
-   "fav": "SEA",
-   "dog": "DAL",
-   "line": 6.5,
-   "tag": "FLIP",
-   "why": "Fade 65% on DAL",
-   "flags": [],
-   "keep": true
-  }
- ],
+ "week": 14,
+ "title": "Week 14 · PREVIEW (Vegas lines)",
+ "tiebreaker": "",
+ "lockAt": "2026-12-13T13:00:00-05:00",
+ "note": "PREVIEW: Vegas lines, not pool lines. Game numbers & lines get replaced when David's Week 14 sheet arrives.",
+ "picks": [],
  "recheck": [],
  "stella": {
-  "picks": [
-   1,
-   3,
-   5,
-   8,
-   9,
-   11,
-   13,
-   15,
-   17,
-   20,
-   21,
-   24,
-   25
-  ],
-  "tiebreaker": 42,
-  "keep": true
+  "picks": [],
+  "tiebreaker": ""
  },
  "kick": {
-  "1": "2026-12-06T18:00:00Z",
-  "3": "2026-12-06T18:00:00Z",
-  "5": "2026-12-06T18:00:00Z",
-  "7": "2026-12-06T18:00:00Z",
-  "9": "2026-12-06T18:00:00Z",
-  "11": "2026-12-06T18:00:00Z",
-  "13": "2026-12-06T18:00:00Z",
-  "15": "2026-12-06T21:05:00Z",
-  "17": "2026-12-06T21:05:00Z",
-  "19": "2026-12-06T21:25:00Z",
-  "21": "2026-12-06T21:25:00Z",
-  "23": "2026-12-07T01:20:00Z",
-  "25": "2026-12-08T01:15:00Z"
+  "1": "2026-12-11T01:15:00Z",
+  "3": "2026-12-13T18:00:00Z",
+  "5": "2026-12-13T18:00:00Z",
+  "7": "2026-12-13T18:00:00Z",
+  "9": "2026-12-13T18:00:00Z",
+  "11": "2026-12-13T18:00:00Z",
+  "13": "2026-12-13T18:00:00Z",
+  "15": "2026-12-13T18:00:00Z",
+  "17": "2026-12-13T18:00:00Z",
+  "19": "2026-12-13T18:00:00Z",
+  "21": "2026-12-13T21:05:00Z",
+  "23": "2026-12-13T21:25:00Z",
+  "25": "2026-12-13T21:25:00Z",
+  "27": "2026-12-14T01:20:00Z",
+  "29": "2026-12-15T01:15:00Z"
  },
  "deadlines": [
   {
+   "label": "Thu 1 PM",
+   "at": "2026-12-10T13:00:00-05:00"
+  },
+  {
    "label": "Sun 1 PM",
-   "at": "2026-12-06T13:00:00-05:00"
+   "at": "2026-12-13T13:00:00-05:00"
   }
  ],
- "logged": {
-  "STELLA": "2026-12-06T02:27:04Z",
-  "BROOKS": "2026-12-06T17:10:01Z"
- },
- "gameflags": {
-  "5": [
-   "📈 Mkt CHI -3 (JAX +3.5 through the 3)"
-  ],
-  "11": [
-   "✅ CIN Joe Burrow (QB) ACTIVE",
-   "🩹 CIN Tee Higgins (WR) OUT",
-   "📈 Mkt CIN -7 (some -6.5)"
-  ],
-  "13": [
-   "📈 Mkt WAS -4.5 (Pinnacle -5.5)"
-  ],
-  "15": [
-   "📈 Mkt DEN -16.5 (Pinnacle -15)"
-  ],
-  "21": [
-   "📈 Mkt MIN -7"
-  ],
-  "7": [
-   "🩹 NO Tyler Shough (QB) OUT — priced in since Mon"
-  ],
-  "19": [
-   "🩹 NE Drake Maye (QB) OUT",
-   "Mkt still BUF -8.5"
-  ],
-  "17": [
-   "🩹 ARI Carson Beck (QB) OUT",
-   "📈 Mkt PHI -3.5"
-  ],
-  "3": [
-   "🩹 SF T. Williams (T) DNP",
-   "🩹 SF McCaffrey (RB) DNP"
-  ],
-  "1": [
-   "✅ LAC Justin Herbert (QB) ACTIVE"
-  ],
-  "9": [
-   "✅ ATL Michael Penix Jr. (QB) ACTIVE",
-   "📈 Mkt DET -6.5"
-  ]
- },
+ "logged": {},
+ "gameflags": {},
  "splits": {
   "1": {
    "sp": {
     "fav": [
-     79,
-     84
-    ],
-    "dog": [
-     21,
-     16
-    ]
-   },
-   "tot": {
-    "over": [
-     68,
+     54,
      63
     ],
-    "under": [
-     32,
+    "dog": [
+     46,
      37
     ]
    },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "3": {
    "sp": {
     "fav": [
-     68,
-     73
+     45,
+     39
     ],
     "dog": [
-     32,
-     27
+     55,
+     61
     ]
    },
-   "tot": {
-    "over": [
-     78,
-     81
-    ],
-    "under": [
-     22,
-     19
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "5": {
    "sp": {
     "fav": [
-     54,
-     49
-    ],
-    "dog": [
-     46,
-     51
-    ]
-   },
-   "tot": {
-    "over": [
-     80,
+     66,
      71
     ],
-    "under": [
-     20,
+    "dog": [
+     34,
      29
     ]
    },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "7": {
    "sp": {
     "fav": [
-     86,
-     89
+     56,
+     57
     ],
     "dog": [
-     14,
-     11
+     44,
+     43
     ]
    },
-   "tot": {
-    "over": [
-     63,
-     66
-    ],
-    "under": [
-     37,
-     34
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "9": {
    "sp": {
     "fav": [
-     86,
-     91
+     65,
+     81
     ],
     "dog": [
-     14,
-     null
+     35,
+     19
     ]
    },
-   "tot": {
-    "over": [
-     62,
-     77
-    ],
-    "under": [
-     38,
-     23
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "11": {
    "sp": {
     "fav": [
-     63,
-     52
+     78,
+     82
     ],
     "dog": [
-     37,
-     48
+     22,
+     18
     ]
    },
-   "tot": {
-    "over": [
-     66,
-     49
-    ],
-    "under": [
-     34,
-     51
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "13": {
    "sp": {
     "fav": [
-     79,
-     67
+     81,
+     74
     ],
     "dog": [
-     21,
-     33
+     19,
+     26
     ]
    },
-   "tot": {
-    "over": [
-     70,
-     58
-    ],
-    "under": [
-     30,
-     42
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "15": {
    "sp": {
     "fav": [
-     64,
-     79
+     61,
+     31
     ],
     "dog": [
-     36,
-     21
+     39,
+     69
     ]
    },
-   "tot": {
-    "over": [
-     81,
-     73
-    ],
-    "under": [
-     19,
-     27
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "17": {
    "sp": {
     "fav": [
-     79,
-     79
+     61,
+     51
     ],
     "dog": [
-     21,
-     21
+     39,
+     49
     ]
    },
-   "tot": {
-    "over": [
-     80,
-     84
-    ],
-    "under": [
-     20,
-     16
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "19": {
    "sp": {
     "fav": [
-     71,
-     82
+     79,
+     86
     ],
     "dog": [
-     29,
-     18
+     21,
+     14
     ]
    },
-   "tot": {
-    "over": [
-     80,
-     83
-    ],
-    "under": [
-     20,
-     17
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "21": {
    "sp": {
     "fav": [
-     61,
-     55
+     73,
+     68
     ],
     "dog": [
-     39,
-     45
+     27,
+     32
     ]
    },
-   "tot": {
-    "over": [
-     67,
-     71
-    ],
-    "under": [
-     33,
-     29
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "23": {
    "sp": {
     "fav": [
-     57,
+     49,
      60
     ],
     "dog": [
-     43,
+     51,
      40
     ]
    },
-   "tot": {
-    "over": [
-     82,
-     71
-    ],
-    "under": [
-     18,
-     29
-    ]
-   },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
   },
   "25": {
    "sp": {
     "fav": [
-     33,
-     27
+     59,
+     57
     ],
     "dog": [
-     67,
-     73
+     41,
+     43
     ]
    },
-   "tot": {
-    "over": [
-     76,
-     78
+   "src": "ScoresAndOdds · Tue 11 AM"
+  },
+  "27": {
+   "sp": {
+    "fav": [
+     74,
+     83
     ],
-    "under": [
-     24,
-     22
+    "dog": [
+     26,
+     17
     ]
    },
-   "src": "ScoresAndOdds · Sat 3 PM"
+   "src": "ScoresAndOdds · Tue 11 AM"
+  },
+  "29": {
+   "sp": {
+    "fav": [
+     70,
+     89
+    ],
+    "dog": [
+     30,
+     11
+    ]
+   },
+   "src": "ScoresAndOdds · Tue 11 AM"
   }
  },
  "splitHist": {
   "1": [
    {
-    "t": "Wed 11 AM",
-    "m": 7,
+    "t": "Tue 11 AM",
+    "m": 5.5,
     "fav": [
-     75,
-     83
+     54,
+     63
     ],
     "dog": [
-     25,
-     17
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 6.5,
-    "fav": [
-     73,
-     79
-    ],
-    "dog": [
-     27,
-     21
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 6,
-    "fav": [
-     79,
-     84
-    ],
-    "dog": [
-     21,
-     16
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 6,
-    "fav": [
-     79,
-     84
-    ],
-    "dog": [
-     21,
-     16
+     46,
+     37
     ]
    }
   ],
   "3": [
    {
-    "t": "Wed 11 AM",
-    "m": 6.5,
+    "t": "Tue 11 AM",
+    "m": 2.5,
     "fav": [
-     74,
-     81
+     45,
+     39
     ],
     "dog": [
-     26,
-     19
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 6.5,
-    "fav": [
-     72,
-     77
-    ],
-    "dog": [
-     28,
-     23
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 6.5,
-    "fav": [
-     67,
-     73
-    ],
-    "dog": [
-     33,
-     27
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 6.5,
-    "fav": [
-     68,
-     73
-    ],
-    "dog": [
-     32,
-     27
+     55,
+     61
     ]
    }
   ],
   "5": [
    {
-    "t": "Wed 11 AM",
-    "m": 3.5,
-    "fav": [
-     43,
-     48
-    ],
-    "dog": [
-     57,
-     52
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
+    "t": "Tue 11 AM",
     "m": 3,
     "fav": [
-     41,
-     28
+     66,
+     71
     ],
     "dog": [
-     59,
-     72
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 3,
-    "fav": [
-     53,
-     44
-    ],
-    "dog": [
-     47,
-     56
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 3,
-    "fav": [
-     54,
-     49
-    ],
-    "dog": [
-     46,
-     51
+     34,
+     29
     ]
    }
   ],
   "7": [
    {
-    "t": "Wed 11 AM",
-    "m": 7.5,
+    "t": "Tue 11 AM",
+    "m": 2.5,
     "fav": [
-     73,
-     81
+     56,
+     57
     ],
     "dog": [
-     27,
-     19
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 6,
-    "fav": [
-     78,
-     80
-    ],
-    "dog": [
-     22,
-     20
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 5.5,
-    "fav": [
-     85,
-     88
-    ],
-    "dog": [
-     15,
-     12
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 5.5,
-    "fav": [
-     86,
-     89
-    ],
-    "dog": [
-     14,
-     11
+     44,
+     43
     ]
    }
   ],
   "9": [
    {
-    "t": "Wed 11 AM",
-    "m": 5.5,
-    "fav": [
-     86,
-     85
-    ],
-    "dog": [
-     14,
-     15
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 5.5,
-    "fav": [
-     87,
-     92
-    ],
-    "dog": [
-     13,
-     null
-    ]
-   },
-   {
-    "t": "Fri",
+    "t": "Tue 11 AM",
     "m": 4.5,
     "fav": [
-     87,
-     89
+     65,
+     81
     ],
     "dog": [
-     13,
-     11
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 6.5,
-    "fav": [
-     86,
-     91
-    ],
-    "dog": [
-     14,
-     null
+     35,
+     19
     ]
    }
   ],
   "11": [
    {
-    "t": "Wed 11 AM",
-    "m": 7,
+    "t": "Tue 11 AM",
+    "m": 3,
     "fav": [
-     70,
-     73
+     78,
+     82
     ],
     "dog": [
-     30,
-     27
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 7,
-    "fav": [
-     76,
-     54
-    ],
-    "dog": [
-     24,
-     46
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 7,
-    "fav": [
-     62,
-     53
-    ],
-    "dog": [
-     38,
-     47
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 7,
-    "fav": [
-     63,
-     52
-    ],
-    "dog": [
-     37,
-     48
+     22,
+     18
     ]
    }
   ],
   "13": [
    {
-    "t": "Wed 11 AM",
-    "m": 5.5,
+    "t": "Tue 11 AM",
+    "m": 16.5,
     "fav": [
      81,
-     88
+     74
     ],
     "dog": [
      19,
-     12
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 4.5,
-    "fav": [
-     78,
-     56
-    ],
-    "dog": [
-     22,
-     44
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 3.5,
-    "fav": [
-     79,
-     64
-    ],
-    "dog": [
-     21,
-     36
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 3.5,
-    "fav": [
-     79,
-     67
-    ],
-    "dog": [
-     21,
-     33
+     26
     ]
    }
   ],
   "15": [
    {
-    "t": "Wed 11 AM",
-    "m": 14.5,
-    "fav": [
-     67,
-     61
-    ],
-    "dog": [
-     33,
-     39
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 16.5,
-    "fav": [
-     64,
-     79
-    ],
-    "dog": [
-     36,
-     21
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 16.5,
+    "t": "Tue 11 AM",
+    "m": 3,
     "fav": [
      61,
-     79
+     31
     ],
     "dog": [
      39,
-     21
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 16.5,
-    "fav": [
-     64,
-     79
-    ],
-    "dog": [
-     36,
-     21
+     69
     ]
    }
   ],
   "17": [
    {
-    "t": "Wed 11 AM",
-    "m": 4.5,
+    "t": "Tue 11 AM",
+    "m": 5.5,
     "fav": [
-     72,
-     83
+     61,
+     51
     ],
     "dog": [
-     28,
-     17
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 4.5,
-    "fav": [
-     76,
-     80
-    ],
-    "dog": [
-     24,
-     20
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 4.5,
-    "fav": [
-     78,
-     78
-    ],
-    "dog": [
-     22,
-     22
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 3.5,
-    "fav": [
-     79,
-     79
-    ],
-    "dog": [
-     21,
-     21
+     39,
+     49
     ]
    }
   ],
   "19": [
    {
-    "t": "Wed 11 AM",
-    "m": 9.5,
-    "fav": [
-     73,
-     72
-    ],
-    "dog": [
-     27,
-     28
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 9.5,
+    "t": "Tue 11 AM",
+    "m": 8.5,
     "fav": [
      79,
-     74
+     86
     ],
     "dog": [
      21,
-     26
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 8.5,
-    "fav": [
-     70,
-     72
-    ],
-    "dog": [
-     30,
-     28
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 8.5,
-    "fav": [
-     71,
-     82
-    ],
-    "dog": [
-     29,
-     18
+     14
     ]
    }
   ],
   "21": [
    {
-    "t": "Wed 11 AM",
-    "m": 6.5,
+    "t": "Tue 11 AM",
+    "m": 3.5,
     "fav": [
-     69,
-     79
-    ],
-    "dog": [
-     31,
-     21
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 7,
-    "fav": [
-     60,
+     73,
      68
     ],
     "dog": [
-     40,
+     27,
      32
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 7,
-    "fav": [
-     61,
-     59
-    ],
-    "dog": [
-     39,
-     41
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 7,
-    "fav": [
-     61,
-     55
-    ],
-    "dog": [
-     39,
-     45
     ]
    }
   ],
   "23": [
    {
-    "t": "Wed 11 AM",
-    "m": 2.5,
+    "t": "Tue 11 AM",
+    "m": 7,
     "fav": [
-     43,
-     40
-    ],
-    "dog": [
-     57,
-     60
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 2.5,
-    "fav": [
-     40,
-     34
-    ],
-    "dog": [
-     60,
-     66
-    ]
-   },
-   {
-    "t": "Fri",
-    "m": 2.5,
-    "fav": [
-     52,
-     52
-    ],
-    "dog": [
-     48,
-     48
-    ]
-   },
-   {
-    "t": "Sat 3 PM",
-    "m": 1.5,
-    "fav": [
-     57,
+     49,
      60
     ],
     "dog": [
-     43,
+     51,
      40
     ]
    }
   ],
   "25": [
    {
-    "t": "Wed 11 AM",
-    "m": 6.5,
+    "t": "Tue 11 AM",
+    "m": 5.5,
     "fav": [
-     41,
-     55
-    ],
-    "dog": [
      59,
-     45
-    ]
-   },
-   {
-    "t": "Wed 6 PM",
-    "m": 6.5,
-    "fav": [
-     35,
-     44
+     57
     ],
     "dog": [
-     65,
-     56
+     41,
+     43
     ]
-   },
+   }
+  ],
+  "27": [
    {
-    "t": "Fri",
-    "m": 6.5,
+    "t": "Tue 11 AM",
+    "m": 2.5,
     "fav": [
-     32,
-     39
+     74,
+     83
     ],
     "dog": [
-     68,
-     61
+     26,
+     17
     ]
-   },
+   }
+  ],
+  "29": [
    {
-    "t": "Sat 3 PM",
+    "t": "Tue 11 AM",
     "m": 6.5,
     "fav": [
-     33,
-     27
+     70,
+     89
     ],
     "dog": [
-     67,
-     73
+     30,
+     11
     ]
    }
   ]
