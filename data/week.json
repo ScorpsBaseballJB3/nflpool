@@ -1,11 +1,171 @@
 {
  "week": 14,
  "title": "Week 14 · Dec 13–14",
- "tiebreaker": "",
+ "tiebreaker": 44,
  "lockAt": "2026-12-13T13:00:00-05:00",
- "note": "Sheet loaded Tue night · Claude’s card Sat 7:30 PM",
- "picks": [],
- "recheck": [],
+ "note": "Claude’s early card (Tue night, Dave’s lines) · Sat 7:30 PM run updates it",
+ "picks": [
+  {
+   "num": 2,
+   "team": "WAS",
+   "opp": "HOU",
+   "fav": "HOU",
+   "dog": "WAS",
+   "line": 2.5,
+   "tag": "FLIP",
+   "why": "Bets split 56/44, total 44.5 → dog",
+   "flags": []
+  },
+  {
+   "num": 4,
+   "team": "TB",
+   "opp": "BAL",
+   "fav": "BAL",
+   "dog": "TB",
+   "line": 2.5,
+   "tag": "FLIP",
+   "why": "Bets split (TB 55%), total 43.5 → dog",
+   "flags": []
+  },
+  {
+   "num": 5,
+   "team": "DEN",
+   "opp": "NYJ",
+   "fav": "DEN",
+   "dog": "NYJ",
+   "line": 2.5,
+   "tag": "EDGE",
+   "why": "Under the 3 (mkt DEN -3)",
+   "flags": []
+  },
+  {
+   "num": 8,
+   "team": "NO",
+   "opp": "CAR",
+   "fav": "CAR",
+   "dog": "NO",
+   "line": 5.5,
+   "tag": "FLIP",
+   "why": "Fade 61% on CAR; division dog",
+   "flags": []
+  },
+  {
+   "num": 10,
+   "team": "ATL",
+   "opp": "CLE",
+   "fav": "CLE",
+   "dog": "ATL",
+   "line": 4.5,
+   "tag": "FLIP",
+   "why": "Fade 65% on CLE (81% of $)",
+   "flags": []
+  },
+  {
+   "num": 12,
+   "team": "MIA",
+   "opp": "CHI",
+   "fav": "CHI",
+   "dog": "MIA",
+   "line": 16.5,
+   "tag": "FLIP",
+   "why": "Fade 81% on CHI",
+   "flags": []
+  },
+  {
+   "num": 14,
+   "team": "IND",
+   "opp": "PHI",
+   "fav": "PHI",
+   "dog": "IND",
+   "line": 3.5,
+   "tag": "EDGE",
+   "why": "Through the 3 (mkt PHI -3)",
+   "flags": []
+  },
+  {
+   "num": 16,
+   "team": "TEN",
+   "opp": "DET",
+   "fav": "DET",
+   "dog": "TEN",
+   "line": 8.5,
+   "tag": "RULE",
+   "why": "8–10.5 → dog",
+   "flags": []
+  },
+  {
+   "num": 17,
+   "team": "KC",
+   "opp": "CIN",
+   "fav": "KC",
+   "dog": "CIN",
+   "line": 2.5,
+   "tag": "EDGE",
+   "why": "Under the 3 (mkt KC -3)",
+   "flags": []
+  },
+  {
+   "num": 20,
+   "team": "LAC",
+   "opp": "LV",
+   "fav": "LV",
+   "dog": "LAC",
+   "line": 3.5,
+   "tag": "FLIP",
+   "why": "Fade 73% on LV; division dog",
+   "flags": []
+  },
+  {
+   "num": 22,
+   "team": "NYG",
+   "opp": "SEA",
+   "fav": "SEA",
+   "dog": "NYG",
+   "line": 7.5,
+   "tag": "EDGE",
+   "why": "Through the 7 (mkt SEA -7)",
+   "flags": []
+  },
+  {
+   "num": 24,
+   "team": "LA",
+   "opp": "SF",
+   "fav": "SF",
+   "dog": "LA",
+   "line": 6.5,
+   "tag": "EDGE",
+   "why": "1 pt better (mkt SF -5.5)",
+   "flags": []
+  },
+  {
+   "num": 25,
+   "team": "BUF",
+   "opp": "GB",
+   "fav": "BUF",
+   "dog": "GB",
+   "line": 2.5,
+   "tag": "RULE",
+   "why": "Lambeau night ≤32°F → fav (recheck Sat)",
+   "flags": []
+  },
+  {
+   "num": 28,
+   "team": "PIT",
+   "opp": "JAX",
+   "fav": "JAX",
+   "dog": "PIT",
+   "line": 6.5,
+   "tag": "FLIP",
+   "why": "Fade 70% / 89% $ on JAX",
+   "flags": []
+  }
+ ],
+ "recheck": [
+  {
+   "num": 25,
+   "why": "GB weather — BUF pick depends on ≤32°F at kickoff"
+  }
+ ],
  "stella": {
   "picks": [],
   "tiebreaker": ""
