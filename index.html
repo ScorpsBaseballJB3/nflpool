@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v24</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v25</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -244,8 +244,8 @@ function renderWeek(){if(!W)return;if(fillMode&&isLocked())fillMode=false;if(who
  ${isLocked()?'':'<button class="btn" style="background:var(--acc);color:#111" onclick="fillMode=true;renderWeek();scrollTo(0,0)">✏️ Fill out</button>'}<button class="btn alt" onclick="showSheet()">🖨️ Sheet</button><button class="btn alt" onclick="copyDavid()">📋 Copy for David</button>${!isLocked()&&!fillOn(who)&&ed?`<button class="btn alt" onclick="resetEdits()">↺ Reset ${ed}</button>`:''}</div>${KEY}<div class="card">`;
  for(const grp of byDay(C,p=>p.g)){h+=`<div class="day">${grp.l}</div>`;
   for(const p of grp.items){const s=status(p),k=W.week+'-'+p.f;
-   h+=`<details class="gm" ${open[k]?'open':''} ontoggle="togG('${k}',this.open)"><summary><div class="num">${p.num}</div><div class="pt"><b>${p.team}${p.home===p.side?' 🏠':''} ${lineTxt(p)}</b> <span class="mute">${p.home==='neutral'?'vs':(p.home===p.side?'vs':'@')} ${p.opp}${p.home!=='neutral'&&p.home!==p.side?' 🏠':''}</span>${p.tag?`<span class="tag ${p.tag}">${p.tag}</span>`:''}${edgeBadge(p.g,p.side)}${(W.gameflags&&W.gameflags[p.f]||[]).length?' <span title="news">🩹</span>':''}${s.sc?`<span class="lv">${s.sc}</span>`:''}</div><div class="st">${LAB[s.st]}</div></summary>
-   <div class="more">${p.why?`<div class="mute">${p.why}</div>`:''}<div class="sit">${sit(p.g)}</div>${lineChart(p.g)}${splitsHTML(p.g)}${started(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
+   h+=`<details class="gm" ${open[k]?'open':''} ontoggle="togG('${k}',this.open)"><summary><div class="num">${p.num}</div><div class="pt"><b>${p.team}${p.home===p.side?' 🏠':''} ${lineTxt(p)}</b> <span class="mute">${p.home==='neutral'?'vs':(p.home===p.side?'vs':'@')} ${p.opp}${p.home!=='neutral'&&p.home!==p.side?' 🏠':''}</span>${p.tag?`<span class="tag ${p.tag}">${p.tag}</span>`:''}${edgeBadge(p.g,p.side)}${(W.gameflags&&W.gameflags[p.f]||[]).length?' <span title="news">🩹</span>':''}${s.sc?`<span class="lv">${s.sc}</span>`:''}${p.why?`<div class="mute" style="font-size:13px;margin-top:3px">💬 ${p.why}</div>`:''}</div><div class="st">${LAB[s.st]}</div></summary>
+   <div class="more"><div class="sit">${sit(p.g)}</div>${lineChart(p.g)}${splitsHTML(p.g)}${started(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
  if(!C.length)h+=`<div class="mute">${who==='STELLA'?'Stella’s picks not in yet.':'No picks yet.'}</div>`;
  h+='</div>';if(who==='BROOKS'&&W.recheck&&W.recheck.length)h+=`<details class="card"><summary style="cursor:pointer"><b>⚠️ Recheck (${W.recheck.length})</b></summary>${W.recheck.map(r=>'<div>• '+(typeof r==='object'?`#${r.num} ${r.why}`:r)+'</div>').join('')}</details>`;
  $('#week').innerHTML=h}
