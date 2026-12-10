@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v26</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v27</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -145,7 +145,7 @@ function sit(g){const L=+g.pool_line,T=parseFloat(g.total),M=g.market_line_sunda
  if([2.5,3.5,6.5,7.5].includes(L))out.push(`🔑 ${L<5?3:7}`);
  if(wk>=15)out.push('📅 Wk 15+');
  const gf=(W&&W.gameflags&&W.gameflags[g.fav_num])||[];
- return wxChip(g)+gf.map(t=>`<span class="flag" style="border-color:var(--acc)">${t}</span>`).join('')+injChips(g,gf)+out.map(t=>`<span class="flag">${t}</span>`).join('')}
+ return wxChip(g)+pinChip(g)+gf.map(t=>`<span class="flag" style="border-color:var(--acc)">${t}</span>`).join('')+injChips(g,gf)+out.map(t=>`<span class="flag">${t}</span>`).join('')}
 /* ---------- weather (Open-Meteo, free, runs on the phone) ---------- */
 const DOME=new Set(['ARI','ATL','DAL','DET','HOU','IND','LV','LAR','LA','LAC','MIN','NO']);
 const STAD={BAL:[39.278,-76.623],BUF:[42.774,-78.787],CAR:[35.226,-80.853],CHI:[41.862,-87.617],CIN:[39.095,-84.516],CLE:[41.506,-81.7],DEN:[39.744,-105.02],GB:[44.501,-88.062],JAX:[30.324,-81.637],JAC:[30.324,-81.637],KC:[39.049,-94.484],MIA:[25.958,-80.239],NE:[42.091,-71.264],NYG:[40.813,-74.074],NYJ:[40.813,-74.074],PHI:[39.901,-75.168],PIT:[40.447,-80.016],SF:[37.403,-121.97],SEA:[47.595,-122.332],TB:[27.976,-82.503],TEN:[36.166,-86.771],WAS:[38.908,-76.864],WSH:[38.908,-76.864]};
@@ -165,12 +165,21 @@ async function fetchInj(){try{const d=await fetch('https://site.api.espn.com/api
  INJ=out;INJ_T=Date.now();if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
 function injChips(g,gf){if(done(g))return'';const said=gf.join(' ');let h='';[g.favorite,g.underdog].forEach(t=>{(INJ[esp(t)]||[]).filter(x=>!x.ln||!said.includes(x.ln)).sort((a,b)=>a.r-b.r).slice(0,2).forEach(x=>h+=`<span class="flag inj">🩹 ${t} ${x.n} (${x.pos}) ${x.st}</span>`)});return h}
 /* ---------- edge vs Vegas + line chart ---------- */
-function mktOf(g){if(g.market_line_sunday!==''&&g.market_line_sunday!=null)return +g.market_line_sunday;const hs=W&&W.splitHist&&W.splitHist[g.fav_num];return hs&&hs.length?+hs[hs.length-1].m:null}
+/* ---------- Pinnacle (read from Sharp Side's data file, refreshed ~4x/day by GitHub) ---------- */
+let PIN={},PIN_T='';const nab=a=>({WSH:'WAS',LAR:'LA',JAC:'JAX'}[a]||a);
+async function fetchPin(){try{const d=await fetch('../sharpside/data/games.json?t='+Date.now()).then(r=>r.json()),L=(d.leagues||[]).find(x=>x.key==='nfl');if(!L)return;const out={};
+ for(const g of wkRows()){const F=nab(g.favorite),D=nab(g.underdog);const x=L.games.find(e=>{const h=nab(e.home.abbr),a=nab(e.away.abbr);return (h===F&&a===D)||(h===D&&a===F)});if(!x||!x.pin||x.pin.sp==null)continue;
+  const fh=nab(x.home.abbr)===F,m=fh?-x.pin.sp:x.pin.sp;out[g.fav_num]={m,jf:fh?x.pin.sp_h:x.pin.sp_a,jd:fh?x.pin.sp_a:x.pin.sp_h,tot:x.pin.tot}}
+ PIN=out;PIN_T=L.updated||d.updated||'';if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
+const pinAgo=()=>{if(!PIN_T)return'';const t=new Date(PIN_T.replace(/Z?$/,'Z'));return isNaN(t)?'':t.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})};
+const am=n=>n==null?'':(n>0?'+':'')+n;
+function pinChip(g){const p=PIN[g.fav_num];if(!p||done(g))return'';const f=m=>m>=0?`${g.favorite} -${m}`:`${g.underdog} -${-m}`;return `<span class="flag" style="border-color:#34e89e">📌 Pinnacle ${f(p.m)} (${am(p.jf)}/${am(p.jd)}) · ${pinAgo()}</span>`}
+function mktOf(g){const P=PIN[g.fav_num];if(P&&!done(g))return P.m;if(g.market_line_sunday!==''&&g.market_line_sunday!=null)return +g.market_line_sunday;const hs=W&&W.splitHist&&W.splitHist[g.fav_num];return hs&&hs.length?+hs[hs.length-1].m:null}
 function edgeOf(g,side){const M=mktOf(g),L=+g.pool_line;if(M==null)return null;const d=M-L;if(!side)side=d>0?'fav':d<0?'dog':'fav';const v=side==='fav'?d:-d;let key='';
  for(const n of[3,7]){if(L<n&&M>=n){key=side==='fav'?`under the ${n}`:`wrong side of ${n}`;break}if(M<=n&&L>n){key=side==='dog'?`through the ${n}`:`wrong side of ${n}`;break}}return{v,side,key,M}}
 function edgeBadge(g,side){const e=edgeOf(g,side);if(!e)return'';const lead=side?'':(e.v?(e.side==='fav'?g.favorite:g.underdog)+' ':'');
- return `<span class="eb ${e.v>0?'up':e.v<0?'dn':'eq'}">${lead}${e.v===0?'= Vegas':(e.v>0?'+':'−')+Math.abs(e.v)+' vs Vegas'}${e.key?' · '+e.key:''}</span>`}
-function lineChart(g){const hs=W&&W.splitHist&&W.splitHist[g.fav_num];if(!hs||hs.length<2)return'';const L=+g.pool_line,v=hs.map(r=>+r.m),lo=Math.min(L,...v)-.5,hi=Math.max(L,...v)+.5,Wd=300,Hd=74,l=8,r=8,T=14,B=16;
+ return `<span class="eb ${e.v>0?'up':e.v<0?'dn':'eq'}">${lead}${e.v===0?'= '+(PIN[g.fav_num]&&!done(g)?'Pinnacle':'Vegas'):(e.v>0?'+':'−')+Math.abs(e.v)+' vs '+(PIN[g.fav_num]&&!done(g)?'Pinnacle':'Vegas')}${e.key?' · '+e.key:''}</span>`}
+function lineChart(g){let hs=W&&W.splitHist&&W.splitHist[g.fav_num];if(hs&&PIN[g.fav_num]&&!done(g))hs=hs.concat([{t:'Pinnacle now',m:PIN[g.fav_num].m}]);if(!hs||hs.length<2)return'';const L=+g.pool_line,v=hs.map(r=>+r.m),lo=Math.min(L,...v)-.5,hi=Math.max(L,...v)+.5,Wd=300,Hd=74,l=8,r=8,T=14,B=16;
  const X=i=>l+i*(Wd-l-r)/(v.length-1),Y=m=>T+(hi-m)*(Hd-T-B)/(hi-lo),f=m=>m>=0?'-'+m:'+'+(-m);
  let s=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%"><line x1="${l}" x2="${Wd-r}" y1="${Y(L)}" y2="${Y(L)}" style="stroke:var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${Wd-r}" y="${Y(L)-3}" text-anchor="end">pool ${f(L)}</text>`;
  s+=`<polyline fill="none" style="stroke:var(--fav)" stroke-width="2.5" stroke-linejoin="round" points="${v.map((m,i)=>X(i)+','+Y(m)).join(' ')}"/>`;
@@ -185,7 +194,7 @@ function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.
  if(!D.some(d=>d.w+d.l+d.c+d.nc))return'';
  return `<div class="card"><h2>🏟️ This week · live</h2><div class="sbg">${D.map(d=>`<div><span class="mute">${nm(d.x)}</span><b class="n">${d.w}</b><div class="mute">hits · ${d.l} missed</div><div class="p">${d.c||d.nc?`<span class="cov">▲${d.c}</span> <span class="not">▼${d.nc}</span> live<br>`:''}If covers hold: <b>${d.w+d.c}</b>${d.pre?` <span class="mute">+${d.pre} to play</span>`:''}</div></div>`).join('')}</div></div>`}
 const KEY=`<details class="card key" ${LS.get('keyOpen2',false)?'open':''} ontoggle="LS.set('keyOpen2',this.open)"><summary><b>🔑 Key</b></summary><div class="keyg">
-<div>🏠</div><div>Home team</div><div><span class="eb up" style="margin:0">+1</span></div><div>Pool line vs Vegas for that side · green = better than Vegas</div><div>☀️</div><div>Live weather at kickoff (outdoor games)</div><div><span class="flag inj" style="margin:0">🩹</span></div><div>Live ESPN injury (red outline) · yellow outline = Claude's notes</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury · 🔴 big loss · 🟡 starter · ⚪ depth · % = snap share</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
+<div>🏠</div><div>Home team</div><div><span class="eb up" style="margin:0">+1</span></div><div>Pool line vs Pinnacle (sharp book, via Sharp Side) for that side, or Vegas if Pinnacle has no line · green = better</div><div>📌</div><div>Pinnacle line + juice and when it was pulled</div><div>☀️</div><div>Live weather at kickoff (outdoor games)</div><div><span class="flag inj" style="margin:0">🩹</span></div><div>Live ESPN injury (red outline) · yellow outline = Claude's notes</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury · 🔴 big loss · 🟡 starter · ⚪ depth · % = snap share</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
 <div>💰</div><div>Edge vs Vegas · STRONG = take it</div><div>🔑</div><div>Half point off 3 or 7</div><div>📅</div><div>Weeks 15–18</div>
 <div>⭐</div><div>Claude's pick · <span class="tag EDGE">EDGE</span> beats Vegas · <span class="tag RULE">RULE</span> spread rule · <span class="tag FLIP">FLIP</span> vs public</div></div></details>`;
 /* ---------- live scores (ESPN) ---------- */
