@@ -194,20 +194,48 @@
  ],
  "logged": {},
  "gameflags": {
+  "1": [
+   "📈 Mkt HOU -3 (pool 2.5 under the 3 → edge now HOU)",
+   "🩹 WAS Jayden Daniels (QB) LP ankle",
+   "🩹 HOU Tank Dell (WR) DNP"
+  ],
+  "3": [
+   "🩹 TB Chris Godwin Jr. (WR) DNP",
+   "🩹 TB Antoine Winfield Jr. (S) DNP"
+  ],
   "5": [
    "📈 Mkt DEN -3 (pool 2.5 under the 3)"
   ],
+  "7": [
+   "🩹 NO Tyler Shough (QB) DNP shoulder",
+   "🩹 NO Alvin Kamara (RB) DNP rest",
+   "💵 90% bets / 97% $ on CAR"
+  ],
+  "9": [
+   "🩹🔴 ATL Michael Penix Jr. (QB) IR",
+   "📈 Mkt CLE -3 to -4.5 (pool 4.5)"
+  ],
+  "11": [
+   "🩹 MIA Ollie Gordon II (RB) DNP ankle",
+   "🩹 CHI Colston Loveland (TE) DNP"
+  ],
   "13": [
-   "📈 Mkt PHI -3 (IND +3.5 through the 3)"
+   "📈 Mkt PHI -2.5 to -3.5 (IND +3.5 at worst equal)"
+  ],
+  "15": [
+   "📈 Mkt DET -9.5 (pool 8.5) · sharp move toward TEN"
   ],
   "17": [
-   "📈 Mkt KC -3 (pool 2.5 under the 3)"
+   "📈 Mkt KC -2.5 to -3 (pool 2.5)"
+  ],
+  "19": [
+   "📈 Mkt LV -3 to -3.5 (LAC +3.5)"
   ],
   "21": [
    "📈 Mkt SEA -7 (NYG +7.5 through the 7)"
   ],
   "23": [
-   "📈 Mkt SF -5.5 (LA +6.5, 1 pt)"
+   "📈 Mkt moved SF -5.5 → -6.5 (LA edge gone)"
   ]
  },
  "splits": {
@@ -407,6 +435,18 @@
      44,
      43
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 3,
+    "fav": [
+     null,
+     null
+    ],
+    "dog": [
+     null,
+     null
+    ]
    }
   ],
   "3": [
@@ -420,6 +460,18 @@
     "dog": [
      55,
      61
+    ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 2.5,
+    "fav": [
+     null,
+     null
+    ],
+    "dog": [
+     null,
+     null
     ]
    }
   ],
@@ -435,6 +487,18 @@
      22,
      18
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 3,
+    "fav": [
+     57,
+     87
+    ],
+    "dog": [
+     43,
+     13
+    ]
    }
   ],
   "7": [
@@ -448,6 +512,18 @@
     "dog": [
      39,
      49
+    ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 5.5,
+    "fav": [
+     90,
+     97
+    ],
+    "dog": [
+     10,
+     3
     ]
    }
   ],
@@ -463,6 +539,18 @@
      35,
      19
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 3,
+    "fav": [
+     63,
+     64
+    ],
+    "dog": [
+     37,
+     36
+    ]
    }
   ],
   "11": [
@@ -476,6 +564,18 @@
     "dog": [
      19,
      26
+    ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 15.5,
+    "fav": [
+     77,
+     94
+    ],
+    "dog": [
+     23,
+     6
     ]
    }
   ],
@@ -491,6 +591,18 @@
      39,
      69
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 2.5,
+    "fav": [
+     null,
+     null
+    ],
+    "dog": [
+     null,
+     null
+    ]
    }
   ],
   "15": [
@@ -504,6 +616,18 @@
     "dog": [
      21,
      14
+    ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 9.5,
+    "fav": [
+     81,
+     96
+    ],
+    "dog": [
+     19,
+     4
     ]
    }
   ],
@@ -519,6 +643,18 @@
      34,
      29
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 2.5,
+    "fav": [
+     79,
+     82
+    ],
+    "dog": [
+     21,
+     18
+    ]
    }
   ],
   "19": [
@@ -532,6 +668,18 @@
     "dog": [
      27,
      32
+    ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 3.5,
+    "fav": [
+     84,
+     87
+    ],
+    "dog": [
+     16,
+     13
     ]
    }
   ],
@@ -547,6 +695,18 @@
      51,
      40
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 7,
+    "fav": [
+     null,
+     null
+    ],
+    "dog": [
+     null,
+     null
+    ]
    }
   ],
   "23": [
@@ -560,6 +720,18 @@
     "dog": [
      41,
      43
+    ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 6.5,
+    "fav": [
+     null,
+     null
+    ],
+    "dog": [
+     null,
+     null
     ]
    }
   ],
@@ -575,6 +747,18 @@
      26,
      17
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 2.5,
+    "fav": [
+     null,
+     null
+    ],
+    "dog": [
+     null,
+     null
+    ]
    }
   ],
   "27": [
@@ -589,8 +773,21 @@
      30,
      11
     ]
+   },
+   {
+    "t": "Wed 7 PM",
+    "m": 6.5,
+    "fav": [
+     63,
+     50
+    ],
+    "dog": [
+     37,
+     50
+    ]
    }
   ]
  },
- "fillRev": "sheet"
+ "fillRev": "sheet",
+ "updated": "Wed Dec 9, 7:50 PM"
 }
