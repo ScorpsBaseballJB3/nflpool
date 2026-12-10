@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+' <span style="opacity:.45;font-size:11px">v25</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v26</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -396,7 +396,7 @@ function renderHistory(){const wk=[...new Set(G.map(g=>+g.week))].sort((a,b)=>b-
   <div class="card"><table><tr><th>Game (pool line)</th><th class="c">Covered</th><th class="c">Brooks</th><th class="c">Stella</th></tr>${rows.join('')}</table></div>`};
  $('#wsel').onchange=e=>show(+e.target.value);show(+sel)}
 
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.update())).catch(()=>{});navigator.serviceWorker.register('sw.js?v=26').catch(()=>{})}if(window.caches)caches.keys().then(k=>k.forEach(n=>caches.delete(n))).catch(()=>{});
 go(TABS.includes(tab)?tab:'week');
 load().catch(()=>{$('#week').innerHTML='<div class="card">Couldn’t load data. Pull down to refresh.</div>'});
 </script>
