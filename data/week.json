@@ -164,6 +164,10 @@
   {
    "num": 25,
    "why": "BUF RULE needs ≤32°F at kickoff (27°F now)"
+  },
+  {
+   "num": 24,
+   "why": "LA: Stafford Q (shoulder) — if out, LA +6.5 loses value"
   }
  ],
  "stella": {
@@ -213,11 +217,12 @@
  },
  "gameflags": {
   "1": [
+   "🆕 WAS QB Jayden Daniels ankle (limited) — new this week, expected to play",
    "🩹 WAS Trent Brown (OT) OUT",
    "🩹 WAS Antonio Williams (WR) OUT"
   ],
   "3": [
-   "🩹🔴 BAL Lamar Jackson (QB) IR (priced in)",
+   "🏈 BAL QB Jacoby Brissett starting since Wk 10 (Lamar Jackson IR = old news)",
    "🩹 BAL Trey Hendrickson OUT",
    "🩹 TB Antoine Winfield Jr. (S) OUT"
   ],
@@ -225,21 +230,24 @@
    "💰 DEN juice -124 (fair ≈ -2.75)"
   ],
   "7": [
-   "🩹🔴 NO Tyler Shough (QB) OUT (priced in)",
+   "🏈 NO QB Spencer Rattler 2nd straight start (Shough out since Wk 13, priced in)",
    "🩹 CAR Ikem Ekwonu (OT) Q"
   ],
   "9": [
-   "🩹🔴 ATL Michael Penix Jr. (QB) IR",
+   "🆕 ATL QB Andy Dalton starts — Penix IR is NEW this week (line moved CLE -1.5 → -3.5/-4.5)",
+   "🏈 CLE QB Shedeur Sanders 2nd straight start",
    "🩹 CLE Quinshon Judkins (RB) OUT",
    "🌧️ 46°F, wind 10 (gust 21)"
   ],
   "11": [
+   "🏈 MIA QB Kyle McCord starting since Wk 10 (Malik Willis IR = old news)",
    "🩹 MIA Ollie Gordon II (RB) D",
    "🩹 MIA Austin Jackson (OT) D",
    "🌬️ Wind 15 (gust 26)"
   ],
   "13": [
-   "🩹🔴 PHI Jalen Hurts (QB) IR (priced in)",
+   "🏈 PHI QB Joe Milton III starting since Wk 9 (Hurts IR = old news)",
+   "🏈 IND QB Anthony Richardson 2nd start",
    "🩹 PHI Dallas Goedert (TE) OUT",
    "🩹 IND Arden Key OUT"
   ],
@@ -251,6 +259,7 @@
    "🌧️ 46°F, rain"
   ],
   "19": [
+   "🏈 LV QB Fernando Mendoza starting since Wk 10",
    "🩹 LAC Kimani Vidal (RB) OUT",
    "🏟️ Dome"
   ],
@@ -261,6 +270,7 @@
    "Σ total 45.5 → 39.5"
   ],
   "23": [
+   "🆕 LA QB Matthew Stafford Q (shoulder) — NEW, recheck Sunday",
    "🩹 LA Omar Speights (LB) OUT"
   ],
   "25": [
@@ -269,6 +279,7 @@
    "💨 Gusts 24"
   ],
   "27": [
+   "🏈 PIT QB Mason Rudolph starting since Wk 12 (Aaron Rodgers out)",
    "🩹 JAX Parker Washington (WR) OUT",
    "🌧️ Rain · MNF"
   ]
@@ -1132,5 +1143,5 @@
   ]
  },
  "fillRev": "sheet",
- "updated": "Sat Dec 12, 9:50 PM"
+ "updated": "Sat Dec 12, 10:00 PM"
 }
