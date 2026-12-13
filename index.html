@@ -23,7 +23,7 @@ header h1{margin:0;font-size:18px;letter-spacing:.3px;display:flex;justify-conte
 .seg{display:inline-flex;background:#1e293b;border-radius:10px;padding:3px;gap:2px}.seg button{border:0;background:none;color:#cbd5e1;font-size:13px;font-weight:600;padding:5px 8px;border-radius:8px}.seg button.on{background:var(--acc);color:#111}
 #ptr{text-align:center;color:var(--mute);font-size:13px;height:0;overflow:hidden;transition:height .15s}
 main{padding:12px 16px calc(90px + env(safe-area-inset-bottom));max-width:720px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--nav);z-index:30}nav,.fillfoot{transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}html{overscroll-behavior-y:none}nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
 nav button{flex:1;background:none;border:0;color:#94a3b8;font-size:11px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}nav button span{font-size:20px}nav button.on{color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}.card h2{margin:0 0 8px;font-size:17px}.mute{color:var(--mute);font-size:13px}
 .pick{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pick:last-child{border:0}
@@ -117,6 +117,8 @@ const lineTxt=p=>(p.side==='fav'?'-':'+')+p.line;
 function setWho(w){who=w;LS.set('who',w);$$('#who button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));if(w==='BOTH')fillMode=false;renderWeek();renderHistory()}
 $$('#who button').forEach(b=>b.onclick=()=>setWho(b.dataset.w));
 function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('main section').forEach(s=>s.classList.add('hide'));$('#'+t).classList.remove('hide');window.scrollTo(0,0);if(t==='week'&&W)fetchLive()}
+/* iOS: after the keyboard closes, fixed bars can get stuck mid-screen — nudge the page so Safari re-seats them */
+const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&W){fetchLive();if(Date.now()-INJ_T>6e5)fetchInj()}});
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let tx=0,ty=0,pull=0;
@@ -129,7 +131,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v30</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v31</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -138,10 +140,10 @@ const DIVS=[['BUF','MIA','NE','NYJ'],['BAL','CIN','CLE','PIT'],['HOU','IND','JAX
 const divOf=t=>DIVS.findIndex(d=>d.includes(t));
 const SPB=[[0,1,'Coin flip'],[1.5,1.5,'Road 55%'],[2,7.5,'Coin flip'],[8,10.5,'Dog 53%'],[11,12.5,'Coin flip'],[13,14.5,'Dog 55%'],[15,99,'Coin flip']];
 function sit(g){const L=+g.pool_line,T=parseFloat(g.total),M=g.market_line_sunday!==''&&g.market_line_sunday!=null?+g.market_line_sunday:null,wk=+g.week,out=[];
- const b=SPB.find(x=>L>=x[0]&&L<=x[1]);out.push(`📏 ${b?b[2]:'—'}`);
+ const b=SPB.find(x=>L>=x[0]&&L<=x[1]);if(b&&b[2]!=='Coin flip')out.push(`📏 ${b[2]}`);
  if(divOf(g.favorite)>=0&&divOf(g.favorite)===divOf(g.underdog))out.push('🤝 Div · dog 52%');
  if(T)out.push(`Σ ${T}${T<=40?' · fav 52%':T<=45?' · dog 53%':''}`);
- if(M!=null&&M!==L){const d=M-L,crossF=(L<3&&M>=3)||(L<7&&M>=7),crossD=(M<=3&&L>3)||(M<=7&&L>7),strong=Math.abs(d)>=1||(d>0?crossF:crossD);out.push(`💰 ${strong?'STRONG':'Small'} · ${d>0?g.favorite:g.underdog} (mkt ${M})`)}
+
  if([2.5,3.5,6.5,7.5].includes(L))out.push(`🔑 ${L<5?3:7}`);
  if(wk>=15)out.push('📅 Wk 15+');
  const gf=(W&&W.gameflags&&W.gameflags[g.fav_num])||[];
@@ -195,7 +197,7 @@ function edgeBadge(g,side){const e=edgeOf(g,side);if(!e)return'';const lead=side
  return `<span class="eb ${e.v>0?'up':e.v<0?'dn':'eq'}">${lead}${e.v===0?'= '+(PIN[g.fav_num]&&!done(g)?'Pinnacle':'Vegas'):(e.v>0?'+':'−')+Math.abs(e.v)+' vs '+(PIN[g.fav_num]&&!done(g)?'Pinnacle':'Vegas')}${e.key?' · '+e.key:''}</span>`}
 function lineChart(g){let hs=W&&W.splitHist&&W.splitHist[g.fav_num];if(hs&&PIN[g.fav_num]&&!done(g))hs=hs.concat([{t:'Pinnacle now',m:PIN[g.fav_num].m}]);if(!hs||hs.length<2)return'';const L=+g.pool_line,v=hs.map(r=>+r.m),lo=Math.min(L,...v)-.5,hi=Math.max(L,...v)+.5,Wd=300,Hd=74,l=8,r=8,T=14,B=16;
  const X=i=>l+i*(Wd-l-r)/(v.length-1),Y=m=>T+(hi-m)*(Hd-T-B)/(hi-lo),f=m=>m>=0?'-'+m:'+'+(-m);
- let s=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%"><line x1="${l}" x2="${Wd-r}" y1="${Y(L)}" y2="${Y(L)}" style="stroke:var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${Wd-r}" y="${Y(L)-3}" text-anchor="end">pool ${f(L)}</text>`;
+ let s=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%"><line x1="${l}" x2="${Wd-r}" y1="${Y(L)}" y2="${Y(L)}" style="stroke:var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${Wd-r}" y="${Y(L)+11}" text-anchor="end" style="fill:var(--acc)">pool ${f(L)}</text>`;
  s+=`<polyline fill="none" style="stroke:var(--fav)" stroke-width="2.5" stroke-linejoin="round" points="${v.map((m,i)=>X(i)+','+Y(m)).join(' ')}"/>`;
  v.forEach((m,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(m)}" r="3" style="fill:var(--fav)"/><text x="${X(i)}" y="${Y(m)-5}" text-anchor="${i===0?'start':i===v.length-1?'end':'middle'}" font-weight="bold">${f(m)}</text>`});
  s+=`<text x="${l}" y="${Hd-3}">${hs[0].t}</text><text x="${Wd-r}" y="${Hd-3}" text-anchor="end">${hs[hs.length-1].t}</text></svg>`;
@@ -209,7 +211,7 @@ function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.
  return `<div class="card"><h2>🏟️ This week · live</h2><div class="sbg">${D.map(d=>`<div><span class="mute">${nm(d.x)}</span><b class="n">${d.w}</b><div class="mute">hits · ${d.l} missed</div><div class="p">${d.c||d.nc?`<span class="cov">▲${d.c}</span> <span class="not">▼${d.nc}</span> live<br>`:''}If covers hold: <b>${d.w+d.c}</b>${d.pre?` <span class="mute">+${d.pre} to play</span>`:''}</div></div>`).join('')}</div></div>`}
 const KEY=`<details class="card key" ${LS.get('keyOpen2',false)?'open':''} ontoggle="LS.set('keyOpen2',this.open)"><summary><b>🔑 Key</b></summary><div class="keyg">
 <div>🏠</div><div>Home team</div><div><span class="eb up" style="margin:0">+1</span></div><div>Pool line vs Pinnacle (sharp book, via Sharp Side) for that side, or Vegas if Pinnacle has no line · green = better</div><div>📌</div><div>Pinnacle line + juice and when it was pulled</div><div><span class="ssb" style="margin:0;padding:2px 6px;border-radius:6px;display:inline-block">SS</span></div><div>Fill-out: blue bar = Sharp Side's math likes that side on the pool line (PLAY 2%+, STRONG 4%+) · green = Claude's ⭐ pick agrees · gray = lean only (under 2%, near coin flip)</div><div>☀️</div><div>Live weather at kickoff (outdoor games)</div><div><span class="flag inj" style="margin:0">🩹</span></div><div>Live ESPN injury (red outline) · yellow outline = Claude's notes</div><div>📏</div><div>Spread · cover % (20 yrs, recent weighted)</div><div>🩹</div><div>Injury · 🔴 big loss · 🟡 starter · ⚪ depth · % = snap share</div><div>🛏️🌬️🥶</div><div>Rest · wind · cold (🥶 ≤32°F → fav 56%; rest &amp; wind = info only)</div><div>📈</div><div>Expected Vegas move from news</div><div>💵</div><div>Betting splits · big money = money % 15+ over bets % (info only)</div><div>🔄</div><div>Line moved against the public (sharp money · info only)</div><div>🤝</div><div>Division game</div><div>Σ</div><div>Vegas total</div>
-<div>💰</div><div>Edge vs Vegas · STRONG = take it</div><div>🔑</div><div>Half point off 3 or 7</div><div>📅</div><div>Weeks 15–18</div>
+<div>🔑</div><div>Half point off 3 or 7</div><div>📅</div><div>Weeks 15–18</div>
 <div>⭐</div><div>Claude's pick · <span class="tag EDGE">EDGE</span> beats Vegas · <span class="tag RULE">RULE</span> spread rule · <span class="tag FLIP">FLIP</span> vs public</div></div></details>`;
 /* ---------- live scores (ESPN) ---------- */
 let LIVE={ev:{},any:false,ok:false},REC={};
@@ -298,12 +300,12 @@ function tbHelp(inFill){const m=mnfInfo();if(!m)return '';const mu=m.home==='fav
  return `<div class="mute" style="margin-top:6px;font-size:13px">🏈 MNF ${mu} · total <b>${m.T}</b> · pick <b>${m.sug}</b>${inFill?` <button class="btn alt" style="padding:4px 10px;margin:0 0 0 6px" onclick="setTb(${m.sug});renderFill(true)">Use ${m.sug}</button>`:''}</div>`}
 function renderFill(keepScroll){const y=scrollY,x=getFill(),off=official('BROOKS'),R=wkRows();
  let h=`<div class="card"><h2>✏️ ${nm(who)} · Week ${W.week}</h2>
- <div style="display:flex;align-items:center;gap:10px"><span class="mute">Tiebreaker</span><input class="tb" type="number" inputmode="numeric" value="${x.tb}" placeholder="${(who==='STELLA'?(W.stella&&W.stella.tiebreaker):W.tiebreaker)||''}" oninput="setTb(this.value)"></div>${tbHelp(true)}
+ <div style="display:flex;align-items:center;gap:10px"><span class="mute">Tiebreaker</span><input class="tb" type="number" inputmode="numeric" enterkeyhint="done" onkeydown="if(event.key==='Enter')this.blur()" value="${x.tb}" placeholder="${(who==='STELLA'?(W.stella&&W.stella.tiebreaker):W.tiebreaker)||''}" oninput="setTb(this.value)"></div>${tbHelp(true)}
  <div><button class="btn alt" onclick="useClaude()">⭐ Use Claude's picks</button><button class="btn alt" onclick="clearFill()">Clear</button></div></div>`;
  h+=KEY;if(!R.length)h+='<div class="card mute">Games not loaded yet.</div>';
  for(const grp of byDay(R,g=>g)){h+=`<div class="day" style="margin:14px 2px 6px">${grp.l}</div>`;
   for(const g of grp.items){const f=+g.fav_num,lk=started(g),sel=x.s[f]||(lk?official(who)[f]:undefined),sug=off[f],meta=W.picks.find(p=>p.num===(sug==='fav'?f:f+1))||{};
-   const mk=g.market_line_sunday?` · mkt ${g.market_line_sunday}`:'';
+   const mkv=mktOf(g),mk=mkv!=null?` · ${PIN[g.fav_num]&&!done(g)?'Pin':'mkt'} ${mkv}`:'';
    h+=`<div class="card"><div class="mute">#${f}/${f+1} · ${g.pool_line}${mk}${g.home==='neutral'?' · neutral':''}${edgeBadge(g)}</div>
    ${lk?'<div class="mute" style="margin:4px 0">🔒 Started — locked</div>':''}<div class="opts" ${lk?'style="opacity:.6;pointer-events:none"':''}><button class="opt ${sel==='fav'?'sel':''}" onclick="setPick(${f},'fav')">${sug==='fav'?'<span class="star">⭐</span>':''}${g.favorite}${g.home==='fav'?' 🏠':''} -${g.pool_line}<small>#${f} · fav${recTxt(g.favorite,g.home==='fav',g.home==='neutral')}</small>${ssBar(g,'fav',sug)}</button>
    <button class="opt ${sel==='dog'?'sel':''}" onclick="setPick(${f},'dog')">${sug==='dog'?'<span class="star">⭐</span>':''}${g.underdog}${g.home==='dog'?' 🏠':''} +${g.pool_line}<small>#${f+1} · dog${recTxt(g.underdog,g.home==='dog',g.home==='neutral')}</small>${ssBar(g,'dog',sug)}</button></div><div class="sit">${sit(g)}</div>${lineChart(g)}${splitsHTML(g)}
