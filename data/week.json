@@ -123,7 +123,7 @@
    "dog": "NYG",
    "line": 7.5,
    "tag": "EDGE",
-   "why": "+2.5 vs Pin (NYG QB out)",
+   "why": "Sharp Side STRONG (market -9.5)",
    "flags": []
   },
   {
@@ -164,10 +164,6 @@
   {
    "num": 25,
    "why": "BUF RULE needs ≤32°F at kickoff (27°F now)"
-  },
-  {
-   "num": 21,
-   "why": "SEA -7.5: confirm NYG backup QB"
   }
  ],
  "stella": {
@@ -259,9 +255,10 @@
    "🏟️ Dome"
   ],
   "21": [
-   "🩹🔴 NYG Jaxson Dart (QB) IR",
-   "📈 Pinnacle SEA -7.5 → -10",
-   "🩹 SEA Abraham Lucas (OT) OUT"
+   "📈 All books SEA -8.5 to -9.5 (opened -7.5) · Pin -10",
+   "✅ NYG QB J.J. McCarthy starting (healthy)",
+   "🩹 SEA Abraham Lucas (OT) OUT",
+   "Σ total 45.5 → 39.5"
   ],
   "23": [
    "🩹 LA Omar Speights (LB) OUT"
