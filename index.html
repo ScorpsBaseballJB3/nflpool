@@ -129,7 +129,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v29</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v30</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -201,7 +201,7 @@ function lineChart(g){let hs=W&&W.splitHist&&W.splitHist[g.fav_num];if(hs&&PIN[g
  s+=`<text x="${l}" y="${Hd-3}">${hs[0].t}</text><text x="${Wd-r}" y="${Hd-3}" text-anchor="end">${hs[hs.length-1].t}</text></svg>`;
  return `<div class="lc"><div class="mute" style="font-size:12px;font-weight:700">📈 ${g.favorite} line ${f(v[0])} → ${f(v[v.length-1])}</div>${s}</div>`}
 /* ---------- Copy for David ---------- */
-function davidTxt(){return['BROOKS','STELLA'].map(x=>{const C=card(x);return C.length?`${x}: ${C.map(p=>p.num).sort((a,b)=>a-b).join(', ')}\nTiebreaker: ${tieb(x)||''}`:null}).filter(Boolean).join('\n\n')}
+function davidTxt(){return['BROOKS','STELLA'].map(x=>{const C=card(x);return C.length?`${x}: ${C.map(p=>p.num).sort((a,b)=>a-b).join(', ')}\nPoints: ${tieb(x)||''}`:null}).filter(Boolean).join('\n\n')}
 async function copyDavid(){const t=davidTxt();try{await navigator.clipboard.writeText(t);alertMsg('Copied for David<pre style="text-align:left;font-size:13px;white-space:pre-wrap">'+t+'</pre>')}catch(e){try{await navigator.share({text:t})}catch(_){}}}
 /* ---------- this-week scoreboard ---------- */
 function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.picks.length?['STELLA']:[]),D=ws.map(x=>{const s=card(x).map(status),n=k=>s.filter(q=>q.st===k).length;return{x,w:n('W'),l:n('L'),c:n('c'),nc:n('n'),pre:n('pre')+Math.max(0,wkRows().length-s.length)}});
