@@ -3,7 +3,7 @@
  "title": "Week 14 · Dec 13–14",
  "tiebreaker": 44,
  "lockAt": "2026-12-13T13:00:00-05:00",
- "note": "Sat 7:30 PM card vs Pinnacle · Sun 11:30 AM recheck",
+ "note": "Card = Sharp Side bars + fade public on lean games",
  "picks": [
   {
    "num": 1,
@@ -28,14 +28,14 @@
    "flags": []
   },
   {
-   "num": 6,
-   "team": "NYJ",
-   "opp": "DEN",
+   "num": 5,
+   "team": "DEN",
+   "opp": "NYJ",
    "fav": "DEN",
    "dog": "NYJ",
    "line": 2.5,
-   "tag": "FLIP",
-   "why": "Even · fade 82% on DEN",
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG (Pin -3)",
    "flags": []
   },
   {
@@ -61,14 +61,14 @@
    "flags": []
   },
   {
-   "num": 12,
-   "team": "MIA",
-   "opp": "CHI",
+   "num": 11,
+   "team": "CHI",
+   "opp": "MIA",
    "fav": "CHI",
    "dog": "MIA",
    "line": 16.5,
-   "tag": "FLIP",
-   "why": "Fade 88% on CHI",
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY (Pin -17)",
    "flags": []
   },
   {
@@ -168,10 +168,6 @@
   {
    "num": 21,
    "why": "SEA -7.5: confirm NYG backup QB"
-  },
-  {
-   "num": 6,
-   "why": "NYJ: DEN juice -124, may tick to -3"
   }
  ],
  "stella": {
@@ -1139,5 +1135,5 @@
   ]
  },
  "fillRev": "sheet",
- "updated": "Sat Dec 12, 7:45 PM"
+ "updated": "Sat Dec 12, 9:50 PM"
 }
