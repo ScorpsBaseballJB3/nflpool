@@ -176,6 +176,10 @@
   {
    "num": 8,
    "why": "NO: Granderson Q (10.5 sacks)"
+  },
+  {
+   "num": 20,
+   "why": "LAC +3.5: Bowers (LV) and Harris (LAC) both Q — the two cancel out if both sit"
   }
  ],
  "stella": {
@@ -273,8 +277,8 @@
   ],
   "19": [
    "🏈 LV QB Fernando Mendoza starting since Wk 10",
-   "🩹🟡 LV Brock Bowers (TE) Q — 18% of targets",
-   "🩹🟡 LAC Tre' Harris (WR) Q — 16% of targets",
+   "🩹🔴 LV Brock Bowers (TE) Q — 25% of targets, team leader",
+   "🩹🔴 LAC Tre' Harris (WR) Q — LAC target leader (18%)",
    "🩹 LAC Kimani Vidal (RB) OUT",
    "🏟️ Dome"
   ],
@@ -295,7 +299,7 @@
   ],
   "27": [
    "🏈 PIT QB Mason Rudolph starting since Wk 12 (Aaron Rodgers out)",
-   "🩹🔴 JAX Parker Washington (WR) OUT — 22% of targets",
+   "🩹🔴 JAX Parker Washington (WR) OUT — 27% of targets, team leader",
    "🌧️ Rain · MNF"
   ]
  },
@@ -1158,5 +1162,5 @@
   ]
  },
  "fillRev": "sheet",
- "updated": "Sat Dec 12, 10:10 PM"
+ "updated": "Sat Dec 12, 10:20 PM"
 }
