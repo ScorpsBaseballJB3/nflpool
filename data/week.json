@@ -3,39 +3,39 @@
  "title": "Week 14 · Dec 13–14",
  "tiebreaker": 44,
  "lockAt": "2026-12-13T13:00:00-05:00",
- "note": "Claude’s early card (Tue night, Dave’s lines) · Sat 7:30 PM run updates it",
+ "note": "Sat 7:30 PM card vs Pinnacle · Sun 11:30 AM recheck",
  "picks": [
   {
-   "num": 2,
-   "team": "WAS",
-   "opp": "HOU",
+   "num": 1,
+   "team": "HOU",
+   "opp": "WAS",
    "fav": "HOU",
    "dog": "WAS",
    "line": 2.5,
-   "tag": "FLIP",
-   "why": "Bets split 56/44, total 44.5 → dog",
+   "tag": "EDGE",
+   "why": "Under the 3 (Pin -3)",
    "flags": []
   },
   {
-   "num": 4,
-   "team": "TB",
-   "opp": "BAL",
+   "num": 3,
+   "team": "BAL",
+   "opp": "TB",
    "fav": "BAL",
    "dog": "TB",
    "line": 2.5,
    "tag": "FLIP",
-   "why": "Bets split (TB 55%), total 43.5 → dog",
+   "why": "Fade 64% on TB",
    "flags": []
   },
   {
-   "num": 5,
-   "team": "DEN",
-   "opp": "NYJ",
+   "num": 6,
+   "team": "NYJ",
+   "opp": "DEN",
    "fav": "DEN",
    "dog": "NYJ",
    "line": 2.5,
-   "tag": "EDGE",
-   "why": "Under the 3 (mkt DEN -3)",
+   "tag": "FLIP",
+   "why": "Even · fade 82% on DEN",
    "flags": []
   },
   {
@@ -46,7 +46,7 @@
    "dog": "NO",
    "line": 5.5,
    "tag": "FLIP",
-   "why": "Fade 61% on CAR; division dog",
+   "why": "Fade 70% on CAR",
    "flags": []
   },
   {
@@ -56,8 +56,8 @@
    "fav": "CLE",
    "dog": "ATL",
    "line": 4.5,
-   "tag": "FLIP",
-   "why": "Fade 65% on CLE (81% of $)",
+   "tag": "EDGE",
+   "why": "+1 vs Pin (CLE -3.5)",
    "flags": []
   },
   {
@@ -68,7 +68,7 @@
    "dog": "MIA",
    "line": 16.5,
    "tag": "FLIP",
-   "why": "Fade 81% on CHI",
+   "why": "Fade 88% on CHI",
    "flags": []
   },
   {
@@ -79,29 +79,29 @@
    "dog": "IND",
    "line": 3.5,
    "tag": "EDGE",
-   "why": "Through the 3 (mkt PHI -3)",
+   "why": "Through the 3 (Pin -3)",
    "flags": []
   },
   {
-   "num": 16,
-   "team": "TEN",
-   "opp": "DET",
+   "num": 15,
+   "team": "DET",
+   "opp": "TEN",
    "fav": "DET",
    "dog": "TEN",
    "line": 8.5,
-   "tag": "RULE",
-   "why": "8–10.5 → dog",
+   "tag": "EDGE",
+   "why": "+1 vs Pin (DET -9.5)",
    "flags": []
   },
   {
-   "num": 17,
-   "team": "KC",
-   "opp": "CIN",
+   "num": 18,
+   "team": "CIN",
+   "opp": "KC",
    "fav": "KC",
    "dog": "CIN",
    "line": 2.5,
-   "tag": "EDGE",
-   "why": "Under the 3 (mkt KC -3)",
+   "tag": "FLIP",
+   "why": "Even · fade 63% on KC",
    "flags": []
   },
   {
@@ -111,19 +111,19 @@
    "fav": "LV",
    "dog": "LAC",
    "line": 3.5,
-   "tag": "FLIP",
-   "why": "Fade 73% on LV; division dog",
+   "tag": "EDGE",
+   "why": "Through the 3 (Pin -3)",
    "flags": []
   },
   {
-   "num": 22,
-   "team": "NYG",
-   "opp": "SEA",
+   "num": 21,
+   "team": "SEA",
+   "opp": "NYG",
    "fav": "SEA",
    "dog": "NYG",
    "line": 7.5,
    "tag": "EDGE",
-   "why": "Through the 7 (mkt SEA -7)",
+   "why": "+2.5 vs Pin (NYG QB out)",
    "flags": []
   },
   {
@@ -133,8 +133,8 @@
    "fav": "SF",
    "dog": "LA",
    "line": 6.5,
-   "tag": "EDGE",
-   "why": "1 pt better (mkt SF -5.5)",
+   "tag": "FLIP",
+   "why": "+0.5 · fade 65% on SF",
    "flags": []
   },
   {
@@ -145,7 +145,7 @@
    "dog": "GB",
    "line": 2.5,
    "tag": "RULE",
-   "why": "Lambeau night ≤32°F → fav (recheck Sat)",
+   "why": "27°F Lambeau → fav",
    "flags": []
   },
   {
@@ -156,14 +156,22 @@
    "dog": "PIT",
    "line": 6.5,
    "tag": "FLIP",
-   "why": "Fade 70% / 89% $ on JAX",
+   "why": "Bets split, total 38 → dog",
    "flags": []
   }
  ],
  "recheck": [
   {
    "num": 25,
-   "why": "GB weather — BUF pick depends on ≤32°F at kickoff"
+   "why": "BUF RULE needs ≤32°F at kickoff (27°F now)"
+  },
+  {
+   "num": 21,
+   "why": "SEA -7.5: confirm NYG backup QB"
+  },
+  {
+   "num": 6,
+   "why": "NYJ: DEN juice -124, may tick to -3"
   }
  ],
  "stella": {
@@ -195,231 +203,388 @@
  "logged": {},
  "gameflags": {
   "1": [
-   "📈 Mkt HOU -3 (pool 2.5 under the 3 → edge now HOU)",
-   "🩹 WAS Jayden Daniels (QB) LP ankle",
-   "🩹 HOU Tank Dell (WR) DNP"
+   "📈 Pinnacle HOU -3 · pool 2.5 under the 3",
+   "🩹 WAS Trent Brown (OT) OUT",
+   "🩹 WAS Antonio Williams (WR) OUT"
   ],
   "3": [
-   "🩹 TB Chris Godwin Jr. (WR) DNP",
-   "🩹 TB Antoine Winfield Jr. (S) DNP"
+   "🩹🔴 BAL Lamar Jackson (QB) IR (priced in)",
+   "🩹 BAL Trey Hendrickson OUT",
+   "🩹 TB Antoine Winfield Jr. (S) OUT"
   ],
   "5": [
-   "📈 Mkt DEN -3 (pool 2.5 under the 3)"
+   "💰 DEN juice -124 (fair ≈ -2.75)"
   ],
   "7": [
-   "🩹 NO Tyler Shough (QB) DNP shoulder",
-   "🩹 NO Alvin Kamara (RB) DNP rest",
-   "💵 90% bets / 97% $ on CAR"
+   "🩹🔴 NO Tyler Shough (QB) OUT (priced in)",
+   "🩹 CAR Ikem Ekwonu (OT) Q"
   ],
   "9": [
    "🩹🔴 ATL Michael Penix Jr. (QB) IR",
-   "📈 Mkt CLE -3 to -4.5 (pool 4.5)"
+   "🩹 CLE Quinshon Judkins (RB) OUT",
+   "🌧️ 46°F, wind 10 (gust 21)"
   ],
   "11": [
-   "🩹 MIA Ollie Gordon II (RB) DNP ankle",
-   "🩹 CHI Colston Loveland (TE) DNP"
+   "🩹 MIA Ollie Gordon II (RB) D",
+   "🩹 MIA Austin Jackson (OT) D",
+   "🌬️ Wind 15 (gust 26)"
   ],
   "13": [
-   "📈 Mkt PHI -2.5 to -3.5 (IND +3.5 at worst equal)"
+   "🩹🔴 PHI Jalen Hurts (QB) IR (priced in)",
+   "🩹 PHI Dallas Goedert (TE) OUT",
+   "🩹 IND Arden Key OUT"
   ],
   "15": [
-   "📈 Mkt DET -9.5 (pool 8.5) · sharp move toward TEN"
+   "🩹 TEN Dan Moore Jr. (OT) OUT",
+   "🏟️ Dome"
   ],
   "17": [
-   "📈 Mkt KC -2.5 to -3 (pool 2.5)"
+   "🌧️ 46°F, rain"
   ],
   "19": [
-   "📈 Mkt LV -3 to -3.5 (LAC +3.5)"
+   "🩹 LAC Kimani Vidal (RB) OUT",
+   "🏟️ Dome"
   ],
   "21": [
-   "📈 Mkt SEA -7 (NYG +7.5 through the 7)"
+   "🩹🔴 NYG Jaxson Dart (QB) IR",
+   "📈 Pinnacle SEA -7.5 → -10",
+   "🩹 SEA Abraham Lucas (OT) OUT"
   ],
   "23": [
-   "📈 Mkt moved SF -5.5 → -6.5 (LA edge gone)"
+   "🩹 LA Omar Speights (LB) OUT"
+  ],
+  "25": [
+   "🥶 27°F Lambeau → fav (RULE)",
+   "🩹 BUF Greg Rousseau OUT",
+   "💨 Gusts 24"
+  ],
+  "27": [
+   "🩹 JAX Parker Washington (WR) OUT",
+   "🌧️ Rain · MNF"
   ]
  },
  "splits": {
   "1": {
    "sp": {
     "fav": [
-     56,
-     57
+     54,
+     54
     ],
     "dog": [
-     44,
-     43
+     46,
+     46
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     66,
+     62
+    ],
+    "under": [
+     34,
+     38
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "3": {
    "sp": {
     "fav": [
-     45,
-     39
+     36,
+     37
     ],
     "dog": [
-     55,
-     61
+     64,
+     63
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     65,
+     68
+    ],
+    "under": [
+     35,
+     32
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "5": {
    "sp": {
     "fav": [
-     78,
-     82
+     82,
+     85
     ],
     "dog": [
-     22,
-     18
+     18,
+     15
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     61,
+     54
+    ],
+    "under": [
+     39,
+     46
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "7": {
    "sp": {
     "fav": [
-     61,
-     51
+     70,
+     76
     ],
     "dog": [
-     39,
-     49
+     30,
+     24
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     61,
+     63
+    ],
+    "under": [
+     39,
+     37
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "9": {
    "sp": {
     "fav": [
-     65,
-     81
+     73,
+     79
     ],
     "dog": [
-     35,
-     19
+     27,
+     21
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     75,
+     74
+    ],
+    "under": [
+     25,
+     26
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "11": {
    "sp": {
     "fav": [
-     81,
-     74
+     88,
+     87
     ],
     "dog": [
-     19,
-     26
+     12,
+     13
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     81,
+     76
+    ],
+    "under": [
+     19,
+     24
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "13": {
    "sp": {
     "fav": [
-     61,
-     31
+     69,
+     59
     ],
     "dog": [
-     39,
-     69
+     31,
+     41
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     74,
+     84
+    ],
+    "under": [
+     26,
+     16
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "15": {
    "sp": {
     "fav": [
-     79,
-     86
+     69,
+     64
     ],
     "dog": [
-     21,
-     14
+     31,
+     36
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     52,
+     47
+    ],
+    "under": [
+     48,
+     53
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "17": {
    "sp": {
     "fav": [
-     66,
-     71
+     63,
+     67
     ],
     "dog": [
-     34,
-     29
+     37,
+     33
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     66,
+     64
+    ],
+    "under": [
+     34,
+     36
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "19": {
    "sp": {
     "fav": [
-     73,
-     68
+     77,
+     61
     ],
     "dog": [
-     27,
-     32
+     23,
+     39
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     59,
+     54
+    ],
+    "under": [
+     41,
+     46
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "21": {
    "sp": {
     "fav": [
-     49,
-     60
+     47,
+     47
     ],
     "dog": [
-     51,
-     40
+     53,
+     53
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     76,
+     70
+    ],
+    "under": [
+     24,
+     30
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "23": {
    "sp": {
     "fav": [
-     59,
-     57
+     65,
+     67
     ],
     "dog": [
-     41,
-     43
+     35,
+     33
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     72,
+     78
+    ],
+    "under": [
+     28,
+     22
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "25": {
    "sp": {
     "fav": [
-     74,
-     83
+     62,
+     72
     ],
     "dog": [
-     26,
-     17
+     38,
+     28
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     66,
+     63
+    ],
+    "under": [
+     34,
+     37
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "27": {
    "sp": {
     "fav": [
-     70,
-     89
+     57,
+     70
     ],
     "dog": [
-     30,
-     11
+     43,
+     30
     ]
    },
-   "src": "ScoresAndOdds · Tue 11 AM"
+   "tot": {
+    "over": [
+     75,
+     64
+    ],
+    "under": [
+     25,
+     36
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   }
  },
  "splitHist": {
@@ -447,6 +612,18 @@
      null,
      null
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.0,
+    "fav": [
+     54,
+     54
+    ],
+    "dog": [
+     46,
+     46
+    ]
    }
   ],
   "3": [
@@ -472,6 +649,18 @@
     "dog": [
      null,
      null
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 2.5,
+    "fav": [
+     36,
+     37
+    ],
+    "dog": [
+     64,
+     63
     ]
    }
   ],
@@ -499,6 +688,18 @@
      43,
      13
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 2.5,
+    "fav": [
+     82,
+     85
+    ],
+    "dog": [
+     18,
+     15
+    ]
    }
   ],
   "7": [
@@ -524,6 +725,18 @@
     "dog": [
      10,
      3
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 5.5,
+    "fav": [
+     70,
+     76
+    ],
+    "dog": [
+     30,
+     24
     ]
    }
   ],
@@ -551,6 +764,18 @@
      37,
      36
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.5,
+    "fav": [
+     73,
+     79
+    ],
+    "dog": [
+     27,
+     21
+    ]
    }
   ],
   "11": [
@@ -576,6 +801,18 @@
     "dog": [
      23,
      6
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 17.0,
+    "fav": [
+     88,
+     87
+    ],
+    "dog": [
+     12,
+     13
     ]
    }
   ],
@@ -603,6 +840,18 @@
      null,
      null
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.0,
+    "fav": [
+     69,
+     59
+    ],
+    "dog": [
+     31,
+     41
+    ]
    }
   ],
   "15": [
@@ -628,6 +877,18 @@
     "dog": [
      19,
      4
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 9.5,
+    "fav": [
+     69,
+     64
+    ],
+    "dog": [
+     31,
+     36
     ]
    }
   ],
@@ -655,6 +916,18 @@
      21,
      18
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 2.5,
+    "fav": [
+     63,
+     67
+    ],
+    "dog": [
+     37,
+     33
+    ]
    }
   ],
   "19": [
@@ -680,6 +953,18 @@
     "dog": [
      16,
      13
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.0,
+    "fav": [
+     77,
+     61
+    ],
+    "dog": [
+     23,
+     39
     ]
    }
   ],
@@ -707,6 +992,18 @@
      null,
      null
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 10.0,
+    "fav": [
+     47,
+     47
+    ],
+    "dog": [
+     53,
+     53
+    ]
    }
   ],
   "23": [
@@ -732,6 +1029,18 @@
     "dog": [
      null,
      null
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 6.0,
+    "fav": [
+     65,
+     67
+    ],
+    "dog": [
+     35,
+     33
     ]
    }
   ],
@@ -759,6 +1068,18 @@
      null,
      null
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 2.5,
+    "fav": [
+     62,
+     72
+    ],
+    "dog": [
+     38,
+     28
+    ]
    }
   ],
   "27": [
@@ -785,9 +1106,21 @@
      37,
      50
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 6.5,
+    "fav": [
+     57,
+     70
+    ],
+    "dog": [
+     43,
+     30
+    ]
    }
   ]
  },
  "fillRev": "sheet",
- "updated": "Thu Dec 10, 12:05 AM"
+ "updated": "Sat Dec 12, 7:45 PM"
 }
