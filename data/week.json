@@ -168,6 +168,14 @@
   {
    "num": 24,
    "why": "LA: Stafford Q (shoulder) — if out, LA +6.5 loses value"
+  },
+  {
+   "num": 15,
+   "why": "DET: Gibbs Q (🔴 73% of carries) — if out, DET -8.5 edge shrinks"
+  },
+  {
+   "num": 8,
+   "why": "NO: Granderson Q (10.5 sacks)"
   }
  ],
  "stella": {
@@ -223,6 +231,7 @@
   ],
   "3": [
    "🏈 BAL QB Jacoby Brissett starting since Wk 10 (Lamar Jackson IR = old news)",
+   "🩹🟡 BAL Rashod Bateman (WR) D — 12% of targets",
    "🩹 BAL Trey Hendrickson OUT",
    "🩹 TB Antoine Winfield Jr. (S) OUT"
   ],
@@ -231,6 +240,7 @@
   ],
   "7": [
    "🏈 NO QB Spencer Rattler 2nd straight start (Shough out since Wk 13, priced in)",
+   "🩹🔴 NO Carl Granderson (DE) Q — 10.5 sacks",
    "🩹 CAR Ikem Ekwonu (OT) Q"
   ],
   "9": [
@@ -241,6 +251,7 @@
   ],
   "11": [
    "🏈 MIA QB Kyle McCord starting since Wk 10 (Malik Willis IR = old news)",
+   "🩹🟡 CHI D'Andre Swift (RB) Q — 49% of carries",
    "🩹 MIA Ollie Gordon II (RB) D",
    "🩹 MIA Austin Jackson (OT) D",
    "🌬️ Wind 15 (gust 26)"
@@ -248,10 +259,12 @@
   "13": [
    "🏈 PHI QB Joe Milton III starting since Wk 9 (Hurts IR = old news)",
    "🏈 IND QB Anthony Richardson 2nd start",
+   "🩹🔴 PHI Riq Woolen (CB) OUT — 94% snaps, 9 PD",
    "🩹 PHI Dallas Goedert (TE) OUT",
    "🩹 IND Arden Key OUT"
   ],
   "15": [
+   "🩹🔴 DET Jahmyr Gibbs (RB) Q — 73% of carries, 17% of targets",
    "🩹 TEN Dan Moore Jr. (OT) OUT",
    "🏟️ Dome"
   ],
@@ -260,6 +273,8 @@
   ],
   "19": [
    "🏈 LV QB Fernando Mendoza starting since Wk 10",
+   "🩹🟡 LV Brock Bowers (TE) Q — 18% of targets",
+   "🩹🟡 LAC Tre' Harris (WR) Q — 16% of targets",
    "🩹 LAC Kimani Vidal (RB) OUT",
    "🏟️ Dome"
   ],
@@ -280,7 +295,7 @@
   ],
   "27": [
    "🏈 PIT QB Mason Rudolph starting since Wk 12 (Aaron Rodgers out)",
-   "🩹 JAX Parker Washington (WR) OUT",
+   "🩹🔴 JAX Parker Washington (WR) OUT — 22% of targets",
    "🌧️ Rain · MNF"
   ]
  },
@@ -1143,5 +1158,5 @@
   ]
  },
  "fillRev": "sheet",
- "updated": "Sat Dec 12, 10:00 PM"
+ "updated": "Sat Dec 12, 10:10 PM"
 }
