@@ -17,8 +17,15 @@ kicks = [datetime.fromisoformat(k.replace('Z', '+00:00')) for k in (W.get('kick'
 if not kicks:
     print('no kick times'); sys.exit(0)
 d0, d1 = min(kicks).astimezone(ET).strftime('%Y%m%d'), max(kicks).astimezone(ET).strftime('%Y%m%d')
-url = f'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={d0}-{d1}&limit=50'
-ev = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))['events']
+B = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
+ev = None
+for url in (f'{B}?dates={d0}-{d1}', f'{B}?seasontype=2&week={wk}', B):
+    try:
+        ev = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))['events']; break
+    except Exception as x:
+        print('ESPN try failed', url, x)
+if ev is None:
+    sys.exit(0)
 
 finals = {}
 for e in ev:
