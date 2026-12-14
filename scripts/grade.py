@@ -19,7 +19,7 @@ if not kicks:
 d0, d1 = min(kicks).astimezone(ET).strftime('%Y%m%d'), max(kicks).astimezone(ET).strftime('%Y%m%d')
 B = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
 ev = None
-for url in (f'{B}?dates={d0}-{d1}', f'{B}?seasontype=2&week={wk}', B):
+for url in (f'{B}?seasontype=2&week={wk}', f'{B}?dates={d0}-{d1}', B):
     try:
         ev = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))['events']; break
     except Exception as x:
