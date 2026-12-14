@@ -1,0 +1,23 @@
+name: Auto-grade finals
+on:
+  schedule:
+    # every 15 min in NFL game windows (UTC): Thu night, Sat, Sun, Mon night
+    - cron: '*/15 0-6 * * 1,2,5'      # Thu/Sun/Mon night games finishing (ET evening = UTC next day)
+    - cron: '*/15 17-23 * * 0,6'      # Sat + Sun afternoon/evening
+    - cron: '*/15 17-23 * * 4'        # Thu evening early window
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: grade
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/grade.py
+      - run: |
+          git config user.name "pool-grader"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/games.csv data/week.json
+          git diff --cached --quiet || (git commit -m "Auto-grade finals" && git pull --rebase -q && git push)
