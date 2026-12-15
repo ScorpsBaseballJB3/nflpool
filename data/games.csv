@@ -185,4 +185,4 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 14,21,SEA,7.5,NYG,fav,fav covered,10,40.5,dog,,dog,N,EDGE,38,10
 14,23,SF,6.5,LA,dog,fav covered,6,46.5,dog,,dog,N,EDGE,27,12
 14,25,BUF,2.5,GB,dog,fav covered,2.5,50.5,fav,,dog,N,RULE,40,37
-14,27,JAX,6.5,PIT,fav,pending,6.5,38,dog,,fav,,FLIP,,
+14,27,JAX,6.5,PIT,fav,fav covered,6.5,38,dog,,fav,Y,FLIP,27,9
