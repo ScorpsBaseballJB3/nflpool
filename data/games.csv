@@ -172,17 +172,32 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 13,21,MIN,6.5,CAR,fav,fav covered,7,44.5,fav,Y,fav,Y,EDGE,30,17
 13,23,HOU,2.5,PIT,dog,dog covered,1.5,36.5,fav,N,dog,Y,EDIT,10,13
 13,25,SEA,6.5,DAL,fav,fav covered,6.5,51.5,fav,Y,fav,Y,FLIP,36,10
-14,1,HOU,2.5,WAS,dog,dog covered,3,45,dog,,dog,Y,FLIP,19,22
-14,3,BAL,2.5,TB,fav,dog covered,2.5,43.5,dog,,fav,N,FLIP,32,33
-14,5,DEN,2.5,NYJ,dog,dog covered,2.5,43,fav,,dog,Y,EDGE,24,22
-14,7,CAR,5.5,NO,fav,fav covered,5.5,45.5,dog,,dog,N,FLIP,52,35
-14,9,CLE,4.5,ATL,fav,fav covered,3.5,36.5,dog,,fav,Y,FLIP,27,13
-14,11,CHI,16.5,MIA,dog,dog covered,17,41,dog,,fav,N,FLIP,29,23
-14,13,PHI,3.5,IND,fav,dog covered,3,42,dog,,dog,Y,EDGE,0,27
-14,15,DET,8.5,TEN,fav,dog covered,9.5,53,dog,,dog,Y,RULE,31,24
-14,17,KC,2.5,CIN,dog,dog covered,2.5,48.5,fav,,fav,N,EDGE,20,30
-14,19,LV,3.5,LAC,fav,dog covered,3,43.5,dog,,fav,N,FLIP,18,41
-14,21,SEA,7.5,NYG,fav,fav covered,10,40.5,dog,,dog,N,EDGE,38,10
-14,23,SF,6.5,LA,dog,fav covered,6,46.5,dog,,dog,N,EDGE,27,12
-14,25,BUF,2.5,GB,dog,fav covered,2.5,50.5,fav,,dog,N,RULE,40,37
-14,27,JAX,6.5,PIT,fav,fav covered,6.5,38,dog,,fav,Y,FLIP,27,9
+14,1,HOU,2.5,WAS,dog,dog covered,3,45,fav,N,dog,Y,,19,22
+14,3,BAL,2.5,TB,fav,dog covered,2.5,43.5,fav,N,fav,N,,32,33
+14,5,DEN,2.5,NYJ,dog,dog covered,2.5,43,fav,N,dog,Y,,24,22
+14,7,CAR,5.5,NO,fav,fav covered,5.5,45.5,dog,N,dog,N,,52,35
+14,9,CLE,4.5,ATL,fav,fav covered,3.5,36.5,dog,N,fav,Y,,27,13
+14,11,CHI,16.5,MIA,dog,dog covered,17,41,fav,N,fav,N,,29,23
+14,13,PHI,3.5,IND,fav,dog covered,3,42,dog,Y,dog,Y,,0,27
+14,15,DET,8.5,TEN,fav,dog covered,9.5,53,fav,N,dog,Y,,31,24
+14,17,KC,2.5,CIN,dog,dog covered,2.5,48.5,dog,Y,fav,N,,20,30
+14,19,LV,3.5,LAC,fav,dog covered,3,43.5,dog,Y,fav,N,,18,41
+14,21,SEA,7.5,NYG,fav,fav covered,10,40.5,fav,Y,dog,N,,38,10
+14,23,SF,6.5,LA,dog,fav covered,6,46.5,dog,N,dog,N,,27,12
+14,25,BUF,2.5,GB,dog,fav covered,2.5,50.5,fav,Y,dog,N,,40,37
+14,27,JAX,6.5,PIT,fav,fav covered,6.5,38,dog,N,fav,Y,,27,9
+15,1,SEA,11.5,PHI,dog,pending,,,,,,,,,
+15,3,BUF,2.5,CHI,fav,pending,,,,,,,,,
+15,5,WAS,5.5,ATL,fav,pending,,,,,,,,,
+15,7,GB,13.5,MIA,fav,pending,,,,,,,,,
+15,9,CIN,3.5,CAR,dog,pending,,,,,,,,,
+15,11,NYG,2.5,CLE,fav,pending,,,,,,,,,
+15,13,HOU,3.5,JAX,fav,pending,,,,,,,,,
+15,15,TEN,1.5,IND,fav,pending,,,,,,,,,
+15,17,TB,6.5,NO,fav,pending,,,,,,,,,
+15,19,PIT,2.5,BAL,fav,pending,,,,,,,,,
+15,21,NYJ,3.5,ARI,dog,pending,,,,,,,,,
+15,23,LA,3.5,DAL,fav,pending,,,,,,,,,
+15,25,DEN,6.5,LV,dog,pending,,,,,,,,,
+15,27,MIN,4,DET,fav,pending,,,,,,,,,
+15,29,KC,10.5,NE,fav,pending,,,,,,,,,
