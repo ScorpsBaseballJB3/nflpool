@@ -3,9 +3,57 @@
  "title": "Week 15 · Dec 19–21",
  "tiebreaker": "",
  "lockAt": "2026-12-20T13:00:00-05:00",
- "note": "Sheet loaded Tue · 2 Saturday games due Sat",
- "picks": [],
- "recheck": [],
+ "note": "Saturday picks in (games 1–4 due Sat 5 PM) · Sunday card comes Sat night",
+ "picks": [
+  {
+   "num": 2,
+   "team": "PHI",
+   "opp": "SEA",
+   "fav": "SEA",
+   "dog": "PHI",
+   "line": 11.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY · fade 84% on SEA",
+   "flags": []
+  },
+  {
+   "num": 3,
+   "team": "BUF",
+   "opp": "CHI",
+   "fav": "BUF",
+   "dog": "CHI",
+   "line": 2.5,
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG + 30°F cold rule",
+   "flags": []
+  }
+ ],
+ "recheck": [
+  {
+   "num": 13,
+   "why": "JAX Trevor Lawrence concussion (DNP Wed) — if out, JAX +3.5 loses value"
+  },
+  {
+   "num": 29,
+   "why": "KC Patrick Mahomes hamstring Q"
+  },
+  {
+   "num": 15,
+   "why": "TEN Tony Pollard DNP (72% of carries)"
+  },
+  {
+   "num": 27,
+   "why": "DET Gibbs Q (73% of carries)"
+  },
+  {
+   "num": 17,
+   "why": "TB Bucky Irving DNP (62% of carries)"
+  },
+  {
+   "num": 3,
+   "why": "BUF cold rule needs ≤32°F at kickoff (30°F now)"
+  }
+ ],
  "stella": {
   "picks": [],
   "tiebreaker": ""
@@ -37,9 +85,641 @@
    "at": "2026-12-20T13:00:00-05:00"
   }
  ],
- "gameflags": {},
- "splits": {},
- "splitHist": {},
+ "gameflags": {
+  "1": [
+   "🏈 PHI QB Joe Milton III starting since Wk 11",
+   "🩹🔴 PHI Jalen Carter (DT) Q · 80% · 8 sacks",
+   "🩹🔴 PHI Riq Woolen (CB) Q (DNP) · 94%",
+   "🩹🟡 PHI Dallas Goedert (TE) Q · 15% tgts"
+  ],
+  "3": [
+   "🥶 30°F, wind 12 (gusts 26) → cold rule: BUF",
+   "🩹🔴 CHI Austin Booker (DE) Q · 5 sacks",
+   "🩹🟡 CHI Colston Loveland (TE) Q · 17% tgts"
+  ],
+  "5": [
+   "🏈 ATL QB Andy Dalton starting since Wk 14 (Penix IR = old news)",
+   "🩹🔴 WAS Amik Robertson (CB) Q · 98%",
+   "🩹🟡 ATL Kyle Pitts Sr. (TE) Q · 16% tgts"
+  ],
+  "7": [
+   "🏈 MIA QB Kyle McCord starting since Wk 11 (Willis IR = old news)",
+   "🩹🔴 MIA Caleb Douglas (WR) Q · team target leader",
+   "🩹🔴 MIA Chop Robinson (LB) Q · 7 sacks",
+   "🩹🔴 GB Lukas Van Ness (DE) Q · 6 sacks"
+  ],
+  "9": [
+   "🩹🟡 CAR Derrick Brown (DT) Q · 70%",
+   "🩹🟡 CAR Devin Lloyd (LB) Q · 89%"
+  ],
+  "11": [
+   "🏈 NYG QB J.J. McCarthy starting since Wk 7 (Dart IR = old news)",
+   "🏈 CLE QB Shedeur Sanders starting since Wk 13",
+   "🩹🔴 CLE Harold Fannin Jr. (TE) Q · team target leader",
+   "🩹🔴 NYG Jevon Holland (S) Q · 99%"
+  ],
+  "13": [
+   "🆕 JAX QB Trevor Lawrence concussion — DNP Wed, Q",
+   "🩹🔴 JAX Parker Washington (WR) Q · team target leader",
+   "🩹🟡 HOU Trent Brown (OT) Q"
+  ],
+  "15": [
+   "🏈 IND QB Anthony Richardson starting since Wk 12",
+   "🆕 TEN Tony Pollard (RB) Q — DNP Wed · 72% of carries",
+   "🩹🟡 TEN Dan Moore Jr. (OT) Q · 96%"
+  ],
+  "17": [
+   "🏈 NO QB Spencer Rattler starting since Wk 13 (Shough out = old news)",
+   "🆕 TB Bucky Irving (RB) Q — DNP Wed · 62% of carries",
+   "🩹🟡 TB Antoine Winfield Jr. (S) Q"
+  ],
+  "19": [
+   "🏈 BAL QB Jacoby Brissett since Wk 11 (Lamar Jackson IR = old news) · PIT Mason Rudolph since Wk 12",
+   "🩹🔴 BAL Zay Flowers (WR) Q · 28% tgts, leader",
+   "🩹🟡 BAL Trey Hendrickson (LB) Q"
+  ],
+  "21": [
+   "🏈 ARI QB Kedon Slovis starting (Beck backup)",
+   "🩹🔴 NYJ Adonai Mitchell (WR) Q · 21% tgts"
+  ],
+  "23": [
+   "🩹🔴 LA Trent McDuffie (CB) Q · 97%",
+   "🩹🟡 LA Kyren Williams (RB) Q · 42% of carries",
+   "🩹🟡 LA Myles Garrett (DE) Q"
+  ],
+  "25": [
+   "🩹🔴 LV Brock Bowers (TE) Q · team target leader",
+   "🩹🟡 DEN Taylor Rapp (S) Q"
+  ],
+  "27": [
+   "🩹🔴 DET Jahmyr Gibbs (RB) Q · 73% of carries",
+   "🩹🟡 MIN T.J. Hockenson (TE) Q · 19% tgts"
+  ],
+  "29": [
+   "🏈 NE QB Tommy DeVito starting since Wk 13 (Maye out = old news)",
+   "🆕 KC QB Patrick Mahomes hamstring — Q, says he will play",
+   "💨 Wind 17, gusts 40"
+  ]
+ },
+ "splits": {
+  "1": {
+   "sp": {
+    "fav": [
+     84,
+     90
+    ],
+    "dog": [
+     16,
+     10
+    ]
+   },
+   "tot": {
+    "over": [
+     75,
+     82
+    ],
+    "under": [
+     25,
+     18
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "3": {
+   "sp": {
+    "fav": [
+     35,
+     47
+    ],
+    "dog": [
+     65,
+     53
+    ]
+   },
+   "tot": {
+    "over": [
+     58,
+     76
+    ],
+    "under": [
+     42,
+     24
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "5": {
+   "sp": {
+    "fav": [
+     70,
+     62
+    ],
+    "dog": [
+     30,
+     38
+    ]
+   },
+   "tot": {
+    "over": [
+     70,
+     75
+    ],
+    "under": [
+     30,
+     25
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "7": {
+   "sp": {
+    "fav": [
+     81,
+     84
+    ],
+    "dog": [
+     19,
+     16
+    ]
+   },
+   "tot": {
+    "over": [
+     80,
+     82
+    ],
+    "under": [
+     20,
+     18
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "9": {
+   "sp": {
+    "fav": [
+     56,
+     60
+    ],
+    "dog": [
+     44,
+     40
+    ]
+   },
+   "tot": {
+    "over": [
+     62,
+     68
+    ],
+    "under": [
+     38,
+     32
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "11": {
+   "sp": {
+    "fav": [
+     29,
+     30
+    ],
+    "dog": [
+     71,
+     70
+    ]
+   },
+   "tot": {
+    "over": [
+     80,
+     81
+    ],
+    "under": [
+     20,
+     19
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "13": {
+   "sp": {
+    "fav": [
+     19,
+     12
+    ],
+    "dog": [
+     81,
+     88
+    ]
+   },
+   "tot": {
+    "over": [
+     69,
+     49
+    ],
+    "under": [
+     31,
+     51
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "15": {
+   "sp": {
+    "fav": [
+     46,
+     34
+    ],
+    "dog": [
+     54,
+     66
+    ]
+   },
+   "tot": {
+    "over": [
+     72,
+     81
+    ],
+    "under": [
+     28,
+     19
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "17": {
+   "sp": {
+    "fav": [
+     63,
+     63
+    ],
+    "dog": [
+     37,
+     37
+    ]
+   },
+   "tot": {
+    "over": [
+     79,
+     79
+    ],
+    "under": [
+     21,
+     21
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "19": {
+   "sp": {
+    "fav": [
+     53,
+     68
+    ],
+    "dog": [
+     47,
+     32
+    ]
+   },
+   "tot": {
+    "over": [
+     74,
+     68
+    ],
+    "under": [
+     26,
+     32
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "21": {
+   "sp": {
+    "fav": [
+     53,
+     59
+    ],
+    "dog": [
+     47,
+     41
+    ]
+   },
+   "tot": {
+    "over": [
+     74,
+     77
+    ],
+    "under": [
+     26,
+     23
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "23": {
+   "sp": {
+    "fav": [
+     50,
+     62
+    ],
+    "dog": [
+     50,
+     38
+    ]
+   },
+   "tot": {
+    "over": [
+     66,
+     70
+    ],
+    "under": [
+     34,
+     30
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "25": {
+   "sp": {
+    "fav": [
+     65,
+     72
+    ],
+    "dog": [
+     35,
+     28
+    ]
+   },
+   "tot": {
+    "over": [
+     69,
+     71
+    ],
+    "under": [
+     31,
+     29
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "27": {
+   "sp": {
+    "fav": [
+     25,
+     23
+    ],
+    "dog": [
+     75,
+     77
+    ]
+   },
+   "tot": {
+    "over": [
+     64,
+     57
+    ],
+    "under": [
+     36,
+     43
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  },
+  "29": {
+   "sp": {
+    "fav": [
+     52,
+     49
+    ],
+    "dog": [
+     48,
+     51
+    ]
+   },
+   "tot": {
+    "over": [
+     82,
+     72
+    ],
+    "under": [
+     18,
+     28
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Wed 8 PM"
+  }
+ },
+ "splitHist": {
+  "1": [
+   {
+    "t": "Wed 8 PM",
+    "m": 11.5,
+    "fav": [
+     84,
+     90
+    ],
+    "dog": [
+     16,
+     10
+    ]
+   }
+  ],
+  "3": [
+   {
+    "t": "Wed 8 PM",
+    "m": 2.5,
+    "fav": [
+     35,
+     47
+    ],
+    "dog": [
+     65,
+     53
+    ]
+   }
+  ],
+  "5": [
+   {
+    "t": "Wed 8 PM",
+    "m": 6.0,
+    "fav": [
+     70,
+     62
+    ],
+    "dog": [
+     30,
+     38
+    ]
+   }
+  ],
+  "7": [
+   {
+    "t": "Wed 8 PM",
+    "m": 13.5,
+    "fav": [
+     81,
+     84
+    ],
+    "dog": [
+     19,
+     16
+    ]
+   }
+  ],
+  "9": [
+   {
+    "t": "Wed 8 PM",
+    "m": 3.5,
+    "fav": [
+     56,
+     60
+    ],
+    "dog": [
+     44,
+     40
+    ]
+   }
+  ],
+  "11": [
+   {
+    "t": "Wed 8 PM",
+    "m": 3.0,
+    "fav": [
+     29,
+     30
+    ],
+    "dog": [
+     71,
+     70
+    ]
+   }
+  ],
+  "13": [
+   {
+    "t": "Wed 8 PM",
+    "m": 3.0,
+    "fav": [
+     19,
+     12
+    ],
+    "dog": [
+     81,
+     88
+    ]
+   }
+  ],
+  "15": [
+   {
+    "t": "Wed 8 PM",
+    "m": -1.0,
+    "fav": [
+     46,
+     34
+    ],
+    "dog": [
+     54,
+     66
+    ]
+   }
+  ],
+  "17": [
+   {
+    "t": "Wed 8 PM",
+    "m": 6.5,
+    "fav": [
+     63,
+     63
+    ],
+    "dog": [
+     37,
+     37
+    ]
+   }
+  ],
+  "19": [
+   {
+    "t": "Wed 8 PM",
+    "m": 2.5,
+    "fav": [
+     53,
+     68
+    ],
+    "dog": [
+     47,
+     32
+    ]
+   }
+  ],
+  "21": [
+   {
+    "t": "Wed 8 PM",
+    "m": 5.0,
+    "fav": [
+     53,
+     59
+    ],
+    "dog": [
+     47,
+     41
+    ]
+   }
+  ],
+  "23": [
+   {
+    "t": "Wed 8 PM",
+    "m": 3.5,
+    "fav": [
+     50,
+     62
+    ],
+    "dog": [
+     50,
+     38
+    ]
+   }
+  ],
+  "25": [
+   {
+    "t": "Wed 8 PM",
+    "m": 7.0,
+    "fav": [
+     65,
+     72
+    ],
+    "dog": [
+     35,
+     28
+    ]
+   }
+  ],
+  "27": [
+   {
+    "t": "Wed 8 PM",
+    "m": 4.0,
+    "fav": [
+     25,
+     23
+    ],
+    "dog": [
+     75,
+     77
+    ]
+   }
+  ],
+  "29": [
+   {
+    "t": "Wed 8 PM",
+    "m": 10.5,
+    "fav": [
+     52,
+     49
+    ],
+    "dog": [
+     48,
+     51
+    ]
+   }
+  ]
+ },
  "fillRev": "sheet",
- "updated": "Tue Dec 15, 10 PM (sheet loaded)"
+ "updated": "Wed Dec 16, 8 PM"
 }
