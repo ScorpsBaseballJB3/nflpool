@@ -121,7 +121,7 @@ function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.tog
 const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 if(/[?&]saved=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>alertMsg('✅ Picks saved for Claude'),600)}
 /* Auto-update: ask GitHub for the version number in a way that skips every saved copy; if newer, reload once with ?v=N */
-const APPV=34;
+const APPV=35;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v>APPV&&sessionStorage.getItem('upd')!==String(v)){sessionStorage.setItem('upd',String(v));location.replace(location.pathname+'?v='+v)}}catch(e){}}
 if(/[?&]v=\d+/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?'));
@@ -139,7 +139,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v34</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v35</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -218,7 +218,7 @@ function saveUrl(){const ws=['BROOKS','STELLA'].filter(x=>card(x).length),P=x=>c
  return 'https://tally.so/r/laN2xN?'+q.toString()}
 const saveBtn=()=>`<a class="btn" style="display:block;margin-top:10px;text-decoration:none" href="${saveUrl()}">💾 Save picks to Claude</a>`;
 async function copyDavid(){const t=davidTxt();try{await navigator.clipboard.writeText(t)}catch(e){try{await navigator.share({text:t})}catch(_){}}
- alertMsg('Copied for David<pre style="text-align:left;font-size:13px;white-space:pre-wrap">'+t+'</pre>'+saveBtn())}
+ alertMsg('Copied for David<div style="text-align:left;font-size:16px;line-height:1.5;white-space:pre-wrap;font-family:inherit;background:#f2f4f7;border-radius:10px;padding:10px 12px;margin-top:8px">'+t+'</div>'+saveBtn())}
 /* ---------- this-week scoreboard ---------- */
 function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.picks.length?['STELLA']:[]),D=ws.map(x=>{const s=card(x).map(status),n=k=>s.filter(q=>q.st===k).length;return{x,w:n('W'),l:n('L'),c:n('c'),nc:n('n'),pre:n('pre')+Math.max(0,wkRows().length-s.length)}});
  if(!D.some(d=>d.w+d.l+d.c+d.nc))return'';
