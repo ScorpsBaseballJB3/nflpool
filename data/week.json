@@ -1,9 +1,9 @@
 {
  "week": 15,
  "title": "Week 15 · Dec 19–21",
- "tiebreaker": "",
+ "tiebreaker": 30,
  "lockAt": "2026-12-20T13:00:00-05:00",
- "note": "Saturday picks in (games 1–4 due Sat 5 PM) · Sunday card comes Sat night",
+ "note": "Logged from 💾 Save picks (Sat 12:18 PM) · Brooks points = suggested 30",
  "picks": [
   {
    "num": 2,
@@ -13,8 +13,9 @@
    "dog": "PHI",
    "line": 11.5,
    "tag": "EDGE",
-   "why": "Sharp Side PLAY · fade 84% on SEA",
-   "flags": []
+   "why": "Sharp Side PLAY",
+   "flags": [],
+   "keep": true
   },
   {
    "num": 3,
@@ -24,39 +25,201 @@
    "dog": "CHI",
    "line": 2.5,
    "tag": "EDGE",
-   "why": "Sharp Side STRONG + 30°F cold rule",
-   "flags": []
+   "why": "Sharp Side STRONG",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 6,
+   "team": "ATL",
+   "opp": "WAS",
+   "fav": "WAS",
+   "dog": "ATL",
+   "line": 5.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 7,
+   "team": "GB",
+   "opp": "MIA",
+   "fav": "GB",
+   "dog": "MIA",
+   "line": 13.5,
+   "tag": "",
+   "why": "Your pick · SS lean",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 9,
+   "team": "CIN",
+   "opp": "CAR",
+   "fav": "CIN",
+   "dog": "CAR",
+   "line": 3.5,
+   "tag": "",
+   "why": "Against Sharp Side (CAR PLAY)",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 11,
+   "team": "NYG",
+   "opp": "CLE",
+   "fav": "NYG",
+   "dog": "CLE",
+   "line": 2.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 13,
+   "team": "HOU",
+   "opp": "JAX",
+   "fav": "HOU",
+   "dog": "JAX",
+   "line": 3.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 16,
+   "team": "IND",
+   "opp": "TEN",
+   "fav": "TEN",
+   "dog": "IND",
+   "line": 1.5,
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 18,
+   "team": "NO",
+   "opp": "TB",
+   "fav": "TB",
+   "dog": "NO",
+   "line": 6.5,
+   "tag": "",
+   "why": "Against Sharp Side (TB PLAY)",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 19,
+   "team": "PIT",
+   "opp": "BAL",
+   "fav": "PIT",
+   "dog": "BAL",
+   "line": 2.5,
+   "tag": "",
+   "why": "Your pick · SS lean",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 21,
+   "team": "NYJ",
+   "opp": "ARI",
+   "fav": "NYJ",
+   "dog": "ARI",
+   "line": 3.5,
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 24,
+   "team": "DAL",
+   "opp": "LA",
+   "fav": "LA",
+   "dog": "DAL",
+   "line": 3.5,
+   "tag": "",
+   "why": "Your pick · SS lean",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 25,
+   "team": "DEN",
+   "opp": "LV",
+   "fav": "DEN",
+   "dog": "LV",
+   "line": 6.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 28,
+   "team": "DET",
+   "opp": "MIN",
+   "fav": "MIN",
+   "dog": "DET",
+   "line": 4.0,
+   "tag": "",
+   "why": "Your pick · SS lean",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 29,
+   "team": "KC",
+   "opp": "NE",
+   "fav": "KC",
+   "dog": "NE",
+   "line": 10.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY",
+   "flags": [],
+   "keep": true
   }
  ],
  "recheck": [
   {
-   "num": 13,
-   "why": "JAX Trevor Lawrence concussion (DNP Wed) — if out, JAX +3.5 loses value"
-  },
-  {
-   "num": 29,
-   "why": "KC Patrick Mahomes hamstring Q"
-  },
-  {
-   "num": 15,
-   "why": "TEN Tony Pollard DNP (72% of carries)"
+   "num": 3,
+   "why": "BUF cold rule needs ≤32°F (31°F now)"
   },
   {
    "num": 27,
-   "why": "DET Gibbs Q (73% of carries)"
+   "why": "DET Gibbs status"
   },
   {
-   "num": 17,
-   "why": "TB Bucky Irving DNP (62% of carries)"
-  },
-  {
-   "num": 3,
-   "why": "BUF cold rule needs ≤32°F at kickoff (30°F now)"
+   "num": 29,
+   "why": "KC wind 21 mph"
   }
  ],
  "stella": {
-  "picks": [],
-  "tiebreaker": ""
+  "picks": [
+   2,
+   3,
+   5,
+   8,
+   10,
+   11,
+   14,
+   15,
+   18,
+   19,
+   21,
+   24,
+   26,
+   27,
+   29
+  ],
+  "tiebreaker": 42,
+  "keep": true
  },
  "kick": {
   "1": "2026-12-19T22:00:00Z",
@@ -119,7 +282,7 @@
    "🩹🔴 NYG Jevon Holland (S) Q · 99%"
   ],
   "13": [
-   "🆕 JAX QB Trevor Lawrence concussion — DNP Wed, Q",
+   "🆕 JAX QB Trevor Lawrence OUT (concussion) — line moved HOU -3 → -4",
    "🩹🔴 JAX Parker Washington (WR) Q · team target leader",
    "🩹🟡 HOU Trent Brown (OT) Q"
   ],
@@ -130,7 +293,7 @@
   ],
   "17": [
    "🏈 NO QB Spencer Rattler starting since Wk 13 (Shough out = old news)",
-   "🆕 TB Bucky Irving (RB) Q — DNP Wed · 62% of carries",
+   "🆕 TB Bucky Irving (RB) OUT · 62% of carries",
    "🩹🟡 TB Antoine Winfield Jr. (S) Q"
   ],
   "19": [
@@ -157,7 +320,7 @@
   ],
   "29": [
    "🏈 NE QB Tommy DeVito starting since Wk 13 (Maye out = old news)",
-   "🆕 KC QB Patrick Mahomes hamstring — Q, says he will play",
+   "🏈 KC QB Patrick Mahomes no longer on injury report (hamstring)",
    "💨 Wind 17, gusts 40"
   ]
  },
@@ -188,324 +351,324 @@
   "3": {
    "sp": {
     "fav": [
-     35,
-     47
+     33,
+     37
     ],
     "dog": [
-     65,
-     53
-    ]
-   },
-   "tot": {
-    "over": [
-     58,
-     76
-    ],
-    "under": [
-     42,
-     24
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "5": {
-   "sp": {
-    "fav": [
-     70,
-     62
-    ],
-    "dog": [
-     30,
-     38
-    ]
-   },
-   "tot": {
-    "over": [
-     70,
-     75
-    ],
-    "under": [
-     30,
-     25
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "7": {
-   "sp": {
-    "fav": [
-     81,
-     84
-    ],
-    "dog": [
-     19,
-     16
-    ]
-   },
-   "tot": {
-    "over": [
-     80,
-     82
-    ],
-    "under": [
-     20,
-     18
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "9": {
-   "sp": {
-    "fav": [
-     56,
-     60
-    ],
-    "dog": [
-     44,
-     40
-    ]
-   },
-   "tot": {
-    "over": [
-     62,
-     68
-    ],
-    "under": [
-     38,
-     32
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "11": {
-   "sp": {
-    "fav": [
-     29,
-     30
-    ],
-    "dog": [
-     71,
-     70
-    ]
-   },
-   "tot": {
-    "over": [
-     80,
-     81
-    ],
-    "under": [
-     20,
-     19
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "13": {
-   "sp": {
-    "fav": [
-     19,
-     12
-    ],
-    "dog": [
-     81,
-     88
+     67,
+     63
     ]
    },
    "tot": {
     "over": [
      69,
-     49
+     69
     ],
     "under": [
      31,
-     51
+     31
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
-  "15": {
+  "5": {
    "sp": {
     "fav": [
-     46,
-     34
+     73,
+     76
     ],
     "dog": [
-     54,
-     66
+     27,
+     24
     ]
    },
    "tot": {
     "over": [
-     72,
+     75,
+     80
+    ],
+    "under": [
+     25,
+     20
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "7": {
+   "sp": {
+    "fav": [
+     86,
+     87
+    ],
+    "dog": [
+     14,
+     13
+    ]
+   },
+   "tot": {
+    "over": [
+     77,
      81
     ],
     "under": [
-     28,
+     23,
      19
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "9": {
+   "sp": {
+    "fav": [
+     64,
+     68
+    ],
+    "dog": [
+     36,
+     32
+    ]
+   },
+   "tot": {
+    "over": [
+     73,
+     80
+    ],
+    "under": [
+     27,
+     20
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "11": {
+   "sp": {
+    "fav": [
+     25,
+     27
+    ],
+    "dog": [
+     75,
+     73
+    ]
+   },
+   "tot": {
+    "over": [
+     78,
+     79
+    ],
+    "under": [
+     22,
+     21
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "13": {
+   "sp": {
+    "fav": [
+     30,
+     37
+    ],
+    "dog": [
+     70,
+     63
+    ]
+   },
+   "tot": {
+    "over": [
+     77,
+     57
+    ],
+    "under": [
+     23,
+     43
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "15": {
+   "sp": {
+    "fav": [
+     52,
+     46
+    ],
+    "dog": [
+     48,
+     54
+    ]
+   },
+   "tot": {
+    "over": [
+     71,
+     76
+    ],
+    "under": [
+     29,
+     24
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "17": {
    "sp": {
     "fav": [
-     63,
+     60,
      63
     ],
     "dog": [
-     37,
+     40,
      37
     ]
    },
    "tot": {
     "over": [
-     79,
-     79
+     78,
+     84
     ],
     "under": [
-     21,
-     21
+     22,
+     16
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "19": {
    "sp": {
     "fav": [
      53,
-     68
-    ],
-    "dog": [
-     47,
-     32
-    ]
-   },
-   "tot": {
-    "over": [
-     74,
-     68
-    ],
-    "under": [
-     26,
-     32
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "21": {
-   "sp": {
-    "fav": [
-     53,
-     59
-    ],
-    "dog": [
-     47,
-     41
-    ]
-   },
-   "tot": {
-    "over": [
-     74,
-     77
-    ],
-    "under": [
-     26,
-     23
-    ]
-   },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
-  },
-  "23": {
-   "sp": {
-    "fav": [
-     50,
      62
     ],
     "dog": [
-     50,
+     47,
      38
     ]
    },
    "tot": {
     "over": [
-     66,
-     70
+     71,
+     66
     ],
     "under": [
-     34,
-     30
+     29,
+     34
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "21": {
+   "sp": {
+    "fav": [
+     52,
+     61
+    ],
+    "dog": [
+     48,
+     39
+    ]
+   },
+   "tot": {
+    "over": [
+     73,
+     78
+    ],
+    "under": [
+     27,
+     22
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
+  },
+  "23": {
+   "sp": {
+    "fav": [
+     47,
+     47
+    ],
+    "dog": [
+     53,
+     53
+    ]
+   },
+   "tot": {
+    "over": [
+     77,
+     83
+    ],
+    "under": [
+     23,
+     17
+    ]
+   },
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "25": {
    "sp": {
     "fav": [
-     65,
-     72
+     74,
+     78
     ],
     "dog": [
-     35,
-     28
+     26,
+     22
     ]
    },
    "tot": {
     "over": [
-     69,
-     71
+     74,
+     74
     ],
     "under": [
-     31,
-     29
+     26,
+     26
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "27": {
    "sp": {
     "fav": [
-     25,
-     23
+     21,
+     26
     ],
     "dog": [
-     75,
-     77
+     79,
+     74
     ]
    },
    "tot": {
     "over": [
-     64,
-     57
+     73,
+     72
     ],
     "under": [
-     36,
-     43
+     27,
+     28
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   },
   "29": {
    "sp": {
     "fav": [
-     52,
-     49
+     42,
+     50
     ],
     "dog": [
-     48,
-     51
+     58,
+     50
     ]
    },
    "tot": {
     "over": [
      82,
-     72
+     76
     ],
     "under": [
      18,
-     28
+     24
     ]
    },
-   "src": "Sharp Side (Action Network) · Wed 8 PM"
+   "src": "Sharp Side (Action Network) · Sat 7 PM"
   }
  },
  "splitHist": {
@@ -535,6 +698,18 @@
      65,
      53
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.5,
+    "fav": [
+     33,
+     37
+    ],
+    "dog": [
+     67,
+     63
+    ]
    }
   ],
   "5": [
@@ -548,6 +723,18 @@
     "dog": [
      30,
      38
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 5.5,
+    "fav": [
+     73,
+     76
+    ],
+    "dog": [
+     27,
+     24
     ]
    }
   ],
@@ -563,6 +750,18 @@
      19,
      16
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 13.5,
+    "fav": [
+     86,
+     87
+    ],
+    "dog": [
+     14,
+     13
+    ]
    }
   ],
   "9": [
@@ -576,6 +775,18 @@
     "dog": [
      44,
      40
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.5,
+    "fav": [
+     64,
+     68
+    ],
+    "dog": [
+     36,
+     32
     ]
    }
   ],
@@ -591,6 +802,18 @@
      71,
      70
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.0,
+    "fav": [
+     25,
+     27
+    ],
+    "dog": [
+     75,
+     73
+    ]
    }
   ],
   "13": [
@@ -604,6 +827,18 @@
     "dog": [
      81,
      88
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 4.0,
+    "fav": [
+     30,
+     37
+    ],
+    "dog": [
+     70,
+     63
     ]
    }
   ],
@@ -619,6 +854,18 @@
      54,
      66
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": -1.0,
+    "fav": [
+     52,
+     46
+    ],
+    "dog": [
+     48,
+     54
+    ]
    }
   ],
   "17": [
@@ -631,6 +878,18 @@
     ],
     "dog": [
      37,
+     37
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 6.5,
+    "fav": [
+     60,
+     63
+    ],
+    "dog": [
+     40,
      37
     ]
    }
@@ -647,6 +906,18 @@
      47,
      32
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 2.5,
+    "fav": [
+     53,
+     62
+    ],
+    "dog": [
+     47,
+     38
+    ]
    }
   ],
   "21": [
@@ -660,6 +931,18 @@
     "dog": [
      47,
      41
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 5.5,
+    "fav": [
+     52,
+     61
+    ],
+    "dog": [
+     48,
+     39
     ]
    }
   ],
@@ -675,6 +958,18 @@
      50,
      38
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 3.5,
+    "fav": [
+     47,
+     47
+    ],
+    "dog": [
+     53,
+     53
+    ]
    }
   ],
   "25": [
@@ -688,6 +983,18 @@
     "dog": [
      35,
      28
+    ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 7.0,
+    "fav": [
+     74,
+     78
+    ],
+    "dog": [
+     26,
+     22
     ]
    }
   ],
@@ -703,6 +1010,18 @@
      75,
      77
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 4.5,
+    "fav": [
+     21,
+     26
+    ],
+    "dog": [
+     79,
+     74
+    ]
    }
   ],
   "29": [
@@ -717,9 +1036,25 @@
      48,
      51
     ]
+   },
+   {
+    "t": "Sat 7 PM",
+    "m": 10.5,
+    "fav": [
+     42,
+     50
+    ],
+    "dog": [
+     58,
+     50
+    ]
    }
   ]
  },
  "fillRev": "sheet",
- "updated": "Wed Dec 16, 8 PM"
+ "updated": "Sat Dec 19, 7:35 PM",
+ "logged": {
+  "BROOKS": "2026-12-19T17:18:09Z",
+  "STELLA": "2026-12-19T17:18:09Z"
+ }
 }
