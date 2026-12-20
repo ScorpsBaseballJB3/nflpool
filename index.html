@@ -87,7 +87,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const THEMES=['auto','light','dark'];function applyTheme(t){if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('#theme').textContent=t==='auto'?'🌓':t==='light'?'☀️':'🌙'}
 applyTheme(LS.get('theme','auto'));$('#theme').onclick=()=>{const t=THEMES[(THEMES.indexOf(LS.get('theme','auto'))+1)%3];LS.set('theme',t);applyTheme(t)};
-const ESPN={WAS:'WSH'},esp=a=>ESPN[a]||a,TABS=['week','race','stats','history'];
+const ESPN={WAS:'WSH',LA:'LAR'},esp=a=>ESPN[a]||a,TABS=['week','race','stats','history'];
 let G=[],W=null,S=null,who=LS.get('who','BROOKS'),tab=LS.get('tab','week'),liveTimer=null,liveBoth=LS.get('liveBoth',false);
 function csv(t){const L=t.trim().split(/\r?\n/),h=L[0].split(',');return L.slice(1).map(l=>{const v=l.split(',');const o={};h.forEach((k,i)=>o[k]=v[i]||'');return o})}
 const done=g=>g.result==='fav covered'||g.result==='dog covered';
@@ -121,7 +121,7 @@ function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.tog
 const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 if(/[?&]saved=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>alertMsg('✅ Picks saved for Claude'),600)}
 /* Auto-update: ask GitHub for the version number in a way that skips every saved copy; if newer, reload once with ?v=N */
-const APPV=35;
+const APPV=36;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v>APPV&&sessionStorage.getItem('upd')!==String(v)){sessionStorage.setItem('upd',String(v));location.replace(location.pathname+'?v='+v)}}catch(e){}}
 if(/[?&]v=\d+/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?'));
@@ -139,7 +139,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v35</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v36</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
