@@ -121,7 +121,7 @@ function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.tog
 const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 if(/[?&]saved=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>alertMsg('✅ Picks saved for Claude'),600)}
 /* Auto-update: ask GitHub for the version number in a way that skips every saved copy; if newer, reload once with ?v=N */
-const APPV=36;
+const APPV=37;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v>APPV&&sessionStorage.getItem('upd')!==String(v)){sessionStorage.setItem('upd',String(v));location.replace(location.pathname+'?v='+v)}}catch(e){}}
 if(/[?&]v=\d+/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?'));
@@ -175,9 +175,9 @@ async function fetchInj(){try{const d=await fetch('https://site.api.espn.com/api
  INJ=out;INJ_T=Date.now();if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
 function injChips(g,gf){if(done(g))return'';const said=gf.join(' ');let h='';[g.favorite,g.underdog].forEach(t=>{(INJ[esp(t)]||[]).filter(x=>!x.ln||!said.includes(x.ln)).sort((a,b)=>a.r-b.r).slice(0,2).forEach(x=>h+=`<span class="flag inj">🩹 ${t} ${x.n} (${x.pos}) ${x.st}</span>`)});return h}
 /* ---------- edge vs Vegas + line chart ---------- */
-/* ---------- Pinnacle (read from Sharp Side's data file, refreshed ~4x/day by GitHub) ---------- */
+/* ---------- Pinnacle (saved each time Joe loads NFL lines on Sharp Side) ---------- */
 let PIN={},PIN_T='';const nab=a=>({WSH:'WAS',LAR:'LA',JAC:'JAX'}[a]||a);
-async function fetchPin(){try{const d=await fetch('../sharpside/data/games.json?t='+Date.now()).then(r=>r.json()),L=(d.leagues||[]).find(x=>x.key==='nfl');if(!L)return;const out={};
+async function fetchPin(){try{const d=await fetch('https://sharpside.jb3pages.workers.dev/pub/nfl?t='+Date.now()).then(r=>r.json()),L=(d.leagues||[]).find(x=>x.key==='nfl');if(!L)return;const out={};
  for(const g of wkRows()){const F=nab(g.favorite),D=nab(g.underdog);const x=L.games.find(e=>{const h=nab(e.home.abbr),a=nab(e.away.abbr);return (h===F&&a===D)||(h===D&&a===F)});if(!x||!x.pin||x.pin.sp==null)continue;
   const fh=nab(x.home.abbr)===F,m=fh?-x.pin.sp:x.pin.sp;out[g.fav_num]={m,jf:fh?x.pin.sp_h:x.pin.sp_a,jd:fh?x.pin.sp_a:x.pin.sp_h,tot:x.pin.tot,sp:x.pin.sp,ph:x.pin.sp_h,pa:x.pin.sp_a,fh}}
  PIN=out;PIN_T=L.updated||d.updated||'';if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
