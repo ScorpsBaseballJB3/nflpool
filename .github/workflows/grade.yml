@@ -2,9 +2,8 @@ name: Auto-grade finals
 on:
   schedule:
     # every 15 min in NFL game windows (UTC): Thu night, Sat, Sun, Mon night
-    - cron: '*/15 0-6 * * 1,2,5'      # Thu/Sun/Mon night games finishing (ET evening = UTC next day)
-    - cron: '*/15 17-23 * * 0,6'      # Sat + Sun afternoon/evening
-    - cron: '*/15 17-23 * * 4'        # Thu evening early window
+    - cron: '*/30 0-6 * * 0,1,2,5,6'  # night games finishing (ET evening = UTC next day): Thu/Fri/Sat/Sun/Mon nights
+    - cron: '*/30 17-23 * * 0,4,5,6'  # afternoon/evening windows: Thu, Fri, Sat, Sun
   workflow_dispatch:
 permissions:
   contents: write
