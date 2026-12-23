@@ -139,7 +139,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v36</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v37</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
