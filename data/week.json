@@ -3,9 +3,74 @@
  "title": "Week 16 · Dec 25–28",
  "tiebreaker": "",
  "lockAt": "2026-12-27T13:00:00-05:00",
- "note": "Sheet loaded Wed · 3 Christmas games due Fri 1 PM, 2 Saturday games due Sat 4:30 PM",
- "picks": [],
- "recheck": [],
+ "note": "Market = consensus lines (Sharp Side is offline) · Fri/Sat picks in · Sunday card Sat night",
+ "picks": [
+  {
+   "num": 2,
+   "team": "GB",
+   "opp": "CHI",
+   "fav": "CHI",
+   "dog": "GB",
+   "line": 3.5,
+   "tag": "EDGE",
+   "why": "Sharp Side PLAY on the hook",
+   "flags": []
+  },
+  {
+   "num": 4,
+   "team": "DEN",
+   "opp": "BUF",
+   "fav": "BUF",
+   "dog": "DEN",
+   "line": 3.5,
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG · market BUF -3",
+   "flags": []
+  },
+  {
+   "num": 5,
+   "team": "SEA",
+   "opp": "LA",
+   "fav": "SEA",
+   "dog": "LA",
+   "line": 3.5,
+   "tag": "RULE",
+   "why": "Lean · SEA at home",
+   "flags": []
+  },
+  {
+   "num": 8,
+   "team": "IND",
+   "opp": "CIN",
+   "fav": "CIN",
+   "dog": "IND",
+   "line": 7.5,
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG · market CIN -7",
+   "flags": []
+  },
+  {
+   "num": 9,
+   "team": "MIN",
+   "opp": "WAS",
+   "fav": "MIN",
+   "dog": "WAS",
+   "line": 6.5,
+   "tag": "EDGE",
+   "why": "Sharp Side STRONG · market MIN -7",
+   "flags": []
+  }
+ ],
+ "recheck": [
+  {
+   "num": 3,
+   "why": "BUF–DEN: Christmas injury report"
+  },
+  {
+   "num": 5,
+   "why": "SEA–LA lean: check splits/injuries Thu"
+  }
+ ],
  "stella": {
   "picks": [],
   "tiebreaker": ""
@@ -41,9 +106,64 @@
    "at": "2026-12-27T13:00:00-05:00"
   }
  ],
- "gameflags": {},
+ "gameflags": {
+  "1": [
+   "🟦 Sharp Side PLAY GB +3.5 (+2.0%) · market CHI -3.5"
+  ],
+  "3": [
+   "🟦 Sharp Side STRONG DEN +3.5 (+4.7%) · market BUF -3"
+  ],
+  "5": [
+   "⚪ Sharp Side lean SEA (coin flip) · market SEA -3.5"
+  ],
+  "7": [
+   "🟦 Sharp Side STRONG IND +7.5 (+5.4%) · market CIN -7",
+   "🏈 IND QB Anthony Richardson since Wk 12"
+  ],
+  "9": [
+   "🟦 Sharp Side STRONG MIN -6.5 (+4.1%) · market MIN -7"
+  ],
+  "11": [
+   "🟦 Sharp Side PLAY TB -2.5 (+2.7%) · market TB -3",
+   "🏈 ATL QB Andy Dalton starting since Wk 14 (old news)"
+  ],
+  "13": [
+   "🟦 Sharp Side STRONG PIT +3.5 (+7.3%) · market CAR -3",
+   "🏈 PIT QB Mason Rudolph since Wk 12"
+  ],
+  "15": [
+   "🟦 Sharp Side PLAY ARI +6.5 (+2.1%) · market NO -6",
+   "🏈 ARI QB Kedon Slovis starting"
+  ],
+  "17": [
+   "🟦 Sharp Side PLAY BAL -2.5 (+3.5%) · market BAL -3",
+   "🏈 BAL QB Jacoby Brissett since Wk 11 · CLE Shedeur Sanders since Wk 13"
+  ],
+  "19": [
+   "⚪ Sharp Side lean MIA (coin flip) · market LAC -4.5",
+   "🏈 MIA QB Kyle McCord since Wk 11"
+  ],
+  "21": [
+   "🟦 Sharp Side PLAY NYJ -1.5 (+2.3%) · market NYJ -1.5",
+   "🏈 NYJ Geno Smith · NE Tommy DeVito since Wk 13"
+  ],
+  "23": [
+   "🟦 Sharp Side STRONG LV -2.5 (+5.3%) · market LV -2.5",
+   "🏈 LV QB Fernando Mendoza (rookie) starting"
+  ],
+  "25": [
+   "🟦 Sharp Side PLAY KC +3.5 (+2.5%) · market SF -3"
+  ],
+  "27": [
+   "⚪ Sharp Side lean JAX (coin flip) · market JAX -3.5"
+  ],
+  "29": [
+   "⚪ Sharp Side lean NYG (coin flip) · market DET -5.5",
+   "🏈 NYG QB J.J. McCarthy since Wk 7"
+  ]
+ },
  "splits": {},
  "splitHist": {},
  "fillRev": "sheet",
- "updated": "Wed Dec 23, 9:45 AM (sheet loaded)"
+ "updated": "Wed Dec 23, 10 AM"
 }
