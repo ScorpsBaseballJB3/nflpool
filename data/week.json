@@ -76,8 +76,25 @@
   }
  ],
  "stella": {
-  "picks": [],
-  "tiebreaker": ""
+  "picks": [
+   1,
+   4,
+   5,
+   8,
+   9,
+   12,
+   14,
+   15,
+   18,
+   19,
+   21,
+   23,
+   26,
+   27,
+   30
+  ],
+  "tiebreaker": 42,
+  "keep": true
  },
  "kick": {
   "1": "2026-12-25T18:00:00Z",
@@ -172,5 +189,8 @@
  "splits": {},
  "splitHist": {},
  "fillRev": "sheet",
- "updated": "Wed Dec 23, 7:50 PM"
+ "updated": "Wed Dec 23, 7:50 PM",
+ "logged": {
+  "STELLA": "2026-12-24T17:39:16Z"
+ }
 }
