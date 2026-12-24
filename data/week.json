@@ -69,6 +69,10 @@
   {
    "num": 5,
    "why": "SEA–LA lean: check splits/injuries Thu"
+  },
+  {
+   "num": 11,
+   "why": "ATL QB change to Daniel Jones — line may move"
   }
  ],
  "stella": {
@@ -108,13 +112,16 @@
  ],
  "gameflags": {
   "1": [
-   "🟦 Sharp Side PLAY GB +3.5 (+2.0%) · market CHI -3.5"
+   "🟦 Sharp Side PLAY GB +3.5 (+2.0%) · market CHI -3.5",
+   "🩹 GB CB Brandon Cisse OUT · Jacobs & Watson Q · CHI TE Loveland Q (first practice since Thanksgiving)"
   ],
   "3": [
-   "🟦 Sharp Side STRONG DEN +3.5 (+4.7%) · market BUF -3"
+   "🟦 Sharp Side STRONG DEN +3.5 (+4.7%) · market BUF -3",
+   "🩹 DEN EDGE Jonathon Cooper OUT"
   ],
   "5": [
-   "⚪ Sharp Side lean SEA (coin flip) · market SEA -3.5"
+   "⚪ Sharp Side lean SEA (coin flip) · market SEA -3.5",
+   "🩹 LA WR Davante Adams ruled OUT · SEA RB Charbonnet Q (concussion) · SEA DeMarcus Lawrence OUT"
   ],
   "7": [
    "🟦 Sharp Side STRONG IND +7.5 (+5.4%) · market CIN -7",
@@ -125,7 +132,7 @@
   ],
   "11": [
    "🟦 Sharp Side PLAY TB -2.5 (+2.7%) · market TB -3",
-   "🏈 ATL QB Andy Dalton starting since Wk 14 (old news)"
+   "🆕 ATL to start QB Daniel Jones (was Dalton) — recheck line Sat"
   ],
   "13": [
    "🟦 Sharp Side STRONG PIT +3.5 (+7.3%) · market CAR -3",
@@ -165,5 +172,5 @@
  "splits": {},
  "splitHist": {},
  "fillRev": "sheet",
- "updated": "Wed Dec 23, 10 AM"
+ "updated": "Wed Dec 23, 7:50 PM"
 }
