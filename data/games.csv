@@ -201,7 +201,7 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 15,25,DEN,6.5,LV,dog,dog covered,7,45.5,fav,N,dog,Y,,31,30
 15,27,MIN,4,DET,fav,dog covered,4.5,44.5,dog,Y,fav,N,,24,27
 15,29,KC,10.5,NE,fav,dog covered,10.5,37.5,fav,N,fav,N,,20,23
-16,1,CHI,3.5,GB,fav,pending,3.5,48.5,,,fav,,,,
+16,1,CHI,3.5,GB,fav,dog covered,3.5,48.5,,,fav,N,,21,19
 16,3,BUF,3.5,DEN,dog,pending,3,52.5,,,dog,,,,
 16,5,SEA,3.5,LA,fav,pending,3.5,40.5,,,fav,,,,
 16,7,CIN,7.5,IND,dog,pending,7,53.5,,,dog,,,,
