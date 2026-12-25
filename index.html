@@ -72,7 +72,7 @@ details.gm>summary::-webkit-details-marker{display:none}.gm .num{min-width:30px;
 </style>
 </head>
 <body>
-<header><h1><span>🏈 POOL</span><span><span class="seg" id="who"><button data-w="BROOKS">Brooks</button><button data-w="STELLA">Stella</button><button data-w="BOTH">Both</button></span><button class="hbtn" id="theme" title="Light/dark">🌓</button></span></h1><small id="sub">2026</small><div id="ticker" class="hide"></div></header>
+<header><h1><span>🏈 POOL</span><span><span class="seg" id="who"><button data-w="BROOKS">Brooks</button><button data-w="STELLA">Stella</button><button data-w="NANCY">Nancy</button><button data-w="BOTH">Both</button></span><button class="hbtn" id="theme" title="Light/dark">🌓</button></span></h1><small id="sub">2026</small><div id="ticker" class="hide"></div></header>
 <div id="ptr">↓ Release to refresh</div>
 <main id="main">
 <section id="week"></section><section id="race" class="hide"></section>
@@ -95,7 +95,7 @@ const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–',nm=w=>w==='BROOKS'?'Brooks':'St
 const wkRows=()=>G.filter(g=>+g.week===W.week).sort((a,b)=>a.fav_num-b.fav_num);
 
 /* ---------- picks (official + phone edits) ---------- */
-function official(w){const nums=w==='BROOKS'?W.picks.map(p=>p.num):(W.stella?W.stella.picks:[]);const o={};
+function official(w){const nums=w==='BROOKS'?W.picks.map(p=>p.num):((W[w.toLowerCase()]||{}).picks||[]);const o={};
  for(const g of wkRows()){const f=+g.fav_num;if(nums.includes(f))o[f]='fav';else if(nums.includes(f+1))o[f]='dog'}return o}
 const ekey=w=>`edits-${W.week}-${w}`;
 const isLocked=()=>!!(W.locked||(W.lockAt&&Date.now()>=Date.parse(W.lockAt)));
@@ -109,7 +109,7 @@ function card(w){const off=official(w),fl=fillOn(w),ed=fl?fl.s:(isLocked()||(W.l
  return out}
 function flip(w,f){if(isLocked())return;{const g=gByF(f);if(g&&started(g))return}const fl=fillOn(w);if(fl){fl.s[f]=fl.s[f]==='fav'?'dog':'fav';LS.set(fkey(w),fl);renderWeek();return}const off=official(w),ed=LS.get(ekey(w),{}),cur=ed[f]||off[f];const nx=cur==='fav'?'dog':'fav';
  if(nx===off[f])delete ed[f];else ed[f]=nx;LS.set(ekey(w),ed);renderWeek()}
-const tieb=w=>{const x=isLocked()?null:LS.get(fkey(w),null);if(x&&x.tb!==''&&x.tb!=null)return x.tb;return w==='BROOKS'?W.tiebreaker:(W.stella?W.stella.tiebreaker:'')};
+const tieb=w=>{const x=isLocked()?null:LS.get(fkey(w),null);if(x&&x.tb!==''&&x.tb!=null)return x.tb;return w==='BROOKS'?W.tiebreaker:((W[w.toLowerCase()]||{}).tiebreaker||'')};
 const won=p=>done(p.g)?((p.g.result==='fav covered')===(p.side==='fav')):null;
 const lineTxt=p=>(p.side==='fav'?'-':'+')+p.line;
 
@@ -121,7 +121,7 @@ function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.tog
 const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 if(/[?&]saved=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>alertMsg('✅ Picks saved for Claude'),600)}
 /* Auto-update: ask GitHub for the version number in a way that skips every saved copy; if newer, reload once with ?v=N */
-const APPV=38;
+const APPV=39;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v>APPV&&sessionStorage.getItem('upd')!==String(v)){sessionStorage.setItem('upd',String(v));location.replace(location.pathname+'?v='+v)}}catch(e){}}
 if(/[?&]v=\d+/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?'));
@@ -139,7 +139,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v38</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v39</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -211,7 +211,7 @@ function lineChart(g){let hs=W&&W.splitHist&&W.splitHist[g.fav_num];if(hs&&PIN[g
  s+=`<text x="${l}" y="${Hd-3}">${hs[0].t}</text><text x="${Wd-r}" y="${Hd-3}" text-anchor="end">${hs[hs.length-1].t}</text></svg>`;
  return `<div class="lc"><div class="mute" style="font-size:12px;font-weight:700">📈 ${g.favorite} line ${f(v[0])} → ${f(v[v.length-1])}</div>${s}</div>`}
 /* ---------- Copy for David ---------- */
-function davidTxt(){return['BROOKS','STELLA'].map(x=>{const C=card(x);return C.length?`${x}: ${C.map(p=>p.num).sort((a,b)=>a-b).join(', ')}\nPoints: ${tieb(x)||''}`:null}).filter(Boolean).join('\n\n')}
+function davidTxt(){return['BROOKS','STELLA','NANCY'].map(x=>{const C=card(x);return C.length?`${x}: ${C.map(p=>p.num).sort((a,b)=>a-b).join(', ')}\nPoints: ${tieb(x)||''}`:null}).filter(Boolean).join('\n\n')}
 /* Save picks to Claude: opens Tally form laN2xN pre-filled (one tap Submit); Claude's runs read it and log/grade */
 function saveUrl(){const ws=['BROOKS','STELLA'].filter(x=>card(x).length),P=x=>card(x).map(p=>p.num).sort((a,b)=>a-b).join(',');
  const q=new URLSearchParams({who:ws.join('+'),week:W.week,picks:ws.map(x=>x[0]+':'+P(x)).join('|'),tb:ws.map(x=>x[0]+':'+(tieb(x)||'')).join('|'),s:ws.map(x=>`${nm(x)}: ${P(x).replace(/,/g,', ')} · pts ${tieb(x)||'?'}`).join('  —  ')});
@@ -222,7 +222,7 @@ const smsBtn=t=>`<a class="btn" style="display:block;margin-top:10px;text-decora
 async function copyDavid(){const t=davidTxt();if(!plainCopy(t)){try{await navigator.clipboard.writeText(t)}catch(e){}}
  alertMsg('Copied for David<div style="text-align:left;font-size:16px;line-height:1.5;white-space:pre-wrap;font-family:inherit;background:#f2f4f7;border-radius:10px;padding:10px 12px;margin-top:8px">'+t+'</div>'+smsBtn(t)+saveBtn())}
 /* ---------- this-week scoreboard ---------- */
-function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.picks.length?['STELLA']:[]),D=ws.map(x=>{const s=card(x).map(status),n=k=>s.filter(q=>q.st===k).length;return{x,w:n('W'),l:n('L'),c:n('c'),nc:n('n'),pre:n('pre')+Math.max(0,wkRows().length-s.length)}});
+function sbHTML(){const ws=['BROOKS'].concat(W.stella&&W.stella.picks&&W.stella.picks.length?['STELLA']:[],W.nancy&&W.nancy.picks&&W.nancy.picks.length?['NANCY']:[]),D=ws.map(x=>{const s=card(x).map(status),n=k=>s.filter(q=>q.st===k).length;return{x,w:n('W'),l:n('L'),c:n('c'),nc:n('n'),pre:n('pre')+Math.max(0,wkRows().length-s.length)}});
  if(!D.some(d=>d.w+d.l+d.c+d.nc))return'';
  return `<div class="card"><h2>🏟️ This week · live</h2><div class="sbg">${D.map(d=>`<div><span class="mute">${nm(d.x)}</span><b class="n">${d.w}</b><div class="mute">hits · ${d.l} missed</div><div class="p">${d.c||d.nc?`<span class="cov">▲${d.c}</span> <span class="not">▼${d.nc}</span> live<br>`:''}If covers hold: <b>${d.w+d.c}</b>${d.pre?` <span class="mute">+${d.pre} to play</span>`:''}</div></div>`).join('')}</div></div>`}
 const KEY=`<details class="card key" ${LS.get('keyOpen2',false)?'open':''} ontoggle="LS.set('keyOpen2',this.open)"><summary><b>🔑 Key</b></summary><div class="keyg">
@@ -287,7 +287,7 @@ function renderWeek(){if(!W)return;if(fillMode&&isLocked())fillMode=false;if(who
   for(const p of grp.items){const s=status(p),k=W.week+'-'+p.f;
    h+=`<details class="gm" ${open[k]?'open':''} ontoggle="togG('${k}',this.open)"><summary><div class="num">${p.num}</div><div class="pt"><b>${p.team}${p.home===p.side?' 🏠':''} ${lineTxt(p)}</b> <span class="mute">${p.home==='neutral'?'vs':(p.home===p.side?'vs':'@')} ${p.opp}${p.home!=='neutral'&&p.home!==p.side?' 🏠':''}</span>${p.tag?`<span class="tag ${p.tag}">${p.tag}</span>`:''}${edgeBadge(p.g,p.side)}${(W.gameflags&&W.gameflags[p.f]||[]).length?' <span title="news">🩹</span>':''}${s.sc?`<span class="lv">${s.sc}</span>`:''}${p.why?`<div class="mute" style="font-size:13px;margin-top:3px">💬 ${p.why}</div>`:''}</div><div class="st">${LAB[s.st]}</div></summary>
    <div class="more"><div class="sit">${sit(p.g)}</div>${lineChart(p.g)}${splitsHTML(p.g)}${started(p.g)||isLocked()?'':`<button class="sw" onclick="flip('${who}',${p.f})">↔ ${p.side==='fav'?p.dog+' +'+p.line:p.fav+' -'+p.line}</button>`}</div></details>`}}
- if(!C.length)h+=`<div class="mute">${who==='STELLA'?'Stella’s picks not in yet.':'No picks yet.'}</div>`;
+ if(!C.length)h+=`<div class="mute">${who!=='BROOKS'?who[0]+who.slice(1).toLowerCase()+'’s picks not in yet.':'No picks yet.'}</div>`;
  h+='</div>';if(who==='BROOKS'&&W.recheck&&W.recheck.length)h+=`<details class="card"><summary style="cursor:pointer"><b>⚠️ Recheck (${W.recheck.length})</b></summary>${W.recheck.map(r=>'<div>• '+(typeof r==='object'?`#${r.num} ${r.why}`:r)+'</div>').join('')}</details>`;
  $('#week').innerHTML=h}
 function renderBoth(){const R=wkRows(),B=Object.fromEntries(card('BROOKS').map(p=>[p.f,p])),X=Object.fromEntries(card('STELLA').map(p=>[p.f,p])),hasS=Object.keys(X).length;let nd=0,t='';
@@ -315,7 +315,7 @@ function tbHelp(inFill){const m=mnfInfo();if(!m)return '';const mu=m.home==='fav
  return `<div class="mute" style="margin-top:6px;font-size:13px">🏈 MNF ${mu} · total <b>${m.T}</b> · pick <b>${m.sug}</b>${inFill?` <button class="btn alt" style="padding:4px 10px;margin:0 0 0 6px" onclick="setTb(${m.sug});renderFill(true)">Use ${m.sug}</button>`:''}</div>`}
 function renderFill(keepScroll){const y=scrollY,x=getFill(),off=official('BROOKS'),R=wkRows();
  let h=`<div class="card"><h2>✏️ ${nm(who)} · Week ${W.week}</h2>
- <div style="display:flex;align-items:center;gap:10px"><span class="mute">Tiebreaker</span><input class="tb" type="number" inputmode="numeric" enterkeyhint="done" onkeydown="if(event.key==='Enter')this.blur()" value="${x.tb}" placeholder="${(who==='STELLA'?(W.stella&&W.stella.tiebreaker):W.tiebreaker)||''}" oninput="setTb(this.value)"></div>${tbHelp(true)}
+ <div style="display:flex;align-items:center;gap:10px"><span class="mute">Tiebreaker</span><input class="tb" type="number" inputmode="numeric" enterkeyhint="done" onkeydown="if(event.key==='Enter')this.blur()" value="${x.tb}" placeholder="${(who==='BROOKS'?W.tiebreaker:(W[who.toLowerCase()]||{}).tiebreaker)||''}" oninput="setTb(this.value)"></div>${tbHelp(true)}
  <div><button class="btn alt" onclick="useClaude()">⭐ Use Claude's picks</button><button class="btn alt" onclick="clearFill()">Clear</button></div></div>`;
  h+=KEY;if(!R.length)h+='<div class="card mute">Games not loaded yet.</div>';
  for(const grp of byDay(R,g=>g)){h+=`<div class="day" style="margin:14px 2px 6px">${grp.l}</div>`;
@@ -395,7 +395,7 @@ function renderRace(){const P=S.players,names=Object.keys(P),tot=n=>P[n].reduce(
  const OD=left>0?oddsSim(P,left,4000):null;
  if(OD){const pc=x=>OD.top4[x]==null?'–':(OD.top4[x]<.005?'<1%':Math.round(OD.top4[x]*100)+'%');h+=`<div class="card"><h2>Odds to finish top 4</h2><div class="big"><div><span class="mute">Brooks</span><b>${pc('BROOKS')}</b></div>${P.STELLA?`<div><span class="mute">Stella</span><b>${pc('STELLA')}</b></div>`:''}<div><span class="mute">Brooks wins it</span><b>${OD.first.BROOKS<.005?'<1%':Math.round(OD.first.BROOKS*100)+'%'}</b></div></div><div class="mute" style="margin-top:6px">${left} weeks left · 4,000 simulated seasons · updates weekly</div></div>`}
  if(left>0){const pace4=fourth/n,box=x=>{if(!P[x])return'';const gap=fourth-tot(x),need=pace4+gap/left;return `<div><span class="mute">${nm(x)}</span><b>${gap>0?need.toFixed(1):'✓'}</b><div class="mute" style="font-size:12px">${gap>0?`pts/wk · ${gap} back`:gap===0?'tied for 4th':`${-gap} ahead of 4th`}</div></div>`};
-  h+=`<div class="card"><h2>🎯 What I need</h2><div class="big">${box('BROOKS')}${box('STELLA')}</div><div class="mute" style="margin-top:6px">To catch 4th by Week ${S.weeks} if 4th keeps averaging ${pace4.toFixed(1)}/wk · ${left} weeks left</div></div>`}
+  h+=`<div class="card"><h2>🎯 What I need</h2><div class="big">${box('BROOKS')}${box('STELLA')}${P.NANCY?box('NANCY'):''}</div><div class="mute" style="margin-top:6px">To catch 4th by Week ${S.weeks} if 4th keeps averaging ${pace4.toFixed(1)}/wk · ${left} weeks left</div></div>`}
  const cum=x=>{let c=0;return P[x].map(v=>c+=v)},C={};names.forEach(x=>C[x]=cum(x));
  const kth=(k,i)=>names.map(x=>C[x][i]).sort((a,b)=>b-a)[k-1];
  const ser={BROOKS:C.BROOKS,STELLA:C.STELLA||[]},w4=[...Array(n).keys()].map(i=>kth(4,i)),w1=[...Array(n).keys()].map(i=>kth(1,i));
@@ -421,7 +421,7 @@ function renderRace(){const P=S.players,names=Object.keys(P),tot=n=>P[n].reduce(
   g+=`<polyline fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="2 3" points="${avg.map((v,i)=>(L+i*bw+bw/2)+','+Y(v)).join(' ')}"/>`;
   g+=`<line x1="${L}" x2="${Wd-8}" y1="${Y(+per)}" y2="${Y(+per)}" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 4"/><text x="${Wd-10}" y="${Y(+per)-4}" text-anchor="end" fill="#16a34a" font-weight="bold">need ${per}/wk</text></svg>`;
   h+=`<div class="card"><h2>Weekly scores</h2>${g}<div class="legend"><span><i style="background:#2563eb"></i>You</span>${hasS?'<span><i style="background:none;border:1.5px solid #db2777"></i>Stella</span>':''}<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#475569" stroke-width="2" stroke-dasharray="2 3"/></svg>Field avg</span><span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 4"/></svg>Need/wk</span></div></div>`}
- h+=`<div class="card"><h2>Leaderboard</h2><table><tr><th>#</th><th>Name</th><th class="c">Last wk</th><th class="c">Total</th><th class="c">Top 4</th></tr>${ord.map((x,i)=>`<tr ${x==='BROOKS'?'style="font-weight:700;color:var(--fav)"':x==='STELLA'?'style="font-weight:700;color:var(--dog)"':i===3?'style="border-bottom:2px solid var(--acc)"':''}><td>${i+1}</td><td>${x}</td><td class="c">${P[x][n-1]}</td><td class="c">${tot(x)}</td><td class="c">${OD&&OD.top4[x]!=null?(OD.top4[x]<.005?'<1%':Math.round(OD.top4[x]*100)+'%'):'–'}</td></tr>`).join('')}</table><div class="mute" style="margin-top:6px">${S.asOf}. Paying spots: top 4.</div></div>`;
+ h+=`<div class="card"><h2>Leaderboard</h2><table><tr><th>#</th><th>Name</th><th class="c">Last wk</th><th class="c">Total</th><th class="c">Top 4</th></tr>${ord.map((x,i)=>`<tr ${x==='BROOKS'?'style="font-weight:700;color:var(--fav)"':x==='STELLA'?'style="font-weight:700;color:var(--dog)"':x==='NANCY'?'style="font-weight:700;color:#7c3aed"':i===3?'style="border-bottom:2px solid var(--acc)"':''}><td>${i+1}</td><td>${x}</td><td class="c">${P[x][n-1]}</td><td class="c">${tot(x)}</td><td class="c">${OD&&OD.top4[x]!=null?(OD.top4[x]<.005?'<1%':Math.round(OD.top4[x]*100)+'%'):'–'}</td></tr>`).join('')}</table><div class="mute" style="margin-top:6px">${S.asOf}. Paying spots: top 4.</div></div>`;
  $('#race').innerHTML=h}
 
 /* ---------- History ---------- */
