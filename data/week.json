@@ -1,7 +1,7 @@
 {
  "week": 16,
  "title": "Week 16 · Dec 25–28",
- "tiebreaker": "",
+ "tiebreaker": 51,
  "lockAt": "2026-12-27T13:00:00-05:00",
  "note": "Market = consensus lines (Sharp Side is offline) · Fri/Sat picks in · Sunday card Sat night",
  "picks": [
@@ -12,9 +12,10 @@
    "fav": "CHI",
    "dog": "GB",
    "line": 3.5,
-   "tag": "EDGE",
-   "why": "Sharp Side PLAY on the hook",
-   "flags": []
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
   },
   {
    "num": 4,
@@ -23,20 +24,22 @@
    "fav": "BUF",
    "dog": "DEN",
    "line": 3.5,
-   "tag": "EDGE",
-   "why": "Sharp Side STRONG · market BUF -3",
-   "flags": []
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
   },
   {
-   "num": 5,
-   "team": "SEA",
-   "opp": "LA",
+   "num": 6,
+   "team": "LA",
+   "opp": "SEA",
    "fav": "SEA",
    "dog": "LA",
    "line": 3.5,
-   "tag": "RULE",
-   "why": "Lean · SEA at home",
-   "flags": []
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
   },
   {
    "num": 8,
@@ -45,9 +48,10 @@
    "fav": "CIN",
    "dog": "IND",
    "line": 7.5,
-   "tag": "EDGE",
-   "why": "Sharp Side STRONG · market CIN -7",
-   "flags": []
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
   },
   {
    "num": 9,
@@ -56,9 +60,130 @@
    "fav": "MIN",
    "dog": "WAS",
    "line": 6.5,
-   "tag": "EDGE",
-   "why": "Sharp Side STRONG · market MIN -7",
-   "flags": []
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 11,
+   "team": "TB",
+   "opp": "ATL",
+   "fav": "TB",
+   "dog": "ATL",
+   "line": 2.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 14,
+   "team": "PIT",
+   "opp": "CAR",
+   "fav": "CAR",
+   "dog": "PIT",
+   "line": 3.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 15,
+   "team": "NO",
+   "opp": "ARI",
+   "fav": "NO",
+   "dog": "ARI",
+   "line": 6.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 17,
+   "team": "BAL",
+   "opp": "CLE",
+   "fav": "BAL",
+   "dog": "CLE",
+   "line": 2.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 20,
+   "team": "MIA",
+   "opp": "LAC",
+   "fav": "LAC",
+   "dog": "MIA",
+   "line": 4.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 21,
+   "team": "NYJ",
+   "opp": "NE",
+   "fav": "NYJ",
+   "dog": "NE",
+   "line": 1.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 23,
+   "team": "LV",
+   "opp": "TEN",
+   "fav": "LV",
+   "dog": "TEN",
+   "line": 2.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 26,
+   "team": "KC",
+   "opp": "SF",
+   "fav": "SF",
+   "dog": "KC",
+   "line": 3.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 27,
+   "team": "JAX",
+   "opp": "DAL",
+   "fav": "JAX",
+   "dog": "DAL",
+   "line": 3.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
+  },
+  {
+   "num": 29,
+   "team": "DET",
+   "opp": "NYG",
+   "fav": "DET",
+   "dog": "NYG",
+   "line": 5.5,
+   "tag": "",
+   "why": "Your pick",
+   "flags": [],
+   "keep": true
   }
  ],
  "recheck": [
@@ -191,7 +316,8 @@
  "fillRev": "sheet",
  "updated": "Sat Dec 26, 12:30 AM (auto-graded)",
  "logged": {
-  "STELLA": "2026-12-24T17:39:16Z"
+  "STELLA": "2026-12-24T17:39:16Z",
+  "BROOKS": "2026-12-25T14:48:29Z"
  },
  "nancy": {
   "picks": [
