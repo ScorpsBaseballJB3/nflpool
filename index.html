@@ -121,7 +121,7 @@ function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.tog
 const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 if(/[?&]saved=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>alertMsg('✅ Picks saved for Claude'),600)}
 /* Auto-update: ask GitHub for the version number in a way that skips every saved copy; if newer, reload once with ?v=N */
-const APPV=40;
+const APPV=41;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v>APPV&&sessionStorage.getItem('upd')!==String(v)){sessionStorage.setItem('upd',String(v));location.replace(location.pathname+'?v='+v)}}catch(e){}}
 if(/[?&]v=\d+/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?'));
@@ -139,7 +139,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v40</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v41</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -266,7 +266,8 @@ function stripHTML(w){const now=Date.now(),dl=(W.deadlines||[{label:'Sun 1 PM',a
  return `<div class="strip">${due}<div><span class="mute">This week</span><b>${rec(w)}</b></div><div><span class="mute">${back(w)}</span><b>${rk(w)}</b></div></div>`}
 function meterHTML(w){const C=card(w),S2=C.map(status),todo=Math.max(0,wkRows().length-C.length);if(!C.length||!S2.some(s=>s.st!=='pre'))return'';const wn=S2.filter(s=>s.st==='W').length,ls=S2.filter(s=>s.st==='L').length,rem=C.length-wn-ls+todo;
  const ps=S2.filter(s=>!['W','L'].includes(s.st)).map(s=>s.st==='c'?0.68:s.st==='n'?0.32:0.5).concat(Array(todo).fill(0.5)),p8=probAtLeast(ps,8-wn),p10=probAtLeast(ps,10-wn);
- return `<div class="card"><h2>${nm(w)} · ${wn}-${ls}${rem?` · ${rem} left`:''}</h2>${todo?`<div class="mute">${todo} picks not in yet (counted as 50/50)</div>`:''}<div class="mute">8+ <b>${Math.round(p8*100)}%</b></div><div class="meter"><i style="width:${p8*100}%"></i></div><div class="mute">10+ (weekly win) <b>${Math.round(p10*100)}%</b></div><div class="meter"><i style="width:${p10*100}%"></i></div></div>`}
+ return `<div class="card"><h2>${nm(w)} · ${wn}-${ls}${rem?` · ${rem} left`:''}</h2>${todo?`<div class="mute">${todo} picks not in yet (counted as 50/50)</div>`:''}<div class="mute">8+ <b>${pf(p8,8-wn,ps.length)}</b></div><div class="meter"><i style="width:${p8*100}%"></i></div><div class="mute">10+ (weekly win) <b>${pf(p10,10-wn,ps.length)}</b></div><div class="meter"><i style="width:${p10*100}%"></i></div></div>`}
+function pf(p,need,left){if(need<=0)return'✅ locked';if(need>left)return'out';const t=p<0.01?'<1%':Math.round(p*100)+'%';return t+` <span class="mute" style="font-weight:400">· need ${need} of ${left}</span>`}
 function probAtLeast(ps,k){let d=[1];for(const p of ps){const n=new Array(d.length+1).fill(0);d.forEach((v,i)=>{n[i]+=v*(1-p);n[i+1]+=v*p});d=n}return d.slice(Math.max(0,k)).reduce((a,b)=>a+b,0)}
 function splitsHTML(g){const x=W&&W.splits&&W.splits[g.fav_num];if(!x)return'';
  const bar=(lab,a,b,la,lb)=>a==null?'':`<div class="spl"><div class="mute">${lab}</div><div class="spb"><i style="width:${a}%"></i></div><div class="spt"><span>${la} ${a}%</span><span>${lb} ${b}%</span></div></div>`;
