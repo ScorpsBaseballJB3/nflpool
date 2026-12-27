@@ -274,15 +274,18 @@
   ],
   "11": [
    "🟦 Sharp Side PLAY TB -2.5 (+2.7%) · market TB -3",
-   "🆕 ATL to start QB Daniel Jones (was Dalton) — recheck line Sat"
+   "🆕 ATL to start QB Daniel Jones (was Dalton) — recheck line Sat",
+   "🆕 ATL without RB Bijan Robinson & WR Drake London · TB without Irving & Winfield"
   ],
   "13": [
    "🟦 Sharp Side STRONG PIT +3.5 (+7.3%) · market CAR -3",
-   "🏈 PIT QB Mason Rudolph since Wk 12"
+   "🏈 PIT QB Mason Rudolph since Wk 12",
+   "🆕 PIT QB Mason Rudolph OUT (hamstring) · TE Freiermuth OUT"
   ],
   "15": [
    "🟦 Sharp Side PLAY ARI +6.5 (+2.1%) · market NO -6",
-   "🏈 ARI QB Kedon Slovis starting"
+   "🏈 ARI QB Kedon Slovis starting",
+   "🆕 ARI QB Kedon Slovis INACTIVE"
   ],
   "17": [
    "🟦 Sharp Side PLAY BAL -2.5 (+3.5%) · market BAL -3",
@@ -301,7 +304,8 @@
    "🏈 LV QB Fernando Mendoza (rookie) starting"
   ],
   "25": [
-   "🟦 Sharp Side PLAY KC +3.5 (+2.5%) · market SF -3"
+   "🟦 Sharp Side PLAY KC +3.5 (+2.5%) · market SF -3",
+   "🆕 SF WRs Mike Evans & Deebo Samuel OUT"
   ],
   "27": [
    "⚪ Sharp Side lean JAX (coin flip) · market JAX -3.5"
@@ -314,7 +318,7 @@
  "splits": {},
  "splitHist": {},
  "fillRev": "sheet",
- "updated": "Sun Dec 27, 12:20 AM (auto-graded)",
+ "updated": "Sun Dec 27, 11:35 AM (inactives)",
  "logged": {
   "STELLA": "2026-12-24T17:39:16Z",
   "BROOKS": "2026-12-25T14:48:29Z"
