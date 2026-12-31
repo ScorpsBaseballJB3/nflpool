@@ -216,3 +216,18 @@ week,fav_num,favorite,pool_line,underdog,home,result,market_line_sunday,total,br
 16,25,SF,3.5,KC,dog,dog covered,3,46.5,dog,Y,dog,Y,,9,20
 16,27,JAX,3.5,DAL,dog,fav covered,3.5,54.5,fav,Y,fav,Y,,30,24
 16,29,DET,5.5,NYG,fav,fav covered,5.5,50.5,fav,Y,dog,N,,17,10
+17,1,JAX,6.5,WAS,fav,pending,6.5,43.5,,,,,,,
+17,3,KC,7.5,LAC,dog,pending,7.5,43.5,,,,,,,
+17,5,LA,3.5,TB,dog,pending,3.5,40.5,,,,,,,
+17,7,MIN,4.5,NYJ,dog,pending,4.5,38.5,,,,,,,
+17,9,PIT,1.5,TEN,dog,pending,2.5,38.5,,,,,,,
+17,11,DAL,3.5,NYG,fav,pending,3,53.5,,,,,,,
+17,13,BUF,16.5,MIA,dog,pending,15.5,43.5,,,,,,,
+17,15,CLE,4.5,IND,fav,pending,4.5,40.5,,,,,,,
+17,17,NO,2.5,ATL,dog,pending,2.5,44.5,,,,,,,
+17,19,SEA,3.5,CAR,dog,pending,3.5,45.5,,,,,,,
+17,21,LV,5.5,ARI,dog,pending,5.5,46.5,,,,,,,
+17,23,CHI,4.5,DET,fav,pending,5.5,49.5,,,,,,,
+17,25,SF,16.5,PHI,fav,pending,16.5,40.5,,,,,,,
+17,27,DEN,3.5,NE,dog,pending,2.5,38.5,,,,,,,
+17,29,GB,3.5,HOU,fav,pending,3.5,41.5,,,,,,,

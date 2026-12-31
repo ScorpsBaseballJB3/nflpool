@@ -1,347 +1,162 @@
 {
- "week": 16,
- "title": "Week 16 · Dec 25–28",
- "tiebreaker": 51,
- "lockAt": "2026-12-27T13:00:00-05:00",
- "note": "Market = consensus lines (Sharp Side is offline) · Fri/Sat picks in · Sunday card Sat night",
- "picks": [
+ "week": 17,
+ "title": "Week 17 · Jan 2–4",
+ "tiebreaker": "",
+ "lockAt": "2027-01-03T13:00:00-05:00",
+ "note": "Market = consensus lines (Sharp Side host not reachable from runs) · Sat picks in",
+ "recheck": [
   {
-   "num": 2,
-   "team": "GB",
-   "opp": "CHI",
-   "fav": "CHI",
-   "dog": "GB",
-   "line": 3.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
+   "num": 11,
+   "why": "NYG QB McCarthy out — check line move"
   },
   {
-   "num": 4,
-   "team": "DEN",
-   "opp": "BUF",
-   "fav": "BUF",
-   "dog": "DEN",
-   "line": 3.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 6,
-   "team": "LA",
-   "opp": "SEA",
-   "fav": "SEA",
-   "dog": "LA",
-   "line": 3.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 8,
-   "team": "IND",
-   "opp": "CIN",
-   "fav": "CIN",
-   "dog": "IND",
-   "line": 7.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
+   "num": 7,
+   "why": "NYJ QB Geno Smith MCL — rookie start?"
   },
   {
    "num": 9,
-   "team": "MIN",
-   "opp": "WAS",
-   "fav": "MIN",
-   "dog": "WAS",
-   "line": 6.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
+   "why": "PIT QB Allar start"
   },
   {
-   "num": 11,
-   "team": "TB",
-   "opp": "ATL",
-   "fav": "TB",
-   "dog": "ATL",
-   "line": 2.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
+   "num": 13,
+   "why": "BUF rest risk if #1 seed locked"
   },
   {
-   "num": 14,
-   "team": "PIT",
-   "opp": "CAR",
-   "fav": "CAR",
-   "dog": "PIT",
-   "line": 3.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 15,
-   "team": "NO",
-   "opp": "ARI",
-   "fav": "NO",
-   "dog": "ARI",
-   "line": 6.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 17,
-   "team": "BAL",
-   "opp": "CLE",
-   "fav": "BAL",
-   "dog": "CLE",
-   "line": 2.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 20,
-   "team": "MIA",
-   "opp": "LAC",
-   "fav": "LAC",
-   "dog": "MIA",
-   "line": 4.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 21,
-   "team": "NYJ",
-   "opp": "NE",
-   "fav": "NYJ",
-   "dog": "NE",
-   "line": 1.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 23,
-   "team": "LV",
-   "opp": "TEN",
-   "fav": "LV",
-   "dog": "TEN",
-   "line": 2.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 26,
-   "team": "KC",
-   "opp": "SF",
-   "fav": "SF",
-   "dog": "KC",
-   "line": 3.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 27,
-   "team": "JAX",
-   "opp": "DAL",
-   "fav": "JAX",
-   "dog": "DAL",
-   "line": 3.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
-  },
-  {
-   "num": 29,
-   "team": "DET",
-   "opp": "NYG",
-   "fav": "DET",
-   "dog": "NYG",
-   "line": 5.5,
-   "tag": "",
-   "why": "Your pick",
-   "flags": [],
-   "keep": true
+   "num": 25,
+   "why": "SF rest risk"
   }
  ],
- "recheck": [
+ "picks": [
   {
-   "num": 3,
-   "why": "BUF–DEN: Christmas injury report"
+   "num": 1,
+   "team": "JAX",
+   "opp": "WAS",
+   "fav": "JAX",
+   "dog": "WAS",
+   "line": 6.5,
+   "tag": "RULE",
+   "why": "Lean · JAX at home, needs seed",
+   "flags": []
   },
   {
-   "num": 5,
-   "why": "SEA–LA lean: check splits/injuries Thu"
-  },
-  {
-   "num": 11,
-   "why": "ATL QB change to Daniel Jones — line may move"
+   "num": 4,
+   "team": "LAC",
+   "opp": "KC",
+   "fav": "KC",
+   "dog": "LAC",
+   "line": 7.5,
+   "tag": "RULE",
+   "why": "Lean · hook over 7",
+   "flags": []
   }
  ],
  "stella": {
-  "picks": [
-   1,
-   4,
-   5,
-   8,
-   9,
-   12,
-   14,
-   15,
-   18,
-   19,
-   21,
-   23,
-   26,
-   27,
-   30
-  ],
-  "tiebreaker": 42,
-  "keep": true
+  "picks": [],
+  "tiebreaker": ""
+ },
+ "nancy": {
+  "picks": [],
+  "tiebreaker": ""
  },
  "kick": {
-  "1": "2026-12-25T18:00:00Z",
-  "3": "2026-12-25T21:30:00Z",
-  "5": "2026-12-26T01:15:00Z",
-  "7": "2026-12-26T21:30:00Z",
-  "9": "2026-12-27T01:00:00Z",
-  "11": "2026-12-27T18:00:00Z",
-  "13": "2026-12-27T18:00:00Z",
-  "15": "2026-12-27T18:00:00Z",
-  "17": "2026-12-27T18:00:00Z",
-  "19": "2026-12-27T18:00:00Z",
-  "21": "2026-12-27T18:00:00Z",
-  "23": "2026-12-27T21:05:00Z",
-  "25": "2026-12-27T21:25:00Z",
-  "27": "2026-12-28T01:20:00Z",
-  "29": "2026-12-29T01:15:00Z"
+  "1": "2027-01-02T21:30:00Z",
+  "3": "2027-01-03T01:00:00Z",
+  "5": "2027-01-03T18:00:00Z",
+  "7": "2027-01-03T18:00:00Z",
+  "9": "2027-01-03T18:00:00Z",
+  "11": "2027-01-03T18:00:00Z",
+  "13": "2027-01-03T18:00:00Z",
+  "15": "2027-01-03T18:00:00Z",
+  "17": "2027-01-03T18:00:00Z",
+  "19": "2027-01-03T18:00:00Z",
+  "21": "2027-01-03T21:05:00Z",
+  "23": "2027-01-03T21:25:00Z",
+  "25": "2027-01-03T21:25:00Z",
+  "27": "2027-01-04T01:20:00Z",
+  "29": "2027-01-05T01:15:00Z"
  },
  "deadlines": [
   {
-   "label": "Fri 1 PM (games 1–6)",
-   "at": "2026-12-25T13:00:00-05:00"
-  },
-  {
-   "label": "Sat 4:30 PM (games 7–10)",
-   "at": "2026-12-26T16:30:00-05:00"
+   "label": "Sat 4:30 PM (games 1–4)",
+   "at": "2027-01-02T16:30:00-05:00"
   },
   {
    "label": "Sun 1 PM",
-   "at": "2026-12-27T13:00:00-05:00"
+   "at": "2027-01-03T13:00:00-05:00"
   }
  ],
  "gameflags": {
   "1": [
-   "🟦 Sharp Side PLAY GB +3.5 (+2.0%) · market CHI -3.5",
-   "🩹 GB CB Brandon Cisse OUT · Jacobs & Watson Q · CHI TE Loveland Q (first practice since Thanksgiving)"
+   "⚪ Sharp Side lean JAX (coin flip) · market JAX -6.5",
+   "🎯 JAX (seed) · 🎯 WAS (barely alive, 7-7-1)"
   ],
   "3": [
-   "🟦 Sharp Side STRONG DEN +3.5 (+4.7%) · market BUF -3",
-   "🩹 DEN EDGE Jonathon Cooper OUT"
+   "⚪ Sharp Side lean LAC (coin flip) · market KC -7.5",
+   "🎯 KC (wild card) · 📉 LAC 3-12"
   ],
   "5": [
-   "⚪ Sharp Side lean SEA (coin flip) · market SEA -3.5",
-   "🩹 LA WR Davante Adams ruled OUT · SEA RB Charbonnet Q (concussion) · SEA DeMarcus Lawrence OUT"
+   "🟦 Sharp Side PLAY LA -3.5 (+3.3%) · market LA -3.5",
+   "🎯 LA (wild card) · ❌ TB"
   ],
   "7": [
-   "🟦 Sharp Side STRONG IND +7.5 (+5.4%) · market CIN -7",
-   "🏈 IND QB Anthony Richardson since Wk 12"
+   "🟦 Sharp Side STRONG NYJ +4.5 (+5.0%) · market MIN -4.5",
+   "🎯 MIN · ❌ NYJ",
+   "🆕 NYJ QB Geno Smith MCL sprain — rookie Cade Klubnik may start"
   ],
   "9": [
-   "🟦 Sharp Side STRONG MIN -6.5 (+4.1%) · market MIN -7"
+   "🟦 Sharp Side STRONG PIT -1.5 (+5.4%) · market PIT -2.5",
+   "🎯 PIT (AFC North) · 📉 TEN 3-12",
+   "🆕 PIT QB Drew Allar likely starts (Rudolph Q, Howard benched)"
   ],
   "11": [
-   "🟦 Sharp Side PLAY TB -2.5 (+2.7%) · market TB -3",
-   "🆕 ATL to start QB Daniel Jones (was Dalton) — recheck line Sat",
-   "🆕 ATL without RB Bijan Robinson & WR Drake London · TB without Irving & Winfield"
+   "🟦 Sharp Side STRONG NYG +3.5 (+9.1%) · market DAL -3",
+   "❌ DAL · 🎯 NYG (leads NFC East)",
+   "🆕 NYG QB J.J. McCarthy OUT (fractured thumb) — Jameis Winston expected · line may not reflect it yet"
   ],
   "13": [
-   "🟦 Sharp Side STRONG PIT +3.5 (+7.3%) · market CAR -3",
-   "🏈 PIT QB Mason Rudolph since Wk 12",
-   "🆕 PIT QB Mason Rudolph OUT (hamstring) · TE Freiermuth OUT"
+   "🟦 Sharp Side STRONG MIA +16.5 (+4.1%) · market BUF -15.5",
+   "🎯 BUF (#1 seed) · 📉 MIA 1-14"
   ],
   "15": [
-   "🟦 Sharp Side PLAY ARI +6.5 (+2.1%) · market NO -6",
-   "🏈 ARI QB Kedon Slovis starting",
-   "🆕 ARI QB Kedon Slovis INACTIVE"
+   "⚪ Sharp Side lean IND (coin flip) · market CLE -4.5",
+   "🎯 CLE (wild card) · ❌ IND",
+   "🩹 IND QB Anthony Richardson elbow, expected to start"
   ],
   "17": [
-   "🟦 Sharp Side PLAY BAL -2.5 (+3.5%) · market BAL -3",
-   "🏈 BAL QB Jacoby Brissett since Wk 11 · CLE Shedeur Sanders since Wk 13"
+   "🟦 Sharp Side PLAY NO -2.5 (+3.5%) · market NO -2.5",
+   "🤷 NO & ATL both eliminated",
+   "🏈 NO QB Rattler (Shough IR = old news) · ATL QB Daniel Jones"
   ],
   "19": [
-   "⚪ Sharp Side lean MIA (coin flip) · market LAC -4.5",
-   "🏈 MIA QB Kyle McCord since Wk 11"
+   "🟦 Sharp Side PLAY CAR +3.5 (+2.0%) · market SEA -3.5",
+   "🎯 SEA (wild card) · ✅ CAR (div clinched, seed only)"
   ],
   "21": [
-   "🟦 Sharp Side PLAY NYJ -1.5 (+2.3%) · market NYJ -1.5",
-   "🏈 NYJ Geno Smith · NE Tommy DeVito since Wk 13"
+   "⚪ Sharp Side lean LV (coin flip) · market LV -5.5",
+   "🤷 LV & ARI both eliminated",
+   "🩹 ARI QB Kedon Slovis Q (abdomen)"
   ],
   "23": [
-   "🟦 Sharp Side STRONG LV -2.5 (+5.3%) · market LV -2.5",
-   "🏈 LV QB Fernando Mendoza (rookie) starting"
+   "🟦 Sharp Side STRONG CHI -4.5 (+5.2%) · market CHI -5.5",
+   "🎯 CHI & 🎯 DET (division + #1 seed, both 12-3)"
   ],
   "25": [
-   "🟦 Sharp Side PLAY KC +3.5 (+2.5%) · market SF -3",
-   "🆕 SF WRs Mike Evans & Deebo Samuel OUT"
+   "🟦 Sharp Side STRONG SF -16.5 (+4.3%) · market SF -16.5",
+   "🎯 SF (#1 seed) · ❌ PHI",
+   "🏈 PHI QB Joe Milton III on IR (old news)"
   ],
   "27": [
-   "⚪ Sharp Side lean JAX (coin flip) · market JAX -3.5"
+   "🟦 Sharp Side STRONG NE +3.5 (+10.8%) · market DEN -2.5",
+   "🎯 DEN (#1 seed chase) · 🎯 NE (wild card)"
   ],
   "29": [
-   "⚪ Sharp Side lean NYG (coin flip) · market DET -5.5",
-   "🏈 NYG QB J.J. McCarthy since Wk 7"
+   "🟦 Sharp Side PLAY HOU +3.5 (+2.0%) · market GB -3.5",
+   "🎯 GB (wild card) · ❌ HOU"
   ]
  },
  "splits": {},
  "splitHist": {},
  "fillRev": "sheet",
- "updated": "Tue Dec 29, 1:49 AM (auto-graded)",
- "logged": {
-  "STELLA": "2026-12-24T17:39:16Z",
-  "BROOKS": "2026-12-25T14:48:29Z"
- },
- "nancy": {
-  "picks": [
-   1,
-   4,
-   6,
-   7,
-   9,
-   12,
-   13,
-   15,
-   18,
-   20,
-   22,
-   23,
-   26,
-   27,
-   29
-  ],
-  "tiebreaker": 44,
-  "keep": true
- }
+ "logged": {},
+ "updated": "Wed Dec 30, 7:50 PM"
 }
