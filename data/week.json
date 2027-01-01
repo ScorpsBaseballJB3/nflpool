@@ -16,14 +16,6 @@
   {
    "num": 9,
    "why": "PIT QB Allar start"
-  },
-  {
-   "num": 13,
-   "why": "BUF rest risk if #1 seed locked"
-  },
-  {
-   "num": 25,
-   "why": "SF rest risk"
   }
  ],
  "picks": [
@@ -101,7 +93,7 @@
   "7": [
    "🟦 Sharp Side STRONG NYJ +4.5 (+5.0%) · market MIN -4.5",
    "🎯 MIN · ❌ NYJ",
-   "🆕 NYJ QB Geno Smith MCL sprain — rookie Cade Klubnik may start"
+   "🆕 NYJ: Geno Smith starts only if cleared, else rookie Cade Klubnik"
   ],
   "9": [
    "🟦 Sharp Side STRONG PIT -1.5 (+5.4%) · market PIT -2.5",
@@ -111,11 +103,12 @@
   "11": [
    "🟦 Sharp Side STRONG NYG +3.5 (+9.1%) · market DAL -3",
    "❌ DAL · 🎯 NYG (leads NFC East)",
-   "🆕 NYG QB J.J. McCarthy OUT (fractured thumb) — Jameis Winston expected · line may not reflect it yet"
+   "🆕 NYG QB Jameis Winston starts (McCarthy out) · market still DAL -3 Fri"
   ],
   "13": [
    "🟦 Sharp Side STRONG MIA +16.5 (+4.1%) · market BUF -15.5",
-   "🎯 BUF (#1 seed) · 📉 MIA 1-14"
+   "🎯 BUF (#1 seed) · 📉 MIA 1-14",
+   "✅ BUF says starters play (still need #1 seed)"
   ],
   "15": [
    "⚪ Sharp Side lean IND (coin flip) · market CLE -4.5",
@@ -143,7 +136,8 @@
   "25": [
    "🟦 Sharp Side STRONG SF -16.5 (+4.3%) · market SF -16.5",
    "🎯 SF (#1 seed) · ❌ PHI",
-   "🏈 PHI QB Joe Milton III on IR (old news)"
+   "🏈 PHI QB Joe Milton III on IR (old news)",
+   "SF still playing for seeding — no rest announced"
   ],
   "27": [
    "🟦 Sharp Side STRONG NE +3.5 (+10.8%) · market DEN -2.5",
@@ -158,5 +152,5 @@
  "splitHist": {},
  "fillRev": "sheet",
  "logged": {},
- "updated": "Wed Dec 30, 7:50 PM"
+ "updated": "Fri Jan 1, 2:35 PM (rest check)"
 }
