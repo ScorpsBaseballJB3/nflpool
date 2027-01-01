@@ -121,7 +121,7 @@ function go(t){tab=t;LS.set('tab',t);$$('nav button').forEach(x=>x.classList.tog
 const reseat=()=>setTimeout(()=>{const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)},80);document.addEventListener('focusout',e=>{if(e.target&&e.target.tagName==='INPUT')reseat()});if(window.visualViewport){let vh=visualViewport.height;visualViewport.addEventListener('resize',()=>{if(visualViewport.height>vh-1)reseat();vh=visualViewport.height})}
 if(/[?&]saved=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>alertMsg('✅ Picks saved for Claude'),600)}
 /* Auto-update: ask GitHub for the version number in a way that skips every saved copy; if newer, reload once with ?v=N */
-const APPV=41;
+const APPV=42;
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;
  if(v>APPV&&sessionStorage.getItem('upd')!==String(v)){sessionStorage.setItem('upd',String(v));location.replace(location.pathname+'?v='+v)}}catch(e){}}
 if(/[?&]v=\d+/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/[?&]v=\d+/,'').replace(/^&/,'?'));
@@ -139,7 +139,7 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
 /* ---------- data ---------- */
 async function load(){const v='?v='+Date.now();
  const [g,w,s]=await Promise.all([fetch('data/games.csv'+v).then(r=>r.text()),fetch('data/week.json'+v).then(r=>r.json()),fetch('data/standings.json'+v).then(r=>r.json())]);
- G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v41</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
+ G=csv(g);W=w;S=s;$('#sub').innerHTML=W.title+(W.updated?' · <b style="color:#fde68a">Data updated '+W.updated+'</b>':'')+' <span style="opacity:.45;font-size:11px">v42</span>';setWho(who);renderTrends();renderTeams();renderRace();await fetchLive();fetchInj();fetchWx();fetchPin()}
 
 /* ---------- This Week ---------- */
 let fillMode=false;
@@ -179,7 +179,8 @@ function injChips(g,gf){if(done(g))return'';const said=gf.join(' ');let h='';[g.
 let PIN={},PIN_T='';const nab=a=>({WSH:'WAS',LAR:'LA',JAC:'JAX'}[a]||a);
 async function fetchPin(){try{const d=await fetch('https://sharpside.jb3pages.workers.dev/pub/nfl?t='+Date.now()).then(r=>r.json()),L=(d.leagues||[]).find(x=>x.key==='nfl');if(!L)return;const out={};
  for(const g of wkRows()){const F=nab(g.favorite),D=nab(g.underdog);const x=L.games.find(e=>{const h=nab(e.home.abbr),a=nab(e.away.abbr);return (h===F&&a===D)||(h===D&&a===F)});if(!x||!x.pin||x.pin.sp==null)continue;
-  const fh=nab(x.home.abbr)===F,m=fh?-x.pin.sp:x.pin.sp;out[g.fav_num]={m,jf:fh?x.pin.sp_h:x.pin.sp_a,jd:fh?x.pin.sp_a:x.pin.sp_h,tot:x.pin.tot,sp:x.pin.sp,ph:x.pin.sp_h,pa:x.pin.sp_a,fh}}
+  const fh=nab(x.home.abbr)===F,m=fh?-x.pin.sp:x.pin.sp;let spl=null;const P=x.pub;if(P&&P.sp&&P.sp.home&&P.sp.away){const H=P.sp.home,A=P.sp.away,fv=fh?H:A,dg=fh?A:H;spl={sp:{fav:[fv.t,fv.m],dog:[dg.t,dg.m]},live:1};if(P.tot&&P.tot.over&&P.tot.under)spl.tot={over:[P.tot.over.t,P.tot.over.m],under:[P.tot.under.t,P.tot.under.m]}}
+  out[g.fav_num]={m,jf:fh?x.pin.sp_h:x.pin.sp_a,jd:fh?x.pin.sp_a:x.pin.sp_h,tot:x.pin.tot,sp:x.pin.sp,ph:x.pin.sp_h,pa:x.pin.sp_a,fh,spl}}
  PIN=out;PIN_T=L.updated||d.updated||'';if(W)fillMode?renderFill(true):renderWeek()}catch(e){}}
 /* Sharp Side verdict on the POOL line: Pinnacle no-vig → fair margin (NFL key numbers) → P(cover pool line). Pool pick = even money: EV≥2% PLAY, ≥4% STRONG */
 const SSW={0:.25,1:1.05,2:.85,3:2.4,4:1.15,5:.9,6:1.25,7:1.7,8:1.05,9:.85,10:1.35,11:.9,12:.85,13:1,14:1.3,15:.95,16:1,17:1.2,18:1,20:1.05,21:1.15,24:1.1,28:1.1};
@@ -269,7 +270,7 @@ function meterHTML(w){const C=card(w),S2=C.map(status),todo=Math.max(0,wkRows().
  return `<div class="card"><h2>${nm(w)} · ${wn}-${ls}${rem?` · ${rem} left`:''}</h2>${todo?`<div class="mute">${todo} picks not in yet (counted as 50/50)</div>`:''}<div class="mute">8+ <b>${pf(p8,8-wn,ps.length)}</b></div><div class="meter"><i style="width:${p8*100}%"></i></div><div class="mute">10+ (weekly win) <b>${pf(p10,10-wn,ps.length)}</b></div><div class="meter"><i style="width:${p10*100}%"></i></div></div>`}
 function pf(p,need,left){if(need<=0)return'✅ locked';if(need>left)return'out';const t=p<0.01?'<1%':Math.round(p*100)+'%';return t+` <span class="mute" style="font-weight:400">· need ${need} of ${left}</span>`}
 function probAtLeast(ps,k){let d=[1];for(const p of ps){const n=new Array(d.length+1).fill(0);d.forEach((v,i)=>{n[i]+=v*(1-p);n[i+1]+=v*p});d=n}return d.slice(Math.max(0,k)).reduce((a,b)=>a+b,0)}
-function splitsHTML(g){const x=W&&W.splits&&W.splits[g.fav_num];if(!x)return'';
+function splitsHTML(g){const L=PIN&&PIN[g.fav_num]&&PIN[g.fav_num].spl;const x=(L&&!done(g))?L:(W&&W.splits&&W.splits[g.fav_num]);if(!x)return'';
  const bar=(lab,a,b,la,lb)=>a==null?'':`<div class="spl"><div class="mute">${lab}</div><div class="spb"><i style="width:${a}%"></i></div><div class="spt"><span>${la} ${a}%</span><span>${lb} ${b}%</span></div></div>`;
  let h='';if(x.sp){h+=bar('Spread · bets',x.sp.fav[0],x.sp.dog[0],g.favorite,g.underdog)+(x.sp.fav[1]==null?'':bar('Spread · money',x.sp.fav[1],x.sp.dog[1],g.favorite,g.underdog));
   const sharp=(x.sp.fav[1]-x.sp.fav[0]>=15)?g.favorite:(x.sp.dog[1]-x.sp.dog[0]>=15)?g.underdog:null;if(sharp)h+=`<span class="flag">💵 Big money on ${sharp}</span>`}
